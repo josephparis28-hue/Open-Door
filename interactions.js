@@ -2,6 +2,21 @@
 
 // Browser-only behavior; page text and templates live in script.js.
 
+function checkChurchFormText(form) {
+  for (const name of ["name", "phone", "message"]) {
+    const field = form.elements.namedItem(name);
+    if (!field || field.disabled) continue;
+    const value = field.value.trim();
+    const min = name === "message" ? 5 : 1;
+    if ((field.required || value) && value.length < min) {
+      field.setCustomValidity(name === "message" ? "Please enter at least five characters." : "Please enter a value, not just spaces.");
+      field.reportValidity();
+      return false;
+    }
+  }
+  return true;
+}
+
 function initializeChurchForms() {
   const topicLabels = Object.fromEntries(SITE_CONTENT.CONTACT_TOPICS.flatMap(group => group.topics.map(t => [t.id,t.label])));
   document.querySelectorAll(".church-form").forEach((form) => {
@@ -12,6 +27,7 @@ function initializeChurchForms() {
         return;
       }
 
+      if (!checkChurchFormText(form)) return;
       const data = new FormData(form);
       if (String(data.get("website") || "").trim()) return;
       const type = form.dataset.formType;
@@ -70,6 +86,7 @@ function initializeChurchForms() {
           : "Your email app should open with your message ready to send. Press Send to deliver it.";
       window.location.href = url;
     });
+    form.addEventListener("input", event => event.target.setCustomValidity?.(""));
     const fields = form.querySelector(".church-form-fields");
     if (fields) fields.disabled = false;
     const type = form.dataset.formType;
@@ -86,29 +103,32 @@ function initializeChurchForms() {
     const message = form.querySelector('[name="message"]');
     const extra = form.querySelector('.visit-extra');
     function syncPhone() {
+      phone.setCustomValidity("");
       phone.required = method.value === "phone";
       form.querySelector(`label[for="${phone.id}"]`).textContent = phone.required ? "Phone number (required for a call)" : "Phone number (optional)";
     }
     method.addEventListener("change",syncPhone); syncPhone();
     if (category && select && subject) {
-      const original = [...select.options].map(o => ({value:o.value,label:o.textContent}));
       let lastSuggestion = "";
       function updateTopic() {
         const firstVisit = select.value === "first-visit";
         const prayer = select.value === "prayer";
+        message.setCustomValidity("");
         message.required = !firstVisit;
         form.querySelector(`label[for="${message.id}"]`).textContent = firstVisit ? "Additional questions (optional)" : "Your question, message or prayer request (required)";
         const name = form.querySelector('[name="name"]');
+        name.setCustomValidity("");
         name.required = !prayer;
         form.querySelector(`label[for="${name.id}"]`).textContent = prayer ? "Your name (optional)" : "Your name (required)";
         extra.hidden = !firstVisit;
         extra.querySelectorAll("input").forEach(x=>x.disabled = !firstVisit);
         const suggestion = select.value === "baptism" && params.get("intent") === "request" ? "Request Water Baptism" : (topicLabels[select.value] || "");
-        if (!subject.value.trim() || subject.value === lastSuggestion) { subject.value = suggestion; lastSuggestion = suggestion; }
+        if (!subject.value.trim() || subject.value === lastSuggestion) subject.value = suggestion;
+        lastSuggestion = suggestion;
       }
       function filterTopics(preselected = "") {
         select.replaceChildren(new Option("Select a topic", ""));
-        const group = SITE_CONTENT.CONTACT_TOPICS[category.value];
+        const group = category.value === "" ? null : SITE_CONTENT.CONTACT_TOPICS[category.value];
         if (group) group.topics.forEach(t=>select.add(new Option(t.label,t.id)));
         select.value = preselected;
         updateTopic();
@@ -121,7 +141,7 @@ function initializeChurchForms() {
       select.addEventListener("change",updateTopic);
     }
     const fallback = form.querySelector(".form-email-fallback");
-    if (fallback) fallback.hidden = true;
+    if (fallback) fallback.hidden = false;
   });
 }
 
@@ -187,7 +207,7 @@ function initSlideshow() {
 // Divine Presence: one observer, decorative layers only, visible content by default.
 function initKingdomMotion() {
   // One gentle decorative field for each main region, with smaller reveals on its headings.
-  const sections = [...document.querySelectorAll("#main > section, #main > .page-intro, #main > .refined-group")];
+  const sections = [...document.querySelectorAll("#main > section, #main > .page-intro, #main > .refined-group, #main > .heritage-flow, #main .continuous-reflection > .scripture-foundation-section")];
   const frames = [...document.querySelectorAll("#main .section-photo, #main .kingdom-page-art-frame, #main .kingdom-art-card, #main .photo-grid figure, #main .center-heading, #main .study-group-heading, #main .study-article-heading, #main .faq-answer, #main .leadership-member, #main .section-copy")].filter(item => !sections.includes(item));
   const sectionSet = new Set(sections);
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -251,7 +271,7 @@ function initKingdomMotion() {
         entry.target.classList.add(sectionSet.has(entry.target) ? "divine-in" : "divine-float");
         observer.unobserve(entry.target);
       });
-    }, { threshold: .05 });
+    }, { threshold: 0, rootMargin: "0px 0px -5% 0px" });
     [...sections, ...frames].forEach((item) => {
       if (!item.classList.contains("divine-in") && !item.classList.contains("divine-float")) observer.observe(item);
     });
@@ -333,43 +353,6 @@ function initCopyAddress() {
   });
 }
 
-function initWordSearch() {
-  const search = document.querySelector("#study-search");
-  if (!search) return;
-  search.hidden = false;
-  const studies = [...document.querySelectorAll(".word-study")];
-  const groups = [...document.querySelectorAll(".study-group")];
-  function filter() {
-    const query = search.value.trim().toLowerCase();
-    let visible = 0;
-    for (const item of studies) {
-      item.hidden = !item.textContent.toLowerCase().includes(query);
-      if (!item.hidden) visible++;
-    }
-    for (const group of groups) {
-      group.hidden = !group.querySelector(".word-study:not([hidden])");
-      for (const link of group.querySelectorAll(".study-topic-index a")) {
-        const target = studies.find(study => "#" + study.id === link.getAttribute("href"));
-        link.hidden = Boolean(target?.hidden);
-      }
-    }
-    document.querySelector("#study-count").textContent = visible + " studies found";
-    document.querySelector("#study-empty").hidden = visible !== 0;
-  }
-  function openAnchor() {
-    const item = studies.find(x => "#" + x.id === location.hash);
-    const group = groups.find(x => "#" + x.id === location.hash);
-    if (!item && !group) return;
-    search.value = "";
-    filter();
-    (item || group).scrollIntoView({behavior: "instant", block: "start"});
-  }
-  search.addEventListener("input", filter);
-  window.addEventListener("hashchange", openAnchor);
-  document.querySelector(".study-index")?.addEventListener("click", (event) => { if (event.target.closest("a")) { search.value = ""; filter(); } });
-  filter();
-  openAnchor();
-}
 function route() {
   const relativePath = location.pathname.slice(SITE_BASE.length);
   const segment = relativePath.split("/").filter(Boolean)[0];
@@ -391,7 +374,6 @@ function route() {
   }
   initKingdomMotion();
   initSlideshow();
-  initWordSearch();
   initArtworkViewer();
   initCopyAddress();
   initializeChurchForms();
@@ -416,16 +398,20 @@ function route() {
     }
   });
   menu.closest(".site-header").addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
+    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
       menu.setAttribute("aria-expanded", "false");
       menu.setAttribute("aria-label", "Open navigation");
       document.getElementById("primary-nav").classList.remove("open");
       if (menu.offsetWidth) menu.focus();
     }
   });
-  if (!window.location.hash) {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }
+  document.addEventListener("pointerdown", (event) => {
+    if (menu.getAttribute("aria-expanded") !== "true" || menu.closest(".site-header").contains(event.target)) return;
+    menu.setAttribute("aria-expanded", "false");
+    menu.setAttribute("aria-label", "Open navigation");
+    document.getElementById("primary-nav").classList.remove("open");
+  });
+  // Let native navigation restore scroll positions on Back and Forward.
 }
 if (typeof document !== "undefined") {
   document.addEventListener("click", (event) => {

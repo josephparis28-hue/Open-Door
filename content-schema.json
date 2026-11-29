@@ -300,7 +300,7 @@
   },
   {
     "name": "themes",
-    "label": "Biblical journey",
+    "label": "Archived Biblical Foundations (not published)",
     "siteKey": "BIBLICAL_THEMES",
     "path": "data/biblical-themes.json",
     "type": "file",
@@ -312,7 +312,8 @@
         "name": "title",
         "label": "Theme",
         "type": "string",
-        "required": true
+        "required": true,
+        "readonly": true
       },
       {
         "name": "reference",
@@ -338,7 +339,7 @@
     "fields": [
       {
         "name": "heading",
-        "label": "Section heading",
+        "label": "Archived section heading (public heading fixed)",
         "type": "string",
         "required": true
       },
@@ -412,7 +413,7 @@
       },
       {
         "name": "tongues",
-        "label": "Speaking in Tongues",
+        "label": "Archived Speaking in Tongues (not published)",
         "type": "object",
         "fields": [
           {
@@ -734,7 +735,7 @@
       },
       {
         "name": "word",
-        "label": "Explore the Word",
+        "label": "Archived study page introduction (not published)",
         "type": "object",
         "fields": [
           {
@@ -761,7 +762,7 @@
   },
   {
     "name": "wordStudies",
-    "label": "Explore the Word — 36 teachings",
+    "label": "Archived Scripture studies (not published)",
     "type": "file",
     "path": "data/word-studies.json",
     "format": "json",

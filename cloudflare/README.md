@@ -27,3 +27,13 @@ This source package has not been deployed in a real Cloudflare account. Live Acc
 ## Upgrading from 4.0
 
 Version 4.1 adds 18 studies, KJV excerpt fields and optional leadership profile fields. The seed is for a new database only. If 4.0 is already deployed, export the existing D1 row and reconcile its published and draft content against the 4.1 schema (including all 36 study IDs). Preserve approved edits and keep a private backup. Existing snapshots with the old schema cannot be restored without migration. Do not run a destructive replacement of live data.
+
+## Maintenance note (4.4.3)
+
+The public build now runs in a temporary workspace, so creating a Cloudflare package leaves your development pages and domain settings untouched. The direct email link stays visible, including when direct sending is unavailable. Worker-rendered pages include social metadata and honor reduced-motion preferences from startup.
+
+## Maintenance note (4.4.4)
+
+The online page renderer now uses versioned shared asset URLs so changes to styles or scripts are easier to pick up after deployment. Domain metadata is generated only for a valid HTTPS origin. The online editor preserves the study identifiers and requires a verified Facebook link.
+
+Version 4.4.7 retires the public study page. Archived study records remain in admin state for compatibility with existing D1 revisions. Do not overwrite live data. Deploy the new public assets and generated worker together.

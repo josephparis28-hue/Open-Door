@@ -474,7 +474,7 @@ content:
       type: text
       required: true
   - name: word
-    label: Explore the Word
+    label: Archived study page introduction (not published)
     type: object
     fields:
     - name: eyebrow
@@ -490,7 +490,7 @@ content:
       type: text
       required: true
 - name: wordStudies
-  label: Explore the Word — 36 teachings
+  label: Archived Scripture studies (not published)
   type: file
   path: data/word-studies.json
   format: json

@@ -20,7 +20,6 @@ const NAV = [
   ["visit", "Plan Your Visit"],
   ["giving", "Giving"],
   ["contact", "Contact"],
-  ["word", "Explore the Word"],
 ];
 const IMAGES = {
   hero: SITE_BASE + "/assets/images/worship-hero.webp",
@@ -119,7 +118,7 @@ function upcomingEventsSection({ showAllLink = true } = {}) {
           <div>
             ${eyebrow("Gather with us")}
             <h2 id="upcoming-events-title">Upcoming Events</h2>
-            <p>Join us for worship, fellowship, and opportunities to grow together.</p>
+            <p>Join us for worship, fellowship and opportunities to grow together.</p>
           </div>
           ${showAllLink ? link("events", "View all events", "inline-reading-link") : ""}
         </div>
@@ -253,7 +252,7 @@ const beliefs = [
   [
     "The Trinity",
     "We believe in one God, eternally existing in three distinct persons: the Father, the Son, and the Holy Spirit, who are equal in divine nature, power, and glory.",
-    "Matthew 28:19, John 1:1, 2 Corinthians 13:14",
+    "Matthew 28:19, John 1:1, 2 Corinthians 13:14, Matthew 3:16–17, John 14:16–17",
   ],
   [
     "The Infallibility of Scripture",
@@ -273,9 +272,9 @@ const beliefs = [
 ];
 
 const visitSteps = () =>
-  `<section class="section section-muted" aria-labelledby="visit-steps-title"><div class="container center-heading">${eyebrow("Your first Sunday")}<h2 id="visit-steps-title">You Are Welcome Here</h2><p>A simple guide to getting acquainted with Open Door Church.</p></div><div class="container visit-steps"><article><span>01</span><h3>Explore the Church</h3><p>See photos of the exterior, welcome area, and sanctuary before your visit.</p></article><article><span>02</span><h3>Check the Details</h3><p>See our current service schedule. Get directions to ${escapeHtml(CHURCH_ADDRESS)}.</p></article><article><span>03</span><h3>Come as You Are</h3><p>Join us as we gather around worship, fellowship, and the Word of God.</p></article></div></section>`;
+  `<section class="section section-muted" aria-labelledby="visit-steps-title"><div class="container center-heading">${eyebrow("Your first Sunday")}<h2 id="visit-steps-title">You Are Welcome Here</h2><p>A simple guide to getting acquainted with Open Door Church.</p></div><div class="container visit-steps"><article><span>01</span><h3>Explore the Church</h3><p>See photos of the exterior, welcome area, and sanctuary before your visit.</p></article><article><span>02</span><h3>Check the Details</h3><p>See our current service schedule. Get directions to ${escapeHtml(CHURCH_ADDRESS)}.</p></article><article><span>03</span><h3>Come as You Are</h3><p>Join us for worship, fellowship and the teaching of God’s Word.</p></article></div></section>`;
 const visitFAQ = () =>
-  `<section class="section container faq-layout" aria-labelledby="faq-title"><div>${eyebrow("Good to know")}<h2 id="faq-title">First Visit Questions</h2><p>We want your visit to feel comfortable and straightforward.</p></div><div class="faq-list"><article class="faq-answer"><h3>Where is Open Door Church located?</h3><p>Open Door Church is at ${escapeHtml(CHURCH_ADDRESS)}<br>${directionsLinks()}</p></article><article class="faq-answer"><h3>What time are services?</h3><p>${groupedServices().map(([day, services]) => `<strong>${escapeScheduleText(day)}:</strong> ${services.map(service => `${escapeScheduleText(service.name)} at ${service.time ? escapeScheduleText(service.time) : "a time to be announced"}`).join(", ")}`).join("<br>")}.</p></article><article class="faq-answer"><h3>What will I find inside?</h3><p>Take a look at the welcome area and sanctuary photos on this page to become familiar with the space.</p></article><article class="faq-answer"><h3>How can I contact the church?</h3><p>Email ${emailLink()} or visit our ${link("contact", "Contact page")}.</p></article></div></section>`;
+  `<section class="section container faq-layout" aria-labelledby="faq-title"><div>${eyebrow("Good to know")}<h2 id="faq-title">First Visit Questions</h2><p>We want your visit to feel comfortable and straightforward.</p></div><div class="faq-list"><article class="faq-answer"><h3>Where and when do we meet?</h3><p>See the <a class="inline-reading-link" href="#service-times-title">service schedule</a> and <a class="inline-reading-link" href="#visit-location">church address and directions</a> above.</p></article><article class="faq-answer"><h3>What will I find inside?</h3><p>Our worship space includes the welcome area and sanctuary shown above. You are welcome to join us in worship and hear the Word of God.</p></article><article class="faq-answer"><h3>How can I ask a question before visiting?</h3><p>Use the <a class="inline-reading-link" href="#visit-form-title">visitor form below</a> or email ${emailLink()}.</p></article></div></section>`;
 // Accessible, reusable forms for contact, first-time visitors, and prayer requests.
 function churchForm(type) {
   const configurations = {
@@ -311,7 +310,7 @@ function churchForm(type) {
           <p class="form-privacy-note">Your email app will open with your message ready to send. Press Send to deliver it. Please avoid highly sensitive information. This form is not monitored for emergencies.</p>
         </div>
         <form class="church-form" data-form-type="${type}" method="post" action="#">
-          <p class="form-email-fallback">Email us directly at ${emailLink()} if the form is unavailable.</p>
+          <p class="form-email-fallback">If you prefer, email the church directly at ${emailLink()}.</p>
           <fieldset class="church-form-fields" disabled>
             <legend class="visually-hidden">${configuration.heading}</legend>
           <div class="form-row">
@@ -371,8 +370,7 @@ function churchForm(type) {
               : ""
           }
           <div class="form-field">
-            ${type === "contact" ? '<p class="form-privacy-note">Share your question and the guidance you are seeking. Please avoid including highly sensitive personal information.</p>' : ""}
-            <label for="${type}-message">${isPrayer ? "Prayer request" : type === "contact" ? "Your question or message" : "Additional questions (optional)"}</label>
+            <label for="${type}-message">${isPrayer ? "Prayer request (required)" : type === "contact" ? "Your question or message (required)" : "Additional questions (optional)"}</label>
             <textarea id="${type}-message" name="message" ${type === "contact" ? 'placeholder="What would you like to ask or understand?"' : ""} rows="6" minlength="5" maxlength="4000" ${type === "visit" ? "" : "required"}></textarea>
           </div>
           <div class="form-field form-anti-spam" aria-hidden="true">
@@ -389,7 +387,7 @@ function churchForm(type) {
 }
 
 const centennialTimeline = () =>
-  `<section class="section timeline-section"><div class="container"><div class="center-heading">${eyebrow("Our story continues")}<h2>A Century of Faith and Purpose</h2><p>Honoring our beginning and looking ahead without losing sight of the Kingdom of Heaven.</p></div><div class="timeline-grid"><article><span class="timeline-year">1926</span><h3>A Church Is Established</h3><p>Open Door Church was established in November 1926.</p></article><article><span class="timeline-year">2026</span><h3>A Century of Faith</h3><p>November 2026 marks 100 years since the church’s establishment.</p></article><article><span class="timeline-year">Beyond</span><h3>Our Mission Continues</h3><p>We remain committed to equipping believers spiritually and naturally.</p></article></div></div></section>`;
+  `<section class="section timeline-section"><div class="container"><div class="center-heading">${eyebrow("Our story continues")}<h2>A Century of Faith and Purpose</h2><p>We give thanks for God’s faithfulness and the generations who have carried this ministry forward.</p></div><div class="timeline-grid"><article><span class="timeline-year">1926</span><h3>A Church Is Established</h3><p>Open Door Church was established in November 1926.</p></article><article><span class="timeline-year">2026</span><h3>A Century of Faith</h3><p>November 2026 marks 100 years since the church’s establishment.</p></article><article><span class="timeline-year">Beyond</span><h3>Our Mission Continues</h3><p>We remain committed to equipping believers spiritually and naturally.</p></article></div></div></section>`;
 
 const SLIDES = [
   {
@@ -418,7 +416,7 @@ const SLIDES = [
   },
 ];
 function slideshow() {
-  return `<section class="section showcase-section" aria-labelledby="showcase-title"><div class="container"><div class="section-topline">${eyebrow("Worship and fellowship")}<span class="fine-rule"></span></div><div class="section-heading-row"><h2 id="showcase-title">Life at Open Door</h2><p>A glimpse of the people, spaces, and heritage of Open Door Church.</p></div><div class="church-slideshow" aria-roledescription="carousel" aria-label="Church photographs"><div class="slide-stage">${SLIDES.map((slide, i) => `<figure class="church-slide ${i === 0 ? "is-active" : ""}" aria-hidden="${i !== 0}"><img src="${slide.src}" alt="${slide.alt}" ${photoDimensions(slide.src)} loading="${i === 0 ? "eager" : "lazy"}"><figcaption><strong>${slide.title}</strong><span>${slide.subtitle}</span></figcaption></figure>`).join("")}</div><div class="slide-toolbar"><button type="button" class="slide-arrow slide-prev" aria-label="Previous photo">←</button><div class="slide-dots" aria-label="Choose a photo">${SLIDES.map((_, i) => `<button type="button" class="slide-dot ${i === 0 ? "is-active" : ""}" data-slide="${i}" aria-label="Show photo ${i + 1}" aria-current="${i === 0}"></button>`).join("")}</div><button type="button" class="slide-arrow slide-next" aria-label="Next photo">→</button><button type="button" class="slide-play" aria-label="Pause slideshow">Pause</button></div></div></div></section>`;
+  return `<section class="section showcase-section" aria-labelledby="showcase-title"><div class="container"><div class="section-topline">${eyebrow("Worship and fellowship")}<span class="fine-rule"></span></div><div class="section-heading-row"><h2 id="showcase-title">Life at Open Door</h2><p>A glimpse of worship and fellowship at Open Door Church.</p></div><div class="church-slideshow" aria-roledescription="carousel" aria-label="Church photographs"><div class="slide-stage">${SLIDES.map((slide, i) => `<figure class="church-slide ${i === 0 ? "is-active" : ""}" aria-hidden="${i !== 0}"><img src="${slide.src}" alt="${slide.alt}" ${photoDimensions(slide.src)} loading="${i === 0 ? "eager" : "lazy"}"><figcaption><strong>${slide.title}</strong><span>${slide.subtitle}</span></figcaption></figure>`).join("")}</div><div class="slide-toolbar"><button type="button" class="slide-arrow slide-prev" aria-label="Previous photo">←</button><div class="slide-dots" aria-label="Choose a photo">${SLIDES.map((_, i) => `<button type="button" class="slide-dot ${i === 0 ? "is-active" : ""}" data-slide="${i}" aria-label="Show photo ${i + 1}" aria-current="${i === 0}"></button>`).join("")}</div><button type="button" class="slide-arrow slide-next" aria-label="Next photo">→</button><button type="button" class="slide-play" aria-label="Pause slideshow">Pause</button></div></div></div></section>`;
 }
 const escapeHtml = (value) =>
   String(value ?? "").replace(
@@ -466,7 +464,7 @@ const GALLERY_MEANING = {
   ]
 };
 function galleryDescription(text) {
-  return escapeHtml(text).replace(/\((Ephesians 1:7|John 4:23–24)\)/g, (_, reference) => `(${bibleReferenceLinks(reference)})`);
+  return linkedScriptureProse(text);
 }
 function kingdomGallery() {
   return `
@@ -493,7 +491,7 @@ function kingdomGallery() {
               >
               </a>
               <figcaption>
-                <strong>${GALLERY_MEANING[scene.slug] ? `<a class="inline-reading-link gallery-study-title" href="${SITE_BASE}/word/#${GALLERY_MEANING[scene.slug][1]}">${escapeHtml(scene.title)}</a>` : escapeHtml(scene.title)}</strong>
+                <strong>${escapeHtml(scene.title)}</strong>
                 <small>${bibleReferenceLinks(scene.verse)}</small>
                 ${GALLERY_MEANING[scene.slug] ? `<p>${galleryDescription(GALLERY_MEANING[scene.slug][0])}</p>` : ""}
               </figcaption>
@@ -507,20 +505,20 @@ function kingdomGallery() {
   `;
 }
 
-// Full lettered versions of cropped scenes, fitted into the original banner dimensions.
+// Use complete artwork, including its original lettering, without forced crop ratios.
 const FULL_BANNER_ART = {
-  "set-1-living-word-scene.webp": ["set-1-living-word-display.webp", 512, 328],
-  "set-1-holy-spirit-scene.webp": ["set-1-holy-spirit-display.webp", 512, 328],
-  "set-2-cross-scene.webp": ["set-2-cross.webp", 512, 260],
+  "set-1-living-word-scene.webp": "set-1-living-word-display.webp",
+  "set-1-holy-spirit-scene.webp": "set-1-holy-spirit-display.webp",
+  "set-2-throne-room-scene.webp": "set-2-throne-room.webp",
+  "set-2-holy-spirit-scene.webp": "set-2-holy-spirit.webp",
+  "set-2-cross-scene.webp": "set-2-cross.webp",
 };
 
 function kingdomBanner(slug, title, subtitle) {
-  const full = FULL_BANNER_ART[slug];
-  const file = full ? full[0] : slug;
-  const frameRatio = full ? ` style="--banner-frame-ratio: ${full[1]} / ${full[2]}" class="full-lettered-banner"` : "";
+  const file = FULL_BANNER_ART[slug] || slug;
   return `
     <section class="kingdom-banner reveal-on-scroll" aria-label="${title}">
-      <img src="${SITE_BASE}/assets/images/kingdom/${file}"${frameRatio} alt="" loading="lazy" decoding="async">
+      <img src="${SITE_BASE}/assets/images/kingdom/${file}" alt="" loading="lazy" decoding="async">
       <div class="container kingdom-banner-content kingdom-glass">
         <p class="eyebrow">The Kingdom of Heaven</p>
         <h2>${title}</h2>
@@ -543,7 +541,7 @@ function kingdomPageArtwork(page) {
     return `<div class="kingdom-page-art" >
         ${files.map(([file, title, verse, alt = title]) => `<figure class="kingdom-page-art-frame">
             <img src="${SITE_BASE}/assets/images/kingdom/${file}" alt="${alt}" loading="lazy" decoding="async">
-            <figcaption><strong>${title}</strong><small>${verse}</small></figcaption>
+            <figcaption><strong>${escapeHtml(title)}</strong><small>${bibleReferenceLinks(verse)}</small></figcaption>
         </figure>`).join("")}
     </div>`;
 }
@@ -630,7 +628,7 @@ const PAGE_FOCUS = {
 };
 // Blue Letter Bible KJV passage links, including abbreviated continuation references.
 function bibleReferenceLinks(references) {
-  const books = {Isaiah:"isa", Exodus:"exo", Colossians:"col", Ephesians:"eph", "2 Corinthians":"2co", Romans:"rom", Acts:"act", John:"jhn", Galatians:"gal", Luke:"luk", "1 Corinthians":"1co", James:"jas", "1 John":"1jo", Matthew:"mat", Philippians:"phl", Hebrews:"heb", "1 Peter":"1pe", "1 Thessalonians":"1th", Psalm:"psa", Proverbs:"pro", Revelation:"rev", Genesis:"gen", Jeremiah:"jer", "2 Peter":"2pe", "2 Timothy":"2ti", "1 Timothy":"1ti", Jude:"jud", "2 John":"2jo", "3 John":"3jo", Micah:"mic", Deuteronomy:"deu", Mark:"mar"};
+  const books = {Isaiah:"isa", Exodus:"exo", Colossians:"col", Ephesians:"eph", "2 Corinthians":"2co", Romans:"rom", Acts:"act", John:"jhn", Galatians:"gal", Luke:"luk", "1 Corinthians":"1co", James:"jas", "1 John":"1jo", Matthew:"mat", Philippians:"phl", Hebrews:"heb", "1 Peter":"1pe", "1 Thessalonians":"1th", Psalm:"psa", Proverbs:"pro", Revelation:"rev", Genesis:"gen", Jeremiah:"jer", "2 Peter":"2pe", "2 Timothy":"2ti", "1 Timothy":"1ti", Jude:"jud", "2 John":"2jo", "3 John":"3jo", Micah:"mic", Deuteronomy:"deu", Mark:"mar", Habakkuk:"hab", Malachi:"mal"};
   let book = "", chapter = "";
   const links = String(references).replaceAll("–", "-").split(/[;,]/).map(part => {
     const ref = part.trim();
@@ -640,16 +638,39 @@ function bibleReferenceLinks(references) {
     if (full) { [, book, chapter, verse = ""] = full; label = `${book} ${chapter}${verse ? ":" + verse : ""}`; }
     else if (continuation && book) { [, chapter, verse] = continuation; label = `${book} ${chapter}:${verse}`; }
     else if (/^\d+(?:-\d+)?$/.test(ref) && book && chapter) { verse = ref; label = `${book} ${chapter}:${verse}`; }
-    const url = books[book] && label.startsWith(book + " ") ? `https://www.blueletterbible.org/kjv/${books[book]}/${chapter}/${verse ? verse + "/" : ""}` : `https://www.blueletterbible.org/search/search.cfm?Criteria=${encodeURIComponent(label)}&t=KJV`;
-    return `<a class="inline-reading-link bible-reference-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="Read in Blue Letter Bible (KJV, opens in a new tab)">${escapeHtml(label.replaceAll("-", "–"))}<span class="visually-hidden"> (Blue Letter Bible, KJV, new tab)</span></a>`;
+    // A chapter link at the first verse keeps the whole passage in context.
+    // Preserve the complete range in the displayed reference.
+    const firstVerse = verse.split("-")[0];
+    const url = books[book] && label.startsWith(book + " ") ? `https://www.blueletterbible.org/kjv/${books[book]}/${chapter}/${firstVerse ? firstVerse + "/" : ""}` : `https://www.blueletterbible.org/search/search.cfm?Criteria=${encodeURIComponent(label)}&t=KJV`;
+    const rangeHint = verse.includes("-") ? ", chapter opens at first verse" : "";
+    return `<a class="inline-reading-link bible-reference-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="Read in Blue Letter Bible (KJV${rangeHint}, opens in a new tab)">${escapeHtml(label.replaceAll("-", "–"))}<span class="visually-hidden"> (Blue Letter Bible, KJV${rangeHint}, new tab)</span></a>`;
   });
   return links.join(", ");
 }
 
-function bibleLinks(references) {
-  return `<p class="bible-reading">Read in Blue Letter Bible (KJV): ${bibleReferenceLinks(references)}</p>`;
+// Escape editable prose before adding links to explicitly named Scripture passages.
+// Bible quotations are rendered separately and are not rewritten.
+function linkedScriptureProse(text) {
+  return escapeHtml(text).replace(/\b(?:(?:[1-3] )?(?:John|Corinthians|Thessalonians|Timothy|Peter)|Genesis|Exodus|Deuteronomy|Isaiah|Jeremiah|Psalm|Proverbs|Micah|Habakkuk|Malachi|Matthew|Mark|Luke|Acts|Romans|Galatians|Ephesians|Philippians|Colossians|Hebrews|James|Jude|Revelation) \d+:\d+(?:[–-]\d+)?/g, reference => bibleReferenceLinks(reference));
 }
 
+function bibleLinks(references) {
+  return `<p class="bible-reading">Read the passages (Blue Letter Bible, KJV): ${bibleReferenceLinks(references)}</p>`;
+}
+
+const NEXT_READING = {
+  home: ["beliefs", "what we believe", "Learn more about"],
+  about: ["leadership", "our leadership", "Get to know"],
+  leadership: ["ministries", "our ministries", "Discover opportunities to serve through"],
+  beliefs: ["vision", "our vision and mission", "Learn more about"],
+  vision: ["beliefs", "what we believe", "Learn more about"],
+  ministries: ["visit", "a worship service", "Join us for"],
+  events: ["visit", "your first visit", "Learn what to expect on"],
+  sermons: ["beliefs", "what we believe", "Learn more about"],
+  visit: ["beliefs", "what we believe", "Get to know"],
+  giving: ["ministries", "our ministries", "Discover ways to serve through"],
+  contact: ["beliefs", "what we believe", "Learn more about"]
+};
 function scriptureSection(page) {
   const focus = PAGE_FOCUS[page];
   const verses = scriptureFoundations[page] || [];
@@ -658,8 +679,8 @@ function scriptureSection(page) {
     <section class="section scripture-foundation-section" aria-labelledby="scripture-${page}-title">
       <div class="container">
         <div class="center-heading">
-          ${eyebrow("Our Foundation Is Jesus Christ · 1 Corinthians 3:11")}
-          <h2 id="scripture-${page}-title"><a class="inline-reading-link" href="${SITE_BASE}/word/#${focus[3]}">${escapeHtml(focus[0])}</a></h2>
+          ${eyebrow(`Our Foundation Is Jesus Christ · ${bibleReferenceLinks("1 Corinthians 3:11")}`)}
+          <h2 id="scripture-${page}-title">${escapeHtml(focus[0])}</h2>
           <p class="scripture-reference">${bibleReferenceLinks(focus[1])} · Context</p><p>${escapeHtml(focus[2])}</p>
           
         </div>
@@ -671,13 +692,13 @@ function scriptureSection(page) {
             <article class="scripture-foundation-card">
               <p class="scripture-reference">${bibleReferenceLinks(reference)} · ${quotation ? "KJV" : "Scripture summary"}</p>
               ${quotation ? `<blockquote><p>${escapeHtml(quotation)}</p></blockquote>` : ""}
-              <p>${escapeHtml(explanation)}</p>
+              <p>${linkedScriptureProse(explanation)}</p>
             </article>
           `,
             )
             .join("")}
         </div>
-        <div class="teaching-actions"><a class="button button-outline question-button" href="${SITE_BASE}/contact/?topic=${focus[4]}#contact-form-title">Ask a Question</a></div>
+        <p class="reflection-next">${NEXT_READING[page] ? `${NEXT_READING[page][2]} ${link(NEXT_READING[page][0], NEXT_READING[page][1], "inline-reading-link")}.` : ""} ${page !== "contact" ? `For guidance, <a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=${focus[4]}#contact-form-title">ask the church a question</a>.` : ""}</p>
       </div>
     </section>
   `;
@@ -755,13 +776,10 @@ function leadershipProfiles() {
         ${eyebrow("Our leader")}
         <h2 id="pastor-story-title">${hasPastor ? escapeHtml(pastor.name) : "Our Pastor"}</h2>
         ${hasPastor ? `<p class="leadership-role">${escapeHtml(pastor.title || "Pastor")}</p>` : ""}
-        ${story || (hasPastor ? "" : "<p>Our pastor’s approved profile will be shared when available. In the meantime, you are welcome to contact the church.</p>")}
+        ${story || (hasPastor ? "" : "<p>Our pastor’s approved profile will be shared when available.</p>")}
         ${hasPastor ? leadershipDetails(pastor) : ""}
         ${hasPastor && pastor.scripture ? `<p class="verse">${bibleReferenceLinks(pastor.scripture)}</p>` : ""}
-        <div class="pastor-actions actions">
-          <p>Watch our ${link("sermons", "worship services", "inline-reading-link")} to learn more about Open Door.</p>
-          <a class="button button-outline" href="${SITE_BASE}/contact/?topic=pastoral#contact-form-title">Request Pastoral Guidance</a>
-        </div>
+        <p>Watch our ${link("sermons", "worship services", "inline-reading-link")} to learn more about Open Door, or <a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=pastoral#contact-form-title">request pastoral guidance</a>.</p>
       </div>
     </section>
     ${journey.length || (hasPastor && pastor.vision) ? `
@@ -781,7 +799,7 @@ function leadershipProfiles() {
       <div class="container center-heading">${eyebrow("Serving one another in love")}<h2 id="leadership-team-title">Our Leadership Team</h2><p>Christ calls His people to serve one another and build up the body in love.</p></div>
       ${leaders.length ? `<div class="container leadership-directory">${Array.from(groups, ([group, people])=>`<section class="leadership-group"><h3>${escapeHtml(group)}</h3><div class="leadership-team-grid">${people.map(leadershipCard).join("")}</div></section>`).join("")}</div>` : `<div class="container narrow center-heading"><p>Approved leadership profiles will be added as they become available. Contact the church to learn more about leadership and ministries.</p>${link("ministries", "Explore Ministries", "inline-reading-link")}</div>`}
     </section>
-    <section class="section container leadership-service" aria-labelledby="leadership-service-title"><div class="center-heading">${eyebrow("Christ our example")}<h2 id="leadership-service-title">Called to Serve, Not to Be Served</h2><blockquote class="study-excerpt"><p>“For even the Son of man came not to be ministered unto, but to minister, and to give his life a ransom for many.”</p><cite>${bibleReferenceLinks("Mark 10:45")} · KJV</cite></blockquote><p>Jesus teaches servant leadership. Peter calls elders to care for God’s flock willingly and lead by example under the chief Shepherd (1 Peter 5:2–4).</p></div><div class="feature-grid leadership-service-grid"><article class="feature-card"><h3>Pastoral Guidance</h3><p>Connect with the church for biblical questions, prayer and pastoral care.</p><a class="button button-outline" href="${SITE_BASE}/contact/?topic=pastoral#contact-form-title">Request Guidance</a></article><article class="feature-card"><h3>Ministries & Service</h3><p>Learn about opportunities to serve the body of Christ.</p>${link("ministries","Explore Ministries","inline-reading-link")}</article><article class="feature-card"><h3>Prayer & Encouragement</h3><p>Share a prayer request with the church.</p><a class="button button-outline" href="${SITE_BASE}/contact/#prayer-form-title">Request Prayer</a></article></div></section>
+    <section class="section container leadership-service" aria-labelledby="leadership-service-title"><div class="center-heading">${eyebrow("Christ our example")}<h2 id="leadership-service-title">Called to Serve, Not to Be Served</h2><blockquote class="study-excerpt"><p>“For even the Son of man came not to be ministered unto, but to minister, and to give his life a ransom for many.”</p><cite>${bibleReferenceLinks("Mark 10:45")} · KJV</cite></blockquote><p>Jesus teaches servant leadership. Peter calls elders to care for God’s flock willingly and lead by example under the chief Shepherd (${bibleReferenceLinks("1 Peter 5:2–4")}).</p></div><div class="feature-grid leadership-service-grid"><article class="feature-card"><h3>Pastoral Guidance</h3><p>Connect with the church for biblical questions, prayer and pastoral care.</p><a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=pastoral#contact-form-title">Contact the church for guidance</a></article><article class="feature-card"><h3>Ministries & Service</h3><p>Learn about opportunities to serve the body of Christ.</p>${link("ministries","Explore Ministries","inline-reading-link")}</article><article class="feature-card"><h3>Prayer & Encouragement</h3><p>We welcome your <a class="inline-reading-link" href="${SITE_BASE}/contact/#prayer-form-title">prayer requests</a>.</p></article></div></section>
   `;
 }
 function ministryDirectory() {
@@ -796,17 +814,16 @@ function editableIntro(page) {
   const sections = {
     about: [["Our history", "history-story"], ["Scripture & reflection", "scripture-about-title"]],
     leadership: [["Our leadership", "pastor-story-title"], ["Biblical leadership", "scripture-leadership-title"]],
-    beliefs: [["What we believe", "belief-statements"], ["Baptism & the Spirit", "baptism-holy-spirit-title"], ["Deliverance", "deliverance"]],
-    vision: [["Our mission", "mission-scripture-title"], ["Seven Biblical Foundations", "spiritual-journey-title"]],
+    beliefs: [["What we believe", "belief-statements"], ["Water Baptism", "water-baptism"], ["Receiving the Holy Spirit", "receiving-the-holy-spirit"]],
+    vision: [["Our mission", "mission-scripture-title"], ["Scripture & reflection", "scripture-vision-title"]],
     ministries: [["Ways to connect", "ministries-overview"], ["Spiritual gifts & service", "scripture-ministries-title"]],
     events: [["Upcoming events", "upcoming-events-title"], ["Fellowship", "scripture-events-title"]],
     sermons: [["Watch services", "sermons-media"], ["Scripture & reflection", "scripture-sermons-title"]],
     visit: [["Service times", "service-times-title"], ["What to expect", "visit-steps-title"], ["First visit questions", "faq-title"], ["Plan a visit", "visit-form-title"]],
     giving: [["Biblical giving", "giving-heading"], ["Online giving", "tithely-heading"]],
     contact: [["Ask a question", "contact-form-title"], ["Request prayer", "prayer-form-title"]],
-    word: [["Browse all studies", "study-title"], ["Deeper understanding", "deeper-understanding"]],
   }[page] || [];
-  return `<div class="page-intro container royal-intro">${eyebrow(escapeHtml(copy.eyebrow))}<h1>${escapeHtml(copy.heading)}</h1><p class="lead">${escapeHtml(copy.description)}</p>${focus ? `<p class="intro-scripture"><span>Scripture focus</span> ${bibleReferenceLinks(focus[1])}</p>` : `<p class="intro-scripture"><span>Scripture focus</span> ${bibleReferenceLinks("1 Corinthians 2:10–16")}</p>`}${sections.length && ["contact","visit","word"].includes(page) ? `<nav class="page-jump-links" aria-label="On this page">${sections.map(([label,id])=>`<a class="inline-reading-link" href="#${id}">${label}</a>`).join("")}</nav>` : ""}</div>`;
+  return `<div class="page-intro container royal-intro">${eyebrow(escapeHtml(copy.eyebrow))}<h1>${escapeHtml(copy.heading)}</h1><p class="lead">${escapeHtml(copy.description)}</p>${focus ? `<p class="intro-scripture"><span>Scripture focus</span> ${bibleReferenceLinks(focus[1])}</p>` : `<p class="intro-scripture"><span>Scripture focus</span> ${bibleReferenceLinks("1 Corinthians 2:10–16")}</p>`}${sections.length && ["contact","visit","beliefs","vision","giving"].includes(page) ? `<nav class="page-jump-links" aria-label="On this page">${sections.map(([label,id])=>`<a class="inline-reading-link" href="#${id}">${label}</a>`).join("")}</nav>` : ""}</div>`;
 }
 
 function spiritualTeaching() {
@@ -814,14 +831,12 @@ function spiritualTeaching() {
   const topics = [
     ["waterBaptism", "water-baptism", "baptism"],
     ["holySpirit", "receiving-the-holy-spirit", "holy-spirit"],
-    ["tongues", "speaking-in-tongues", "tongues"],
   ];
   return `
     <section class="section scripture-foundation-section spiritual-teaching" id="baptism-holy-spirit" aria-labelledby="baptism-holy-spirit-title">
       <div class="container">
         <div class="center-heading">
-          ${eyebrow("Foundations of faith")}
-          <h2 id="baptism-holy-spirit-title">${escapeHtml(teaching.heading)}</h2>
+          <h2 id="baptism-holy-spirit-title">Water Baptism & Receiving the Holy Spirit</h2>
           <p>${escapeHtml(teaching.introduction)}</p>
         </div>
         <blockquote class="teaching-verse">
@@ -832,93 +847,24 @@ function spiritualTeaching() {
           ${topics.map(([key, id, contactTopic], i) => {
             const item = teaching[key];
             return `<article class="scripture-foundation-card" id="${id}" aria-labelledby="${id}-title">
-              <p class="scripture-reference">0${i + 1} · Biblical teaching</p>
-              <h3 id="${id}-title"><a class="inline-reading-link" href="${SITE_BASE}/word/#${contactTopic}">${escapeHtml(item.heading)}</a></h3>
+              <h3 id="${id}-title">${escapeHtml(item.heading)}</h3>
               <p><strong>${escapeHtml(item.subtitle)}</strong></p>
-              <p>${escapeHtml(item.description)}</p>
+              <p>${linkedScriptureProse(item.description)}</p>
               <p class="scripture-reference teaching-references">${bibleReferenceLinks(item.references)}</p>
-              <p class="study-question">Have questions? <a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=${contactTopic}#contact-form-title" aria-label="Ask a question about ${escapeHtml(item.heading)}">Ask about ${escapeHtml(item.heading)}</a>.</p>
+              <p class="study-question">${key === "waterBaptism" ? `If you would like to be baptized, <a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=baptism&amp;intent=request#contact-form-title">request water baptism</a>.` : `If you would like prayer, <a class="inline-reading-link" href="${SITE_BASE}/contact/?prayerTopic=holy-spirit#prayer-form-title">request prayer for the Holy Spirit</a>.`} You may also <a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=${contactTopic}#contact-form-title">ask a question</a>.</p>
             </article>`;
           }).join("")}
         </div>
-        <article class="scripture-foundation-card deliverance-feature" id="deliverance"><h3><a class="inline-reading-link" href="${SITE_BASE}/word/#deliverance">Deliverance</a> and <a class="inline-reading-link" href="${SITE_BASE}/word/#warfare">Spiritual Warfare</a></h3><p>Through Christ we receive redemption and freedom from darkness. Stand in His strength through prayer, truth and faith, seeking wise guidance without fear.</p><p class="verse">${bibleReferenceLinks("Colossians 1:13–14, Ephesians 6:10–18")}</p><div class="teaching-actions"><a class="button button-outline question-button" href="${SITE_BASE}/contact/?topic=deliverance#contact-form-title">Ask a Question</a></div></article>
-        <div class="teaching-actions">
-          <a class="button button-primary" href="${SITE_BASE}/contact/?topic=baptism&amp;intent=request#contact-form-title">Request Water Baptism</a>
-          <a class="button button-outline" href="${SITE_BASE}/contact/?prayerTopic=holy-spirit#prayer-form-title">Request Prayer for the Holy Spirit</a>
-          <a class="teaching-return" href="${SITE_BASE}/vision/#spiritual-journey-title">Explore the Seven Biblical Foundations</a>
-        </div>
+
       </div>
     </section>`;
 }
 
-function spiritualJourney() {
-  const studyIds = ["gospel", "baptism", "holy-spirit", "renewing", "discernment", "resurrection", "abiding"];
-  const verses = [
-    ["Mark 1:15", "repent ye, and believe the gospel."],
-    ["Romans 6:4", "even so we also should walk in newness of life."],
-    ["Acts 2:38", "and ye shall receive the gift of the Holy Ghost."],
-    ["Romans 12:2", "but be ye transformed by the renewing of your mind"],
-    ["1 Corinthians 2:10", "for the Spirit searcheth all things, yea, the deep things of God."],
-    ["Hebrews 12:2", "Looking unto Jesus the author and finisher of our faith;"],
-    ["John 15:4", "Abide in me, and I in you."]
-  ];
-  const reflections = ["How am I responding to the gospel of Jesus Christ?", "What does walking in newness of life mean for me?", "How can I seek God’s guidance and walk in the Spirit?", "What thoughts and habits need to be brought into agreement with Scripture?", "How does this passage point me to God’s wisdom in Christ?", "What weight and sin can I lay aside as I look unto Jesus?", "How can I remain faithful and bear fruit in Christ?"];
-  return `<section class="section section-muted spiritual-journey" aria-labelledby="spiritual-journey-title">
-    <div class="container center-heading">${eyebrow("Growing in Christ")}<h2 id="spiritual-journey-title">Seven Biblical Foundations for Spiritual Growth</h2><p>A biblical journey of faith, spiritual transformation, maturity and steadfastness in Christ. These foundations point to Scripture, and they are not a checklist that earns salvation or measures spiritual standing.</p><blockquote class="journey-anchor">“For other foundation can no man lay than that is laid, which is Jesus Christ.” <cite>${bibleReferenceLinks("1 Corinthians 3:11")} · KJV</cite></blockquote></div>
-    <ol class="container spiritual-journey-list">${SITE_CONTENT.BIBLICAL_THEMES.map((theme, index) => `<li><div><h3><a class="inline-reading-link" href="${SITE_BASE}/word/#${studyIds[index]}">${escapeHtml(theme.title)}</a></h3><blockquote class="foundation-verse">“${escapeHtml(verses[index][1])}”<cite>${bibleReferenceLinks(verses[index][0])} · KJV · Excerpt</cite></blockquote><p>${escapeHtml(theme.description)}</p>${index === 5 ? "<p>Hebrews also calls believers to lay aside every weight and the sin that so easily besets them.</p>" : ""}<p class="verse">${bibleReferenceLinks(theme.reference)}</p><p class="foundation-reflection"><strong>Reflect:</strong> ${escapeHtml(reflections[index] || "How can I put this truth into practice?")}</p>${theme.title === "Be Baptized" ? `<a class="text-link" href="${SITE_BASE}/beliefs/#water-baptism">Learn about water baptism</a>` : theme.title === "Receive the Holy Spirit" ? `<a class="text-link" href="${SITE_BASE}/beliefs/#receiving-the-holy-spirit">Learn about receiving the Holy Spirit and speaking in tongues</a>` : ""}</div></li>`).join("")}</ol>
-  </section>`;
-}
 
-const STUDY_GROUPS = [
-  ["knowing-god", "Knowing God", "John 17:3", ["gospel", "nature-of-god", "jesus-christ", "salvation", "new-birth", "eternal-life", "resurrection", "return-of-christ"]],
-  ["walking-spirit", "Walking in the Spirit", "Galatians 5:25", ["baptism", "holy-spirit", "tongues", "gifts", "prayer-fasting"]],
-  ["freedom-transformation", "Freedom and Transformation", "Romans 12:2", ["deliverance", "healing", "warfare", "renewing", "sanctification", "holiness", "forgiveness", "temptation"]],
-  ["deeper-understanding", "The Deep Things of God", "1 Corinthians 2:10", ["discernment", "mystery", "fullness", "mind-of-christ", "inner-man", "image-of-christ", "glory-of-god", "gods-will"]],
-  ["kingdom-living", "Living in the Kingdom", "John 15:5", ["kingdom-authority", "kingdom-of-god", "fruit", "abiding", "love-of-god", "lords-supper", "unity-spirit"]],
-];
-function studyGroups() {
-  const all = SITE_CONTENT.WORD_STUDIES;
-  const assigned = new Set(STUDY_GROUPS.flatMap(g => g[3]));
-  const groups = STUDY_GROUPS.map(([id, title, verse, ids]) => ({id, title, verse, studies: ids.map(key => all.find(t => t.id === key)).filter(Boolean)}));
-  const extra = all.filter(t => !assigned.has(t.id));
-  if (extra.length) groups.push({id: "further-studies", title: "Further Studies", verse: "", studies: extra});
-  return groups.filter(g => g.studies.length);
-}
-function journeyPractice() {
-  const practices = [
-    ["Read", "Read the passage in its context.", "Acts 17:11"],
-    ["Understand", "Consider what the passage teaches about God and Christ.", "Colossians 2:2–3"],
-    ["Reflect", "Examine your response to the Word.", "James 1:23–25"],
-    ["Pray", "Ask God for wisdom and guidance.", "James 1:5"],
-    ["Apply", "Put what Scripture teaches into practice.", "James 1:22"],
-    ["Continue", "Abide in Christ and encourage one another.", "John 15:4–5, Hebrews 10:24–25"],
-  ];
-  return `<section class="section container journey-practice" aria-labelledby="journey-practice-title"><div class="center-heading">${eyebrow("From hearing to living the Word")}<h2 id="journey-practice-title">A Way to Study Scripture</h2><p>These are suggested study practices, not requirements for salvation. Return to the Scriptures, seek God's wisdom and grow alongside other believers.</p></div><div class="journey-practice-grid">${practices.map(([title, description, verse]) => `<article><h3>${title}</h3><p>${description}</p><p class="verse">${bibleReferenceLinks(verse)}</p></article>`).join("")}</div></section>`;
-}
-function studyContactTopic(id, topicFor) {
-  const map = {gospel:"salvation", sanctification:"holiness", "mind-of-christ":"deep-things", "inner-man":"deep-things", "image-of-christ":"discipleship", "love-of-god":"discipleship", "glory-of-god":"deep-things", forgiveness:"biblical-understanding", temptation:"discipleship", "return-of-christ":"resurrection", "unity-spirit":"discipleship"};
-  const topic = map[id] || topicFor[id] || id;
-  return SITE_CONTENT.CONTACT_TOPICS.some(g=>g.topics.some(t=>t.id===topic)) ? topic : "biblical-understanding";
-}
 function gospelInvitation() {
-  return `<section class="section container gospel-invitation" aria-labelledby="gospel-title"><div class="center-heading">${eyebrow("The Gospel of Jesus Christ")}<h2 id="gospel-title">Christ Died for Our Sins and Rose Again</h2><blockquote class="study-excerpt"><p>“Christ died for our sins according to the scriptures;”</p><cite>${bibleReferenceLinks("1 Corinthians 15:3")} · KJV · Excerpt</cite></blockquote><p>Paul reminds believers of the gospel: Christ died for our sins, was buried and rose again the third day according to the Scriptures. Our hope rests in Jesus Christ, not our own achievements. <a class="inline-reading-link" href="${SITE_BASE}/word/#gospel">Read the gospel</a>, respond in repentance and faith, and continue learning what it means to follow Him.</p><div class="actions"><a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=salvation#contact-form-title">Ask about salvation</a></div></div></section>`;
+  return `<section class="section container gospel-invitation" aria-labelledby="gospel-title"><div class="center-heading">${eyebrow("The Gospel of Jesus Christ")}<h2 id="gospel-title">Christ Died for Our Sins and Rose Again</h2><blockquote class="study-excerpt"><p>“Christ died for our sins according to the scriptures;”</p><cite>${bibleReferenceLinks("1 Corinthians 15:3")} · KJV · Excerpt</cite></blockquote><p>Paul reminds believers of the gospel: Christ died for our sins, was buried and rose again the third day according to the Scriptures. Our hope rests in Jesus Christ, not our own achievements. Read ${bibleReferenceLinks("1 Corinthians 15:1–4")}, respond in repentance and faith, and continue learning what it means to follow Him.</p><div class="actions"><a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=salvation#contact-form-title">Ask about salvation</a></div></div></section>`;
 }
-function wordLibrary() {
-  const topicFor = {"nature-of-god":"biblical-understanding","jesus-christ":"salvation",mystery:"deep-things",fullness:"deep-things",fruit:"discipleship","kingdom-authority":"gods-will",abiding:"discipleship","eternal-life":"salvation"};
-  return `${editableIntro("word")}
-    <section class="section container center-heading deep-word-invitation"><h2>The Deep Things of God</h2><blockquote>“But God hath revealed them unto us by his Spirit: for the Spirit searcheth all things, yea, the deep things of God.”</blockquote><p class="verse">${bibleReferenceLinks("1 Corinthians 2:10")} · KJV</p><p>In 1 Corinthians 2, Paul contrasts human wisdom with the wisdom of God revealed by the Spirit, centered on Jesus Christ crucified. These studies point to Scripture, and their explanations, reflection questions and prayers are not additional Scripture. Examine what you read in the light of God’s Word, and explore the ${link("vision", "Seven Biblical Foundations", "inline-reading-link")}.</p></section>
-    <section class="section section-muted word-library" aria-labelledby="study-title">
-      <div class="container">
-        <div class="study-library-heading"><div>${eyebrow("Read · Reflect · Apply")}<h2 id="study-title">Scripture Studies</h2><p>Follow the five themes below, or search for a teaching or passage. Read, understand, reflect, pray and apply the Word at your own pace. These themes are not a sequence of salvation.</p></div><div class="study-search-wrap"><label for="study-search">Search teachings or Scripture references</label><input id="study-search" type="search" placeholder="Search the Word" hidden><p id="study-count" role="status"></p></div></div>
-        <nav class="study-index" aria-label="Study themes">${studyGroups().map(g=>`<a class="inline-reading-link" href="#${g.id}">${escapeHtml(g.title)}</a>`).join('<span aria-hidden="true"> · </span>')}</nav>
-        ${studyGroups().map((g, i) => `<section class="study-group" id="${g.id}" aria-labelledby="${g.id}-title"><div class="study-collection continuous-collection"><header class="study-group-heading"><span class="study-number" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><div class="collection-label"><h3 id="${g.id}-title" class="collection-title">${g.title}</h3><span class="verse">${bibleReferenceLinks(g.verse)} · ${g.studies.length} studies</span></div></header><nav class="study-topic-index" aria-label="${escapeHtml(g.title)} studies">${g.studies.map(t=>`<a class="inline-reading-link" href="#${escapeHtml(t.id)}">${escapeHtml(t.title)}</a>`).join("")}</nav><div class="word-study-grid">${g.studies.map(t => `<article class="word-study" id="${escapeHtml(t.id)}"><header class="study-article-heading"><h4>${escapeHtml(t.title)}</h4></header><div class="word-study-body"><blockquote class="study-excerpt"><p>“${escapeHtml(t.excerpt)}”</p><cite>${bibleReferenceLinks(t.excerptReference)} · KJV · Excerpt</cite></blockquote>${bibleLinks(t.references)}<div class="study-part"><h5>Understand the Word</h5><p><strong>Biblical context:</strong> ${escapeHtml(t.context)}</p><p>${escapeHtml(t.understanding)}</p></div><div class="study-part"><h5>Live the Word</h5><p>${escapeHtml(t.application)}</p><p><strong>Reflect:</strong> ${escapeHtml(t.reflection)}</p></div><div class="study-part"><h5>Continue in the Word</h5><p><strong>Suggested prayer:</strong> ${escapeHtml(t.prayer)}</p></div><p class="study-question">For further understanding, <a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=${studyContactTopic(t.id, topicFor)}#contact-form-title">ask a question about ${escapeHtml(t.title)}</a>.</p><div class="study-related"><h5>Related studies</h5>${g.studies.filter(other => other.id !== t.id).slice(0,3).map(other => `<a class="inline-reading-link" href="#${escapeHtml(other.id)}">${escapeHtml(other.title)}</a>`).join("")}</div></div></article>`).join("")}</div><p class="collection-end"><a class="inline-reading-link" href="#study-title">Return to study themes</a></p></div></section>`).join("")}
-        <p id="study-empty" hidden>No studies match your search. Try another word or Scripture reference.</p><div class="library-contact center-heading"><h2>Continue in the Word</h2><p>We welcome your questions as you search the Scriptures and seek understanding.</p><a class="button button-primary question-button" href="${SITE_BASE}/contact/?topic=biblical-understanding#contact-form-title">Ask a Biblical Question</a></div>
-      </div>
-    </section>`;
-}
-
 const pages = {
-  word: wordLibrary,
   home: () => `
     <section class="cinematic-hero" aria-labelledby="hero-title">
       <div class="cinematic-hero-photo" role="img" aria-label="Scripture-inspired golden gates opening into radiant light"></div>
@@ -930,7 +876,7 @@ const pages = {
         <p class="cinematic-lead">${escapeHtml(SITE_CONTENT.PAGE_COPY.home.lead)}</p>
         <p class="cinematic-description">${escapeHtml(SITE_CONTENT.PAGE_COPY.home.description)}</p>
         <p class="hero-theme">The Unsearchable Riches of Christ</p><blockquote class="hero-scripture">“In whom are hid all the treasures of wisdom and knowledge.” <cite>${bibleReferenceLinks("Colossians 2:3")} · KJV</cite></blockquote>
-        <div class="actions cinematic-actions">${link("word", "Explore the Word", "button button-brass")}${link("visit", "Plan Your Visit", "button button-ghost")}</div>
+        <div class="actions cinematic-actions">${link("visit", "Plan Your Visit", "button button-brass")}</div>
       </div>
     </section>
     <section class="home-flow-group home-worship" aria-label="Worship and fellowship">
@@ -940,23 +886,21 @@ const pages = {
       </div>
     </section>
     <section class="section home-flow-group home-journey" aria-labelledby="home-deep-word">
-      <div class="container center-heading"><h2 id="home-deep-word">Knowing Christ and Walking in His Word</h2><blockquote class="journey-anchor">“But God hath revealed them unto us by his Spirit: for the Spirit searcheth all things, yea, the deep things of God.” <cite>${bibleReferenceLinks("1 Corinthians 2:10")} · KJV</cite></blockquote><p>The <a class="inline-reading-link" href="${SITE_BASE}/word/#gospel">gospel of Jesus Christ</a> declares that Christ died for our sins, was buried and rose again the third day according to the Scriptures (${bibleReferenceLinks("1 Corinthians 15:1–4")}). Our hope rests in Jesus Christ. Explore His Word and grow in faithful obedience.</p></div>
-      <div class="container home-foundations-preview"><h3 id="spiritual-journey-title">Seven Biblical Foundations</h3><ol>${SITE_CONTENT.BIBLICAL_THEMES.map((theme,i)=>`<li><a class="inline-reading-link" href="${SITE_BASE}/word/#${["gospel","baptism","holy-spirit","renewing","discernment","resurrection","abiding"][i]}">${escapeHtml(theme.title)}</a><small>${bibleReferenceLinks(theme.reference)}</small></li>`).join("")}</ol><p>Read more about the ${link("vision", "Seven Biblical Foundations", "inline-reading-link")}.</p></div>
+      <div class="container center-heading"><h2 id="home-deep-word">Knowing Christ and Walking in His Word</h2><blockquote class="journey-anchor">“But God hath revealed them unto us by his Spirit: for the Spirit searcheth all things, yea, the deep things of God.” <cite>${bibleReferenceLinks("1 Corinthians 2:10")} · KJV</cite></blockquote><p>The <a class="inline-reading-link" href="${SITE_BASE}/beliefs/#gospel-title">gospel of Jesus Christ</a> declares that Christ died for our sins, was buried and rose again the third day according to the Scriptures (${bibleReferenceLinks("1 Corinthians 15:1–4")}). Our hope rests in Jesus Christ. Learn about <a class="inline-reading-link" href="${SITE_BASE}/beliefs/#water-baptism">water baptism</a> and <a class="inline-reading-link" href="${SITE_BASE}/beliefs/#receiving-the-holy-spirit">receiving the Holy Spirit</a> as you grow in faith.</p></div>
       <div class="container home-extra"><div class="continuous-reflection">${scriptureSection("home")}</div></div>
     </section>
     ${kingdomGallery()}
     <section class="section home-flow-group home-life" aria-labelledby="home-life-title"><div class="container split-section"><div class="section-photo">${image(IMAGES.exterior, "Exterior of Open Door Church with its brick sign")}</div><div class="section-copy"><h2 id="home-life-title">A Legacy of Faith. A Future of Purpose.</h2><p>Since November 1926, Open Door has remained anchored in God’s Word through generations of ministry.</p><p>Discover ${link("about", "our history", "inline-reading-link")}, meet ${link("leadership", "our leadership", "inline-reading-link")}, and learn about ${link("vision", "our vision and mission", "inline-reading-link")} and ${link("ministries", "ministries", "inline-reading-link")}.</p></div></div>${upcomingEventsSection()}</section>
-    <section class="section container home-connect" aria-labelledby="home-connect-title"><div><h2 id="home-connect-title">Let Us Walk Together in Faith</h2><p>Ask a biblical question or share a prayer request with the church.</p></div><div class="actions"><a class="button button-primary question-button" href="${SITE_BASE}/contact/#contact-form-title">Ask a Question</a><a class="button button-outline" href="${SITE_BASE}/contact/#prayer-form-title">Request Prayer</a></div></section>`,
+    <section class="section container home-connect" aria-labelledby="home-connect-title"><div><h2 id="home-connect-title">Let Us Walk Together in Faith</h2><p>We welcome the opportunity to listen, pray and serve.</p></div><div class="actions"><a class="button button-primary question-button" href="${SITE_BASE}/contact/#contact-form-title">Ask a Question</a><a class="button button-outline" href="${SITE_BASE}/contact/#prayer-form-title">Request Prayer</a></div></section>`,
   about:
     () => `${editableIntro("about")}
-    <section class="section container split-section"><div class="section-photo">${image(IMAGES.exterior, "Open Door Church exterior and entrance")}</div><div class="section-copy">${eyebrow("Established 1926")}<h2 id="history-story">An Unchanging Foundation</h2><p>Through seasons of growth and transitions of leadership, the church has remained anchored in God’s Word as its standard for life.</p><p>Guided by a Winner’s Mindset, Open Door seeks to equip believers to walk in Christ’s victory spiritually and naturally. We are grounded in truth and growing in Christ, even through trials.</p><p>Learn about ${link("leadership", "our leadership", "inline-reading-link")} and ${link("vision", "our vision and mission", "inline-reading-link")}.</p></div></section>
+    <section class="section container split-section"><div class="section-photo">${image(IMAGES.exterior, "Open Door Church exterior and entrance")}</div><div class="section-copy">${eyebrow("Established 1926")}<h2 id="history-story">An Unchanging Foundation</h2><p>Through seasons of growth and transitions of leadership, the church has remained anchored in God’s Word as its standard for life.</p><p>Guided by a Winner’s Mindset, Open Door seeks to equip believers to walk in Christ’s victory spiritually and naturally. We seek to remain faithful to Christ, even through trials.</p><p>Learn about ${link("leadership", "our leadership", "inline-reading-link")} and ${link("vision", "our vision and mission", "inline-reading-link")}.</p></div></section>
     <div class="heritage-flow">
       ${kingdomBanner("set-2-throne-room-scene.webp", "A Heritage of Faith", "Our history is grounded in the Word of God.")}
       ${centennialTimeline()}
     </div>
     <div class="refined-group about-next">
-    <section class="section section-muted"><div class="container center-heading">${eyebrow("1926–Present")}<h2>Honoring 100 Years</h2><p>We celebrate the faithfulness of God and the generations who have helped carry the ministry forward.</p></div></section>
-    <section class="section container split-section reverse"><div class="section-photo">${image(IMAGES.welcome, "Open Door Church welcome area with chairs and wall decorations")}</div><div class="section-copy">${eyebrow("Looking ahead")}<h2>Remaining Steadfast in the Faith</h2><p>Our commitment remains to stand on biblical truth, cultivate faith, and pursue excellence in serving God and others.</p><div class="actions">${link("vision", "Our Vision & Mission", "text-link")}${link("leadership", "Our Leadership", "text-link")}</div></div></section>
+    <section class="section container split-section reverse"><div class="section-photo">${image(IMAGES.welcome, "Open Door Church welcome area with chairs and wall decorations")}</div><div class="section-copy">${eyebrow("Looking ahead")}<h2>Remaining Steadfast in the Faith</h2><p>Our commitment remains to stand on biblical truth, cultivate faith and pursue excellence in serving God and others.</p></div></section>
     </div>
     ${scriptureSection("about")}`,
   leadership:
@@ -967,16 +911,15 @@ const pages = {
     () => `${editableIntro("beliefs")}
     <section class="section container split-section"><div class="section-photo">${image(IMAGES.pulpit, "Open Door Church pulpit and cross")}</div><div class="section-copy">${eyebrow("Grounded in scripture")}<h2>God’s Word Is Our Standard</h2><p>The Holy Spirit guides us in truth. We believe the Bible is the inspired, infallible, and authoritative Word of God.</p><p>We believe the same Spirit who empowered the early Church continues to empower believers today.</p></div></section>
     ${kingdomBanner("set-1-living-word-scene.webp", "The Living Word", "The Scriptures remain our standard for faith and practice.")}
-    <section class="section section-muted"><div class="container belief-grid" id="belief-statements">${beliefs.map(([name, body, reference], i) => `<article class="belief-card"><span class="card-number">0${i + 1}</span><h2>${name}</h2><p>${body}</p><p class="verse">${reference}</p></article>`).join("")}</div></section>
+    <section class="section section-muted"><div class="container belief-grid" id="belief-statements">${beliefs.map(([name, body, reference], i) => `<article class="belief-card"><span class="card-number">0${i + 1}</span><h2>${name}</h2><p>${body}</p><p class="verse">${bibleReferenceLinks(reference)}</p></article>`).join("")}</div></section>
     ${gospelInvitation()}
     ${spiritualTeaching()}
     ${scriptureSection("beliefs")}`,
   vision:
     () => `${editableIntro("vision")}
     ${kingdomBanner("set-1-holy-spirit-scene.webp", "Seek First the Kingdom", "Faith and purpose guided by the Holy Spirit.")}
-    <section class="section container narrow"><div class="center-heading">${eyebrow("Our vision")}<h2>Know God’s Purpose. Walk by Faith. Finish the Race Set Before Us.</h2><p>Our vision is to see believers growing in Christ, walking by faith, and faithfully fulfilling God’s purpose for their lives.</p></div></section>
+    <section class="section container narrow"><div class="center-heading">${eyebrow("Our vision")}<h2>Walk Worthy of the Lord</h2><p>Our vision is to see believers grow in the knowledge of God, walk worthy of the Lord and bear fruit in every good work (${bibleReferenceLinks("Colossians 1:9–10")}).</p></div></section>
     ${missionScriptures()}
-    ${spiritualJourney()}
     ${scriptureSection("vision")}`,
   ministries:
     () => `${editableIntro("ministries")}
@@ -985,9 +928,9 @@ const pages = {
     <section class="section container" aria-labelledby="ministries-overview">
       <div class="center-heading">${eyebrow("Serving with purpose")}<h2 id="ministries-overview">Growing and Serving in the Body of Christ</h2><p>Explore opportunities to connect, grow, and serve.</p></div>
       <div class="feature-grid">
-        <article class="feature-card"><span class="feature-icon" aria-hidden="true">✦</span><h3>Worship Together</h3><p>Gather around worship and the teaching of God’s Word.</p>${link("visit", "Plan a Visit", "text-link")}</article>
-        <article class="feature-card"><span class="feature-icon" aria-hidden="true">✧</span><h3>Grow in Faith</h3><p>Learn about the biblical beliefs and vision that guide our church.</p>${link("beliefs", "Explore Our Beliefs", "text-link")}</article>
-        <article class="feature-card"><span class="feature-icon" aria-hidden="true">✺</span><h3>Get Connected</h3><p>Ask the church team about current groups and ways to serve.</p>${link("contact", "Ask About Ministries", "text-link")}</article>
+        <article class="feature-card"><span class="feature-icon" aria-hidden="true">✦</span><h3>Worship Together</h3><p>Gather for worship and the teaching of God’s Word as you ${link("visit", "plan a visit", "inline-reading-link")}.</p></article>
+        <article class="feature-card"><span class="feature-icon" aria-hidden="true">✧</span><h3>Grow in Faith</h3><p>Learn about ${link("beliefs", "the biblical truths", "inline-reading-link")} that guide our church.</p></article>
+        <article class="feature-card"><span class="feature-icon" aria-hidden="true">✺</span><h3>Get Connected</h3><p><a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=ministry#contact-form-title">Ask about ministries</a> and ways to serve.</p></article>
       </div>
     </section>
     ${ministryDirectory()}
@@ -998,7 +941,7 @@ const pages = {
     ${kingdomBanner("set-2-holy-spirit-scene.webp", "Gather in Faith", "A place to worship, connect, and encourage one another.")}
     <div class="refined-group event-directory">
     ${upcomingEventsSection({ showAllLink: false })}
-    <section class="section section-muted"><div class="container editorial-cta"><div>${eyebrow("Visit us")}<h2>Worship With Us</h2><p>Find our location, explore the sanctuary, and check the service schedule before visiting.</p></div>${link("visit", "Plan Your Visit", "button button-primary")}</div></section>
+    <section class="section section-muted"><div class="container editorial-cta"><div>${eyebrow("Visit us")}<h2>Worship With Us</h2><p>Find our location, explore the sanctuary and check the service schedule as you ${link("visit", "plan your visit", "inline-reading-link")}.</p></div></div></section>
     </div>
     ${scriptureSection("events")}`,
   sermons:
@@ -1007,12 +950,12 @@ const pages = {
       <div class="refined-inline-cta">
         ${eyebrow("Official church Facebook")}
         <h3>Watch & Stay Connected</h3>
-        <p>Find worship services and updates on our <a class="inline-reading-link" href="${escapeHtml(FACEBOOK_URL)}" target="_blank" rel="noopener noreferrer">official Facebook page</a>.
+        <p>Find worship services and updates on our <a class="inline-reading-link" href="${escapeHtml(FACEBOOK_URL)}" target="_blank" rel="noopener noreferrer">official Facebook page</a>.</p>
       </div></div></section>
     ${scriptureSection("sermons")}`,
   visit:
     () => `${editableIntro("visit")}
-    <section class="section container split-section"><div class="section-photo">${image(IMAGES.exterior, "Front exterior and sign of Open Door Church")}</div><div class="section-copy">${eyebrow("Your first visit")}<h2>Find Your Way to Open Door</h2><p>See the church building before you arrive and explore our worship space below.</p><div class="info-list"><div><strong>Service times</strong><span><a href="#service-times-title">View our service schedule</a></span></div><div><strong>Church address</strong><span>${escapeHtml(CHURCH_ADDRESS)}</span></div><div><strong>Directions</strong><span>${directionsLinks()}</span></div></div></div></section>
+    <section class="section container split-section"><div class="section-photo">${image(IMAGES.exterior, "Front exterior and sign of Open Door Church")}</div><div class="section-copy">${eyebrow("Your first visit")}<h2 id="visit-location">Find Your Way to Open Door</h2><p>See the church building before you arrive and explore our worship space below.</p><div class="info-list"><div><strong>Service times</strong><span><a href="#service-times-title">View our service schedule</a></span></div><div><strong>Church address</strong><span>${escapeHtml(CHURCH_ADDRESS)}</span></div><div><strong>Directions</strong><span>${directionsLinks()}</span></div></div></div></section>
     ${serviceTimesSection()}
     <div class="refined-group visit-information">
     ${visitSteps()}
@@ -1023,7 +966,7 @@ const pages = {
     ${scriptureSection("visit")}`,
   giving:
     () => `${editableIntro("giving")}
-    ${kingdomBanner("set-2-cross-scene.webp", "Honour the Lord With Thy Substance", "Giving is an expression of worship, obedience, gratitude, and trust in God. We give willingly and cheerfully, honoring Him with what He has entrusted to us.")}
+    ${kingdomBanner("set-2-cross-scene.webp", "Worship Through Giving", "Giving is an expression of worship, obedience, gratitude, and trust in God. We give willingly and cheerfully, honoring Him with what He has entrusted to us.")}
 
     <section class="section container" aria-labelledby="giving-heading">
       <div class="center-heading">
@@ -1036,19 +979,19 @@ const pages = {
           <span class="giving-verse-label">Tithes</span>
           <h3>Bring the Tithes</h3>
           <blockquote><p>“Bring ye all the tithes into the storehouse, that there may be meat in mine house, and prove me now herewith, saith the LORD of hosts, if I will not open you the windows of heaven, and pour you out a blessing, that there shall not be room enough to receive it.”</p></blockquote>
-          <p class="giving-reference">Malachi 3:10 · KJV</p>
+          <p class="giving-reference">${bibleReferenceLinks("Malachi 3:10")} · KJV</p>
         </article>
         <article class="giving-scripture-card">
           <span class="giving-verse-label">Firstfruits</span>
           <h3>Honor the Lord</h3>
           <blockquote><p>“Honour the LORD with thy substance, and with the firstfruits of all thine increase:”</p></blockquote>
-          <p class="giving-reference">Proverbs 3:9 · KJV</p>
+          <p class="giving-reference">${bibleReferenceLinks("Proverbs 3:9")} · KJV</p>
         </article>
         <article class="giving-scripture-card">
           <span class="giving-verse-label">Cheerful Giving</span>
           <h3>Give From the Heart</h3>
           <blockquote><p>“Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.”</p></blockquote>
-          <p class="giving-reference">2 Corinthians 9:7 · KJV</p>
+          <p class="giving-reference">${bibleReferenceLinks("2 Corinthians 9:7")} · KJV</p>
         </article>
       </div>
       <p class="giving-scripture-note">Malachi addresses Israel’s covenant responsibilities, Proverbs teaches honoring the Lord with firstfruits, and Paul encourages willing generosity. These passages are not a promise of personal wealth or a reason to pressure anyone to give.</p>
@@ -1060,10 +1003,9 @@ const pages = {
           ${eyebrow("Online giving")}
           <h2 id="tithely-heading">${GIVING_URL ? "Tithely Giving" : "Tithely Giving — Coming Soon"}</h2>
           ${GIVING_URL ? "<p>Give online through the church’s verified Tithely giving page.</p>" : "<p>Open Door Church plans to offer online giving through Tithely. The church’s verified giving link will be added here when available. Online donations are not yet enabled on this website.</p>"}
-          <p>For current giving instructions, please contact the church. Do not send payment card or banking details through email forms.</p>
-          <a class="text-link" href="${SITE_BASE}/contact/?topic=giving#contact-form-title">Ask About Giving</a>
+          <p>For current giving instructions, <a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=giving#contact-form-title">ask the church about giving</a>. Do not send payment card or banking details through email forms.</p>
         </div>
-        ${GIVING_URL ? `<a class="button button-primary" href="${escapeHtml(GIVING_URL)}" target="_blank" rel="noopener noreferrer">Give Online</a>` : `<span class="coming-soon" aria-label="Online giving is not yet available">Online Giving Coming Soon</span>`}
+        ${GIVING_URL ? `<a class="button button-primary" href="${escapeHtml(GIVING_URL)}" target="_blank" rel="noopener noreferrer">Give Online</a>` : ``}
       </div>
     </section>
     ${scriptureSection("giving")}`,
@@ -1078,42 +1020,26 @@ const pages = {
 };
 
 function groupedNavigation(page) {
-  const item = (id) => link(id, NAV.find(([key]) => key === id)[1], page === id ? "active" : "", page === id);
-  return ["home", "about", "beliefs", "word", "ministries", "visit", "giving", "contact"].map(item).join("");
+  const items = [["home", "Home"], ["about", "About"], ["beliefs", "Beliefs"], ["ministries", "Ministries"], ["visit", "Visit"], ["giving", "Giving"], ["contact", "Contact"]];
+  return items.map(([id, label]) => link(id, label, page === id ? "active" : "", page === id)).join("");
 }
 
 function header(page) {
-  return `<div class="top-ribbon"><div class="container ribbon-inner"><span>Celebrating 100 years of faith • 1926–Present</span></div></div><header class="site-header"><div class="container header-inner">
+  return `<header class="site-header"><div class="container header-inner">
     ${link("home", '<span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">Open Door <span>Church</span><small>EST. NOVEMBER 1926</small></span>', "brand")}
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">${groupedNavigation(page)}</nav>
   </div></header>`;
 }
-function footer() {
+function footer(page) {
+  const footerLinks = ids => ids.map(id => link(id, NAV.find(([key]) => key === id)[1], "", page === id)).join("");
   return `<footer class="site-footer">
     <div class="container footer-grid">
-      <div>
-        <h2>Open Door Church</h2>
-        <p>Rooted in Truth. Equipped to Win.</p>
-        <p class="footer-small">Established November 1926</p>
-      </div>
-      <div>
-        <h3>Visit</h3>
-        <p>${escapeHtml(CHURCH_ADDRESS)}<br>${directionsLinks()}</p>
-      </div>
-      <div>
-        <h3>Connect</h3>
-        ${link("contact", "Contact")}
-        ${link("word", "Explore the Word")}
-        ${emailLink()}
-        <a href="${escapeHtml(FACEBOOK_URL)}" target="_blank" rel="noopener noreferrer" aria-label="Open Door Church official Facebook page">Facebook ↗</a>
-        ${link("giving", "Giving")}
-      </div>
+      <div class="footer-identity"><h2>Open Door Church</h2><p>Rooted in Truth. Equipped to Win.</p><p class="footer-small">Established November 1926</p><p>${escapeHtml(CHURCH_ADDRESS)}</p><p>Get directions: <a href="${escapeHtml(MAP_LINKS.google)}" target="_blank" rel="noopener noreferrer">Google Maps</a> · <a href="${escapeHtml(MAP_LINKS.apple)}" target="_blank" rel="noopener noreferrer">Apple Maps</a></p></div>
+      <nav class="footer-links" aria-label="About the church"><h3>Our Church</h3>${footerLinks(["home","about","leadership","beliefs","vision"])}</nav>
+      <nav class="footer-links" aria-label="Biblical teaching and fellowship"><h3>Grow & Serve</h3>${footerLinks(["sermons","ministries","events"])}</nav>
+      <nav class="footer-links" aria-label="Visiting and contact"><h3>Connect</h3>${footerLinks(["visit","contact","giving"])}${emailLink()}<a href="${escapeHtml(FACEBOOK_URL)}" target="_blank" rel="noopener noreferrer">Facebook ↗</a></nav>
     </div>
-    <nav class="container footer-page-links" aria-label="All website pages">${NAV.map(([id,label]) => link(id,label)).join("")}</nav>
-    <div class="container footer-bottom">
-      <span>© ${new Date().getFullYear()} Open Door Church. All rights reserved.</span>
-      <a href="#main" class="back-to-top">Back to top ↑</a>
-    </div>
+    <div class="container footer-bottom"><span>© ${new Date().getFullYear()} Open Door Church. All rights reserved.</span><a href="#main" class="back-to-top">Back to top ↑</a></div>
   </footer>`;
 }

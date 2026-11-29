@@ -32,6 +32,8 @@ function validateContent(content, root) {
       value.forEach(item => record(item, c.fields, c.label));
     } else record(value, c.fields, c.label);
   }
+  const foundationTitles = ["Repent and Believe", "Be Baptized", "Receive the Holy Spirit", "Renew Your Mind", "The Deep Things of God", "Continue the Race Set Before You", "Remain So"];
+  assert(content.BIBLICAL_THEMES.every((x,i) => x.title === foundationTitles[i]), "Keep the seven Biblical Foundation titles and their order unchanged.");
   const studies = content.WORD_STUDIES;
   const studyIds = ["nature-of-god", "jesus-christ", "salvation", "baptism", "holy-spirit", "tongues", "deliverance", "healing", "warfare", "renewing", "discernment", "gifts", "fruit", "kingdom-authority", "mystery", "fullness", "abiding", "eternal-life", "gospel", "new-birth", "sanctification", "holiness", "mind-of-christ", "inner-man", "image-of-christ", "love-of-god", "glory-of-god", "gods-will", "prayer-fasting", "forgiveness", "temptation", "kingdom-of-god", "lords-supper", "resurrection", "return-of-christ", "unity-spirit"];
   assert(studies.length === studyIds.length && studyIds.every(id => studies.filter(s=>s.id===id).length===1), "Keep all 36 study identifiers unchanged.");
