@@ -101,6 +101,25 @@ function initializeChurchForms() {
     const method = form.querySelector('[name="method"]');
     const phone = form.querySelector('[name="phone"]');
     const message = form.querySelector('[name="message"]');
+    // Only prefill a blank message when the visitor follows an explicit link.
+    const intent = params.get("intent");
+    if (message && !message.value.trim()) {
+      const requests = {
+        baptism: "I would like to request water baptism.",
+        "holy-spirit": "I would like prayer to receive the Holy Spirit and be led and guided into all truth.",
+        deliverance: "I would like to request prayer and guidance concerning deliverance.",
+        pastoral: "I would like to request pastoral guidance.",
+        prayer: "I would like to request prayer.",
+        "first-visit": "I would like to plan my first visit to Open Door Church."
+      };
+      const validTopic = requested && select && [...select.options].some(option => option.value === requested);
+      if (validTopic) {
+        const label = topicLabels[requested];
+        if (intent === "question" && label) message.value = `I would like to ask a question about ${label}.`;
+        else if (type === "prayer" || intent === "request" || requested === "pastoral" || requested === "first-visit") message.value = requests[requested] || "I would like to request prayer.";
+        else if (label) message.value = `I would like to learn more about ${label}.`;
+      }
+    }
     const extra = form.querySelector('.visit-extra');
     function syncPhone() {
       phone.setCustomValidity("");
@@ -208,7 +227,7 @@ function initSlideshow() {
 function initKingdomMotion() {
   // One gentle decorative field for each main region, with smaller reveals on its headings.
   const sections = [...document.querySelectorAll("#main > section, #main > .page-intro, #main > .refined-group, #main > .heritage-flow, #main .continuous-reflection > .scripture-foundation-section")];
-  const frames = [...document.querySelectorAll("#main .section-photo, #main .kingdom-page-art-frame, #main .kingdom-art-card, #main .photo-grid figure, #main .center-heading, #main .study-group-heading, #main .study-article-heading, #main .faq-answer, #main .leadership-member, #main .section-copy")].filter(item => !sections.includes(item));
+  const frames = [...document.querySelectorAll("#main .section-photo, #main .kingdom-page-art-frame, #main .kingdom-art-card, #main .photo-grid figure, #main .center-heading, #main .faq-answer, #main .leadership-member, #main .section-copy")].filter(item => !sections.includes(item));
   const sectionSet = new Set(sections);
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const particles = [[8, 22], [92, 79], [13, 9], [94, 35], [62, 12], [5, 74]];

@@ -25,6 +25,11 @@ const SITE_CONTENT = {
   },
   "SERVICE_SCHEDULE": [
     {
+      "day": "Wednesday",
+      "name": "Worship & Word",
+      "time": "6:15 PM"
+    },
+    {
       "day": "Sunday Morning",
       "name": "Sunday School",
       "time": "10:00 AM"
@@ -33,29 +38,24 @@ const SITE_CONTENT = {
       "day": "Sunday Morning",
       "name": "Morning Worship",
       "time": "11:30 AM"
-    },
-    {
-      "day": "Wednesday",
-      "name": "Worship & Word",
-      "time": "6:15 PM"
     }
   ],
   "UPCOMING_EVENTS": [],
   "MINISTRIES": [],
   "SPIRITUAL_TEACHING": {
     "heading": "Water Baptism & Receiving the Holy Spirit",
-    "introduction": "Walking in obedience to Jesus Christ and living by the power of the Holy Spirit.",
+    "introduction": "Delivered from darkness. Walking in truth. Living by the Spirit.",
     "waterBaptism": {
       "heading": "Water Baptism",
-      "subtitle": "Buried with Christ. Raised to walk in newness of life.",
-      "description": "Water baptism is an act of faith and obedience to Jesus Christ. Peter calls his hearers to repent and be baptized in the name of Jesus Christ. Romans 6 connects baptism with Christ’s death and resurrection and calls believers to walk in newness of life.",
-      "references": "Matthew 28:19–20, Acts 2:38–41, Romans 6:3–6, Colossians 2:12, Acts 8:35–39"
+      "subtitle": "From the Kingdom of Darkness into the Kingdom of Heaven",
+      "description": "Water baptism represents the spiritual transfer from the kingdom of darkness into the Kingdom of Heaven through faith in Jesus Christ. In baptism, we identify with His death, burial and resurrection, leaving behind the old life and rising to walk in newness of life. Through Jesus Christ, we are delivered from the power of darkness and brought into the Kingdom of God’s beloved Son (Colossians 1:13).",
+      "references": "Colossians 1:13, Acts 2:38–41, Romans 6:3–6, Colossians 2:12, Galatians 3:27, Matthew 28:19–20, Acts 8:35–39"
     },
     "holySpirit": {
       "heading": "Receiving the Holy Spirit",
-      "subtitle": "The promise of the Father. The power to live and serve.",
-      "description": "The Holy Spirit empowers believers to live according to God's Word, bear spiritual fruit, grow in spiritual understanding, and become effective witnesses of Jesus Christ. The promise of the Holy Spirit was not limited to the day of Pentecost but extends to those whom the Lord calls. Jesus teaches that the Spirit of truth glorifies Him (John 16:13–14).",
-      "references": "Luke 11:13, Acts 1:4–8, Acts 2:38–39, Acts 8:14–17, Acts 19:1–6, John 16:13"
+      "subtitle": "Led and Guided into All Truth",
+      "description": "The Holy Spirit is the promise of the Father, given to believers to lead and guide us into all truth. He teaches us, brings God’s Word to our remembrance, reveals the things of God and empowers us to live according to His will. Through the Holy Spirit, we grow in spiritual understanding, discernment, wisdom and obedience to Jesus Christ. He empowers us to become witnesses of Christ and bear fruit that glorifies God (John 16:13–14).",
+      "references": "John 16:13, John 14:26, Acts 1:4–8, Acts 2:38–39, Romans 8:14, 1 Corinthians 2:10–12, Luke 11:13, Acts 8:14–17, Acts 19:1–6"
     }
   },
   "PAGE_COPY": {

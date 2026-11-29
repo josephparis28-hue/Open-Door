@@ -9,42 +9,11 @@ Established November 1926 · 402 W Oklahoma St, Pampa, TX 79065
 
 This website was built to help people get to know Open Door Church and find a place to grow in their relationship with Jesus Christ. It brings together our history, what we believe, the Winner’s Mindset, service information, ministries, events, worship, giving, and ways to connect with the church.
 
-Modern Royal 4.4.8 is called **The Simplicity That Is in Christ**. The Unsearchable Riches of Christ and The Deep Things of God remain central themes. The heart of this update is 1 Corinthians 2:10. Rather than simply adding more Scripture references to each page, we want visitors to see how the Word of God relates to everyday life. The public site now keeps Scripture and teaching on its remaining pages. The former seven Biblical Foundations remain archived in development and admin data, not on public pages.
+Modern Royal 4.4.9 — **Simplicity & Unity** keeps the website centered on Jesus Christ and the Word of God. The public pages share a header and footer, with Leadership directly accessible from the main navigation. Wednesday is listed before Sunday without changing any service times.
 
-The new teaching material is for church leadership to review before publishing. The website can point people to Scripture, and spiritual revelation comes from God through His Spirit. We have tried to keep Scripture quotations faithful to the KJV, explain passages in context and distinguish our own explanations and suggested prayers from the Bible itself. The artwork is Scripture-inspired, not a literal record of heaven. The Winner’s Mindset and the four guiding principles are applications of biblical truth, not additional Scripture.
+The What We Believe page retains the Water Baptism and Receiving the Holy Spirit teachings. Baptism emphasizes the transfer from darkness into the Kingdom of Heaven through Jesus Christ, and the Holy Spirit teaching emphasizes being guided into all truth. Scripture references remain clickable and KJV quotations are distinguished from explanatory text. Request links prefill editable messages, topic and subject where applicable. Static contact forms prepare an email for the visitor to send, while direct sending requires the optional configured Cloudflare backend.
 
-## What's new in this version
-
-We simplified the header and grouped the footer links so every page is easy to find. Reading links now sit inside the relevant sentences, with buttons kept for the main visitor, prayer and contact actions. More space between sections and studies gives the reader time to reflect. We also removed repeated wording, added relevant Scripture links and connected each study to related subjects.
-
-The homepage now has six main sections so visitors can find what they need without reading everything at once. The former study library is archived in the development data and is not published. The visitor FAQs and leadership biographies are also presented directly. Scripture references link to the KJV on Blue Letter Bible, and relevant links lead to remaining teachings. Buttons are reserved for essential actions such as asking a question, requesting prayer or planning a visit. Supporting information is linked within sentences and headings. Form selections and slideshow controls remain because they have a practical purpose. The gallery keeps its eight original images with centered captions and links. The layout uses shared widths, spacing and a gentle lighting and reveal system on every public page. The pause control and device reduced-motion setting still work. We replaced semicolons in original website prose with commas and conjunctions where needed, but left exact Bible quotations and code syntax alone.
-
-- The homepage now connects the gospel-centered welcome, service times, the gospel, Kingdom artwork and opportunities to worship and serve. Water Baptism and Receiving the Holy Spirit have direct links to their teachings.
-- Page jump links, clearer buttons, consistent focus and hover styles, and more intentional spacing help people find what they need on small and large screens.
-
-- Eighteen additional studies include the gospel, new birth, sanctification, holiness, the mind of Christ, the inner man, the Kingdom of God and the return of Jesus Christ. All 36 studies include a short KJV excerpt, its context, a reflection and a practical application.
-- Each public page has its own Scripture-centered focus and a link to related teaching and questions.
-- All eight Kingdom gallery images remain in place, with explanations and clickable Scripture references.
-- Contact topics include general questions, first-time visits, biblical questions, spiritual growth, prayer, ministries, events, giving and other assistance.
-- Email is required on every form. Phone numbers are optional unless a visitor requests a call. A first-time visitor does not have to write a message or provide a date or guest count. Prayer requests require a message but not a name.
-- The global Pause Visual Effects setting now also controls slideshow rotation, smooth scrolling and decorative CSS transitions. Device reduced-motion settings are respected.
-- The local Admin Center can edit archived studies and contact topics. The separate Cloudflare backend package includes a starting implementation for private drafts, role-based access, publishing and revision recovery.
-
-In 4.4.1 we checked the navigation and reading flow again, removed a repeated contact-form note, tightened validation on online submissions, and improved the local preview and link checker. The layout and approved teaching text are unchanged.
-
-In 4.4.2 we kept the existing design and corrected filtered study links, browser scroll restoration and form validation. The online form also keeps a direct email fallback visible.
-
-In 4.4.3 we made Cloudflare packaging independent of the development files, kept the direct email link visible, and aligned the online site’s social metadata and reduced-motion startup with the static site. The biblical content and visual design have not changed.
-
-In 4.4.4 we made study search more forgiving, made the mobile menu close when you tap outside it, clarified the email alternative and kept the current footer page easier to spot. The online build now versions its shared assets and checks deployment origins more carefully. The seven foundation titles and their order are now protected in both editors. The same Scripture, artwork and design remain in place.
-
-In 4.4.6 we improved contrast in the Scripture reflection links, kept the desktop church name on one line, shortened the welcome paragraph, softened the artwork halo and blended the teal and linen section edges. The Scripture quotations and teaching text remain unchanged.
-
-In 4.4.5 we checked the flow and alignment again. The home foundation titles now lead to their corresponding foundation in Vision & Mission. Scripture ranges keep their complete labels and open the KJV chapter at the first verse. More references within captions and explanatory text are clickable, the mobile footer and jump links take less space, and the same quiet reveal system reaches long sections and the nested home reflection. We also removed a repeated question button from the study library. The seven foundations, study text and artwork remain unchanged.
-
-In 4.4.7 we removed the Explore the Word page and its public links. The home page now has one main visit button, the gospel link points to What We Believe, and the seven foundations remain on Vision & Mission. The 36 study records remain in development and admin data for future use, excluded from public browser bundles.
-
-In 4.4.8 we removed the seven separate foundation sections from Home and Vision & Mission, removed the standalone Speaking in Tongues and Deliverance teachings, and kept Water Baptism and Receiving the Holy Spirit. Requests and questions are linked directly in the two teaching cards. Deliverance remains a contact topic. The full artwork is used in the banners and image frames fit the complete picture. Archived content remains available privately.
+Artwork retains its complete natural proportions and centered captions. The Leadership page supports approved pastor and team profiles, without displaying invented people. Removed study library data and seven foundation records are no longer part of the active build or editor. Older release archives and Git history retain prior content.
 
 ## Finding your way around
 
@@ -96,8 +65,7 @@ For leadership photo normalization, see `tools/requirements-admin.txt` and insta
 | `data/church.json` | Public contact information, Facebook and verified Tithely link |
 | `data/service-times.json`, `data/events.json` | Confirmed services and events |
 | `data/leadership.json`, `data/ministries.json` | Leadership and ministry information |
-| `data/biblical-themes.json` | Seven Biblical Foundations |
-| `data/spiritual-teaching.json`, `data/word-studies.json` | Biblical teaching material (36 studies archived) |
+| `data/spiritual-teaching.json` | Water Baptism and Receiving the Holy Spirit |
 | `data/contact-topics.json` | Contact categories and topics |
 | `data/page-content.json` | Page introductions and homepage wording |
 | `data/gallery.json`, `data/artwork.json`, `data/scriptures.json` | Artwork and Scripture content |
@@ -145,6 +113,6 @@ Open the local Admin Center and choose **Our Leadership**. The featured pastor h
 
 Upload portraits through the local portrait library and select the photo for the person. Preview before saving approved information. A missing photo gets a neutral placeholder; the site never invents a name or position. Only publish information the person and church have approved. Do not enter private phone numbers or private email addresses. Visitors can contact the church through the pastoral guidance form.
 
-The Cloudflare Admin package supports editing leader profiles, saving drafts and publishing, but adding new portrait files still requires the local workflow and redeployment. If an older online database is already in use, export it and reconcile the new study and leadership fields before deploying this version. Do not overwrite live church data with the initial seed.
+The Cloudflare Admin package supports editing leader profiles, saving drafts and publishing, but adding new portrait files still requires the local workflow and redeployment. If an older online database is already in use, export it and reconcile the current teaching and leadership fields before deploying this version. Do not overwrite live church data with the initial seed.
 
 The 36 studies include short KJV excerpts alongside context, understanding, application, reflection and prayer. The excerpts and new explanations need a final review against the Bible by church leadership before publishing.

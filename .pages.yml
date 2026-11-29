@@ -194,25 +194,6 @@ content:
   - name: meeting
     label: Meeting details
     type: string
-- name: themes
-  label: Biblical journey
-  path: data/biblical-themes.json
-  type: file
-  format: json
-  list: true
-  fields:
-  - name: title
-    label: Theme
-    type: string
-    required: true
-  - name: reference
-    label: Scripture reference
-    type: string
-    required: true
-  - name: description
-    label: Reflection
-    type: text
-    required: true
 - name: teaching
   label: Baptism & Holy Spirit
   path: data/spiritual-teaching.json
@@ -249,26 +230,6 @@ content:
       required: true
   - name: holySpirit
     label: Receiving the Holy Spirit
-    type: object
-    fields:
-    - name: heading
-      label: Heading
-      type: string
-      required: true
-    - name: subtitle
-      label: Subtitle
-      type: string
-      required: true
-    - name: description
-      label: Teaching
-      type: text
-      required: true
-    - name: references
-      label: Scripture references
-      type: text
-      required: true
-  - name: tongues
-    label: Speaking in Tongues
     type: object
     fields:
     - name: heading
@@ -473,70 +434,6 @@ content:
       label: Description
       type: text
       required: true
-  - name: word
-    label: Archived study page introduction (not published)
-    type: object
-    fields:
-    - name: eyebrow
-      label: Eyebrow
-      type: string
-      required: true
-    - name: heading
-      label: Heading
-      type: string
-      required: true
-    - name: description
-      label: Description
-      type: text
-      required: true
-- name: wordStudies
-  label: Archived Scripture studies (not published)
-  type: file
-  path: data/word-studies.json
-  format: json
-  list: true
-  fields:
-  - name: id
-    label: Id
-    type: string
-    required: true
-    readonly: true
-  - name: title
-    label: Title
-    type: string
-    required: true
-  - name: references
-    label: References
-    type: string
-    required: true
-  - name: excerptReference
-    label: Exact KJV excerpt reference
-    type: string
-    required: true
-  - name: excerpt
-    label: Exact KJV excerpt
-    type: text
-    required: true
-  - name: context
-    label: Context
-    type: text
-    required: true
-  - name: understanding
-    label: Understanding
-    type: text
-    required: true
-  - name: application
-    label: Application
-    type: text
-    required: true
-  - name: reflection
-    label: Reflection
-    type: text
-    required: true
-  - name: prayer
-    label: Prayer
-    type: text
-    required: true
 - name: contactTopics
   label: Contact topics
   type: file

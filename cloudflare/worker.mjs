@@ -33,7 +33,7 @@ function checkField(obj,fields){
 function validate(candidate,old,role){
   if(!candidate||Object.keys(candidate).length!==schema.length)throw Error('Invalid sections');
   const out=structuredClone(initialContent);
-  for(const c of schema){const v=candidate[c.siteKey];if(!canEdit(role,c.siteKey)&&JSON.stringify(v)!==JSON.stringify(old[c.siteKey]))throw Error('No permission for '+c.label);
+  for(const c of schema){const v=candidate[c.siteKey];if(!canEdit(role,c.siteKey)&&JSON.stringify(v)!==JSON.stringify(publicBrowserContent(old)[c.siteKey]))throw Error('No permission for '+c.label);
     if(c.list){if(!Array.isArray(v)||v.length>100||(c.fixedCount&&v.length!==c.fixedCount))throw Error('Invalid '+c.label);v.forEach(x=>checkField(x,c.fields));}else checkField(v,c.fields);out[c.siteKey]=v;
   }
   if(out.CHURCH.address!==initialContent.CHURCH.address||out.CHURCH.email!==initialContent.CHURCH.email)throw Error('Address and email routing require deployment review');
@@ -45,13 +45,12 @@ function validate(candidate,old,role){
   for(const x of [out.LEADERSHIP.pastor,...out.LEADERSHIP.team])if(x.photo&&!approvedPhotos.has(x.photo))throw Error('Use approved existing photo paths; upload through local Admin Center');
   if(out.SERVICE_SCHEDULE.some(x=>x.time&&!/^(?:[1-9]|1[0-2]):[0-5]\d [AP]M$/.test(x.time)))throw Error('Times use h:mm AM/PM');
   if(out.UPCOMING_EVENTS.some(x=>!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Number.isFinite(Date.parse(x.date))||new Date(x.date).toISOString().slice(0,10)!==x.date))throw Error('Use valid event dates');
-  const ids=out.WORD_STUDIES.map(x=>x.id), topics=out.CONTACT_TOPICS.flatMap(x=>x.topics.map(t=>t.id));
-  if(ids.length!==initialContent.WORD_STUDIES.length||initialContent.WORD_STUDIES.some(t=>ids.filter(x=>x===t.id).length!==1)||new Set(topics).size!==topics.length||topics.some(x=>!/^[-a-z0-9]+$/.test(x))||initialContent.CONTACT_TOPICS.flatMap(x=>x.topics).some(t=>!topics.includes(t.id)))throw Error('Preserve study and contact identifiers');
-  if(out.BIBLICAL_THEMES.some((x,i)=>x.title!==initialContent.BIBLICAL_THEMES[i].title))throw Error('Preserve the seven foundation titles and order');
+  const topics=out.CONTACT_TOPICS.flatMap(x=>x.topics.map(t=>t.id));
+  if(new Set(topics).size!==topics.length||topics.some(x=>!/^[-a-z0-9]+$/.test(x))||initialContent.CONTACT_TOPICS.flatMap(x=>x.topics).some(t=>!topics.includes(t.id)))throw Error('Preserve contact identifiers');
   if(JSON.stringify(out).length>140000)throw Error('Content is too large');
   return out;
 }
-const editable=content=>Object.fromEntries(schema.map(c=>[c.siteKey,content[c.siteKey]]));
+const editable=content=>Object.fromEntries(schema.map(c=>[c.siteKey,publicBrowserContent(content)[c.siteKey]]));
 async function state(env){const row=await env.DB.prepare('SELECT version, payload FROM site_state WHERE id=1').first();return row?{version:row.version,...JSON.parse(row.payload)}:{version:0,published:initialContent,draft:null,history:[]};}
 async function writeState(env,expected,next){
   const {version,...payload}=next; const data=JSON.stringify(payload);if(data.length>1500000)throw Error('Revision storage limit reached');
@@ -59,14 +58,13 @@ async function writeState(env,expected,next){
   if(r.meta.changes!==1)throw Error('Someone else edited the site. Reload and try again.');
 }
 function publicBrowserContent(content) {
-  const { WORD_STUDIES: archivedStudies, BIBLICAL_THEMES: archivedFoundations, ...publicContent } = content;
-  const { tongues: archivedTongues, ...publicTeaching } = publicContent.SPIRITUAL_TEACHING;
-  publicContent.SPIRITUAL_TEACHING = { ...publicTeaching, heading: "Water Baptism & Receiving the Holy Spirit" };
-  const { word: archivedIntro, ...publicPageCopy } = publicContent.PAGE_COPY;
-  return { ...publicContent, PAGE_COPY: publicPageCopy };
+  const result = Object.fromEntries(Object.keys(initialContent).map(key=>[key,content[key]??initialContent[key]]));
+  result.SPIRITUAL_TEACHING = Object.fromEntries(Object.keys(initialContent.SPIRITUAL_TEACHING).map(key=>[key,result.SPIRITUAL_TEACHING[key]??initialContent.SPIRITUAL_TEACHING[key]]));
+  result.PAGE_COPY = Object.fromEntries(Object.keys(initialContent.PAGE_COPY).map(key=>[key,result.PAGE_COPY[key]??initialContent.PAGE_COPY[key]]));
+  return result;
 }
 function publicResponse(content,page,request,env,preview=false){
-  const [title,desc]=seo[page]; const rendered=renderPage(content,page);
+  const [title,desc]=seo[page]; const rendered=renderPage(publicBrowserContent(content),page);
   const contentScript=JSON.stringify(publicBrowserContent(content)).replace(/</g,'\\u003c');
   const head=`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#164C52"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/styles.css?v=${assetVersion}"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:wght@400;500;700;900&display=swap" rel="stylesheet">`;
   const canonical=isHTTPSOrigin(env.SITE_URL)?`<link rel="canonical" href="${esc(env.SITE_URL+(page==='home'?'/':'/'+page+'/'))}">`:'';
@@ -142,5 +140,5 @@ $('sections').onchange=draw;$('save').onclick=()=>act(async()=>{await call('draf
 const CONTACT_JS=`
 if(window.OPEN_DOOR_DIRECT){
 const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;
-script.onload=()=>document.querySelectorAll('.church-form').forEach(form=>{const status=form.querySelector('.form-status'),button=form.querySelector('button[type=submit]'),box=document.createElement('div');form.querySelector('fieldset').insertBefore(box,button);let token='',widget;try{widget=turnstile.render(box,{sitekey:OPEN_DOOR_DIRECT.siteKey,action:'church-contact',callback:t=>token=t,'expired-callback':()=>token=''});}catch{box.remove();status.textContent='Direct sending is unavailable. You can still open your email app.';return}button.textContent='Send Message';const fallback=form.querySelector('.form-email-fallback');if(fallback)fallback.hidden=false;form.closest('.form-layout').querySelector('.form-privacy-note').textContent='Send your request directly to the church. Please avoid highly sensitive details. This form is not monitored for emergencies.';form.addEventListener('submit',async e=>{e.preventDefault();e.stopImmediatePropagation();if(!form.reportValidity()||!checkChurchFormText(form))return;if(!token){status.textContent='Please complete the verification.';return}button.disabled=true;try{const data=Object.fromEntries(new FormData(form));const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,type:form.dataset.formType,token})});const x=await r.json();if(!r.ok)throw Error(x.error);status.textContent='Your message was accepted for delivery to the church. Thank you.';form.reset();form.querySelector('[name=category]')?.dispatchEvent(new Event('change'));form.querySelector('[name=method]')?.dispatchEvent(new Event('change'));}catch(err){status.textContent=err.message||'Unable to send. Please try again.'}finally{button.disabled=false;token='';turnstile.reset(widget)}},true)});script.onerror=()=>document.querySelectorAll('.church-form .form-status').forEach(status=>{status.textContent='Direct sending is unavailable. You can still open your email app.'});document.head.append(script);}
+script.onload=()=>document.querySelectorAll('.church-form').forEach(form=>{const status=form.querySelector('.form-status'),button=form.querySelector('button[type=submit]'),box=document.createElement('div');form.querySelector('fieldset').insertBefore(box,button);let token='',widget;try{widget=turnstile.render(box,{sitekey:OPEN_DOOR_DIRECT.siteKey,action:'church-contact',callback:t=>token=t,'expired-callback':()=>token=''});}catch{box.remove();status.textContent='Direct sending is unavailable. You can still open your email app.';return}button.textContent='Send Message';const fallback=form.querySelector('.form-email-fallback');if(fallback)fallback.hidden=false;form.addEventListener('submit',async e=>{e.preventDefault();e.stopImmediatePropagation();if(!form.reportValidity()||!checkChurchFormText(form))return;if(!token){status.textContent='Please complete the verification.';return}button.disabled=true;try{const data=Object.fromEntries(new FormData(form));const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,type:form.dataset.formType,token})});const x=await r.json();if(!r.ok)throw Error(x.error);status.textContent='Your message was accepted for delivery to the church. Thank you.';form.reset();form.querySelector('[name=category]')?.dispatchEvent(new Event('change'));form.querySelector('[name=method]')?.dispatchEvent(new Event('change'));}catch(err){status.textContent=err.message||'Unable to send. Please try again.'}finally{button.disabled=false;token='';turnstile.reset(widget)}},true)});script.onerror=()=>document.querySelectorAll('.church-form .form-status').forEach(status=>{status.textContent='Direct sending is unavailable. You can still open your email app.'});document.head.append(script);}
 `;
