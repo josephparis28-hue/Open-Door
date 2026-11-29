@@ -1,0 +1,180 @@
+[
+  {
+    "category": "General Information",
+    "topics": [
+      {
+        "id": "general",
+        "label": "General Questions"
+      },
+      {
+        "id": "first-visit",
+        "label": "Visiting for the First Time"
+      },
+      {
+        "id": "service-times",
+        "label": "Service Times"
+      },
+      {
+        "id": "history",
+        "label": "Church History"
+      },
+      {
+        "id": "membership",
+        "label": "Church Membership"
+      },
+      {
+        "id": "events",
+        "label": "Church Events"
+      }
+    ]
+  },
+  {
+    "category": "Biblical Questions",
+    "topics": [
+      {
+        "id": "salvation",
+        "label": "Salvation & Receiving Jesus Christ"
+      },
+      {
+        "id": "repentance",
+        "label": "Repentance & Faith"
+      },
+      {
+        "id": "baptism",
+        "label": "Water Baptism — Questions or Requests"
+      },
+      {
+        "id": "holy-spirit",
+        "label": "Receiving the Holy Spirit"
+      },
+      {
+        "id": "tongues",
+        "label": "Speaking in Tongues"
+      },
+      {
+        "id": "deliverance",
+        "label": "Deliverance"
+      },
+      {
+        "id": "healing",
+        "label": "Divine Healing"
+      },
+      {
+        "id": "warfare",
+        "label": "Spiritual Warfare"
+      },
+      {
+        "id": "gifts",
+        "label": "Spiritual Gifts"
+      },
+      {
+        "id": "deep-things",
+        "label": "The Deep Things of God"
+      },
+      {
+        "id": "biblical-understanding",
+        "label": "Biblical Understanding"
+      },
+      {
+        "id": "new-birth",
+        "label": "Being Born Again"
+      },
+      {
+        "id": "holiness",
+        "label": "Sanctification & Holiness"
+      },
+      {
+        "id": "prayer-fasting",
+        "label": "Prayer & Fasting"
+      },
+      {
+        "id": "kingdom-of-god",
+        "label": "The Kingdom of God"
+      },
+      {
+        "id": "resurrection",
+        "label": "Resurrection & Return of Christ"
+      },
+      {
+        "id": "lords-supper",
+        "label": "The Lord’s Supper"
+      }
+    ]
+  },
+  {
+    "category": "Spiritual Growth",
+    "topics": [
+      {
+        "id": "discipleship",
+        "label": "Spiritual Growth & Discipleship"
+      },
+      {
+        "id": "renewing",
+        "label": "Renewing the Mind"
+      },
+      {
+        "id": "discernment",
+        "label": "Spiritual Discernment"
+      },
+      {
+        "id": "gods-will",
+        "label": "Understanding God’s Will"
+      }
+    ]
+  },
+  {
+    "category": "Prayer & Pastoral Care",
+    "topics": [
+      {
+        "id": "prayer",
+        "label": "Prayer Request"
+      },
+      {
+        "id": "pastoral",
+        "label": "Pastoral Care"
+      },
+      {
+        "id": "family",
+        "label": "Personal & Family Guidance"
+      },
+      {
+        "id": "testimony",
+        "label": "Testimonies & Praise Reports"
+      }
+    ]
+  },
+  {
+    "category": "Ministries & Fellowship",
+    "topics": [
+      {
+        "id": "ministry",
+        "label": "Ministries"
+      },
+      {
+        "id": "volunteer",
+        "label": "Volunteering & Serving"
+      },
+      {
+        "id": "outreach",
+        "label": "Community Outreach"
+      }
+    ]
+  },
+  {
+    "category": "Giving & Assistance",
+    "topics": [
+      {
+        "id": "giving",
+        "label": "Tithes & Giving"
+      },
+      {
+        "id": "website",
+        "label": "Website Support"
+      },
+      {
+        "id": "other",
+        "label": "Other Questions"
+      }
+    ]
+  }
+]

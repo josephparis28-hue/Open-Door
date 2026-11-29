@@ -11,6 +11,10 @@ window.OPEN_DOOR_EMAIL = {
     // ministry: 'ministry@example.org',
     // events: 'events@example.org',
     // website: 'web@example.org',
+    // baptism: 'office@example.org',
+    // 'holy-spirit': 'office@example.org',
+    // tongues: 'office@example.org',
+    // deliverance: 'office@example.org',
     // visit: 'visitors@example.org',
     // prayer: 'prayer@example.org'
   },

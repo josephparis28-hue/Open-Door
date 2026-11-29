@@ -87,7 +87,10 @@
         "set": 2,
         "slug": "cross",
         "title": "The Cross",
-        "verse": "1 Corinthians 1:18"
+        "verse": "1 Corinthians 1:18",
+        "homeGallery": true,
+        "width": 512,
+        "height": 342
     },
     {
         "set": 2,
@@ -99,7 +102,10 @@
         "set": 2,
         "slug": "worship",
         "title": "Worship",
-        "verse": "Psalm 150:6"
+        "verse": "Psalm 150:6",
+        "homeGallery": true,
+        "width": 512,
+        "height": 341
     },
     {
         "set": 2,

@@ -1,0 +1,5 @@
+# Local-only administration tools; do not publish.
+/tools/
+.env
+.dev.vars
+/.admin-private/

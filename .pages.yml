@@ -1,0 +1,563 @@
+# Optional external Pages CMS configuration. Local Admin Center uses content-schema.json.
+media:
+  input: assets/images/leadership
+  output: /assets/images/leadership
+content:
+- name: church
+  label: Church information
+  type: file
+  path: data/church.json
+  format: json
+  fields:
+  - name: address
+    label: Public address
+    type: string
+    readonly: true
+    description: Change in code with the SEO location details if the church moves.
+  - name: email
+    label: Public church email
+    type: string
+    required: true
+  - name: phone
+    label: Public telephone
+    type: string
+  - name: facebookUrl
+    label: Official Facebook URL
+    type: string
+    required: true
+  - name: givingUrl
+    label: Verified Tithely URL
+    type: string
+    description: Leave empty until approved.
+- name: leadership
+  label: Our Leadership
+  type: file
+  path: data/leadership.json
+  format: json
+  fields:
+  - name: pastor
+    label: Featured pastor
+    type: object
+    fields:
+    - name: name
+      label: Full name
+      type: string
+    - name: title
+      label: Official title
+      type: string
+    - name: photo
+      label: Approved portrait
+      type: image
+    - name: biography
+      label: Biography paragraphs
+      type: text
+      list: true
+    - name: scripture
+      label: Favorite Scripture reference
+      type: string
+    - name: journey
+      label: Journey of faith
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+      fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+    - name: vision
+      label: Vision for the church
+      type: text
+    - name: videoUrl
+      label: Approved documentary URL
+      type: string
+    - name: ministry
+      label: Ministry or area of service
+      type: string
+      description: Optional; only approved public information.
+    - name: responsibilities
+      label: Responsibilities / ways to connect
+      type: text
+    - name: serviceSince
+      label: Serving since (optional)
+      type: string
+      description: Use confirmed year or date; leave blank if unknown.
+  - name: team
+    label: Leadership team
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name} — {title}'
+    fields:
+    - name: name
+      label: Full name
+      type: string
+      required: true
+    - name: title
+      label: Official title
+      type: string
+      required: true
+    - name: photo
+      label: Approved portrait
+      type: image
+    - name: biography
+      label: Biography paragraphs
+      type: text
+      list: true
+    - name: scripture
+      label: Favorite Scripture reference
+      type: string
+    - name: ministry
+      label: Ministry or area of service
+      type: string
+      description: Optional; only approved public information.
+    - name: responsibilities
+      label: Responsibilities / ways to connect
+      type: text
+    - name: serviceSince
+      label: Serving since (optional)
+      type: string
+      description: Use confirmed year or date; leave blank if unknown.
+    - name: group
+      label: Leadership group (optional)
+      type: string
+      description: For example Pastoral Leadership, Ministry Leaders, or Church Administration.
+        Use only approved groups.
+- name: schedule
+  label: Service times
+  type: file
+  path: data/service-times.json
+  format: json
+  list: true
+  fields:
+  - name: day
+    label: Day
+    type: string
+    required: true
+  - name: name
+    label: Service name
+    type: string
+    required: true
+  - name: time
+    label: Time (h:mm AM/PM)
+    type: string
+- name: events
+  label: Events
+  type: file
+  path: data/events.json
+  format: json
+  list: true
+  fields:
+  - name: title
+    label: Event title
+    type: string
+    required: true
+  - name: date
+    label: Date (YYYY-MM-DD)
+    type: string
+    required: true
+    pattern: ^\d{4}-\d{2}-\d{2}$
+  - name: time
+    label: Time
+    type: string
+  - name: location
+    label: Location
+    type: string
+  - name: description
+    label: Description
+    type: text
+- name: ministries
+  label: Ministries
+  type: file
+  path: data/ministries.json
+  format: json
+  list: true
+  fields:
+  - name: name
+    label: Ministry name
+    type: string
+    required: true
+  - name: description
+    label: Description
+    type: text
+    required: true
+  - name: leader
+    label: Approved leader name
+    type: string
+  - name: meeting
+    label: Meeting details
+    type: string
+- name: themes
+  label: Biblical journey
+  path: data/biblical-themes.json
+  type: file
+  format: json
+  list: true
+  fields:
+  - name: title
+    label: Theme
+    type: string
+    required: true
+  - name: reference
+    label: Scripture reference
+    type: string
+    required: true
+  - name: description
+    label: Reflection
+    type: text
+    required: true
+- name: teaching
+  label: Baptism & Holy Spirit
+  path: data/spiritual-teaching.json
+  type: file
+  format: json
+  fields:
+  - name: heading
+    label: Section heading
+    type: string
+    required: true
+  - name: introduction
+    label: Introduction
+    type: text
+    required: true
+  - name: waterBaptism
+    label: Water Baptism
+    type: object
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: subtitle
+      label: Subtitle
+      type: string
+      required: true
+    - name: description
+      label: Teaching
+      type: text
+      required: true
+    - name: references
+      label: Scripture references
+      type: text
+      required: true
+  - name: holySpirit
+    label: Receiving the Holy Spirit
+    type: object
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: subtitle
+      label: Subtitle
+      type: string
+      required: true
+    - name: description
+      label: Teaching
+      type: text
+      required: true
+    - name: references
+      label: Scripture references
+      type: text
+      required: true
+  - name: tongues
+    label: Speaking in Tongues
+    type: object
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: subtitle
+      label: Subtitle
+      type: string
+      required: true
+    - name: description
+      label: Teaching
+      type: text
+      required: true
+    - name: references
+      label: Scripture references
+      type: text
+      required: true
+- name: copy
+  label: Page introductions
+  path: data/page-content.json
+  type: file
+  format: json
+  fields:
+  - name: home
+    label: Home
+    type: object
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: emphasis
+      label: Emphasis
+      type: string
+      required: true
+    - name: lead
+      label: Lead
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+      required: true
+  - name: about
+    label: About
+    type: object
+    fields:
+    - name: eyebrow
+      label: Eyebrow
+      type: string
+      required: true
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+      required: true
+  - name: leadership
+    label: Leadership
+    type: object
+    fields:
+    - name: eyebrow
+      label: Eyebrow
+      type: string
+      required: true
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+      required: true
+  - name: beliefs
+    label: Beliefs
+    type: object
+    fields:
+    - name: eyebrow
+      label: Eyebrow
+      type: string
+      required: true
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+      required: true
+  - name: vision
+    label: Vision
+    type: object
+    fields:
+    - name: eyebrow
+      label: Eyebrow
+      type: string
+      required: true
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+      required: true
+  - name: ministries
+    label: Ministries
+    type: object
+    fields:
+    - name: eyebrow
+      label: Eyebrow
+      type: string
+      required: true
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+      required: true
+  - name: events
+    label: Events
+    type: object
+    fields:
+    - name: eyebrow
+      label: Eyebrow
+      type: string
+      required: true
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+      required: true
+  - name: sermons
+    label: Sermons
+    type: object
+    fields:
+    - name: eyebrow
+      label: Eyebrow
+      type: string
+      required: true
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+      required: true
+  - name: visit
+    label: Visit
+    type: object
+    fields:
+    - name: eyebrow
+      label: Eyebrow
+      type: string
+      required: true
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+      required: true
+  - name: giving
+    label: Giving
+    type: object
+    fields:
+    - name: eyebrow
+      label: Eyebrow
+      type: string
+      required: true
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+      required: true
+  - name: contact
+    label: Contact
+    type: object
+    fields:
+    - name: eyebrow
+      label: Eyebrow
+      type: string
+      required: true
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+      required: true
+  - name: word
+    label: Explore the Word
+    type: object
+    fields:
+    - name: eyebrow
+      label: Eyebrow
+      type: string
+      required: true
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+      required: true
+- name: wordStudies
+  label: Explore the Word — 36 teachings
+  type: file
+  path: data/word-studies.json
+  format: json
+  list: true
+  fields:
+  - name: id
+    label: Id
+    type: string
+    required: true
+    readonly: true
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: references
+    label: References
+    type: string
+    required: true
+  - name: excerptReference
+    label: Exact KJV excerpt reference
+    type: string
+    required: true
+  - name: excerpt
+    label: Exact KJV excerpt
+    type: text
+    required: true
+  - name: context
+    label: Context
+    type: text
+    required: true
+  - name: understanding
+    label: Understanding
+    type: text
+    required: true
+  - name: application
+    label: Application
+    type: text
+    required: true
+  - name: reflection
+    label: Reflection
+    type: text
+    required: true
+  - name: prayer
+    label: Prayer
+    type: text
+    required: true
+- name: contactTopics
+  label: Contact topics
+  type: file
+  path: data/contact-topics.json
+  format: json
+  list: true
+  fields:
+  - name: category
+    label: Category
+    type: string
+    required: true
+  - name: topics
+    label: Topics
+    type: object
+    list: true
+    fields:
+    - name: id
+      label: Id
+      type: string
+      required: true
+    - name: label
+      label: Label
+      type: string
+      required: true

@@ -3,14 +3,7 @@
 // Browser-only behavior; page text and templates live in script.js.
 
 function initializeChurchForms() {
-  const topicLabels = {
-    general: "General Questions",
-    pastoral: "Pastoral Care",
-    ministry: "Ministries",
-    events: "Church Events",
-    website: "Website Support",
-  };
-
+  const topicLabels = Object.fromEntries(SITE_CONTENT.CONTACT_TOPICS.flatMap(group => group.topics.map(t => [t.id,t.label])));
   document.querySelectorAll(".church-form").forEach((form) => {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -20,13 +13,16 @@ function initializeChurchForms() {
       }
 
       const data = new FormData(form);
+      if (String(data.get("website") || "").trim()) return;
       const type = form.dataset.formType;
       const topic =
         type === "contact"
           ? topicLabels[data.get("topic")] || "General Questions"
           : type === "visit"
             ? "Plan Your Visit"
-            : "Prayer Request";
+            : (data.get("topic") && data.get("topic") !== "prayer"
+              ? `Prayer Request – ${topicLabels[data.get("topic")] || "General"}`
+              : "Prayer Request");
       const config = window.OPEN_DOOR_EMAIL || {};
       const destinations = config.recipients || {};
       const recipient = String(
@@ -47,13 +43,14 @@ function initializeChurchForms() {
       }
 
       const subjectDetail = String(data.get("subject") || "").trim();
-      const subject = `[Open Door Church - ${topic}]${subjectDetail ? ` ${subjectDetail}` : ""}`;
+      const subject = `[Open Door Church] ${subjectDetail || topic}`;
       const fields = [
         ["Topic", topic],
         ["Name", data.get("name") || "Not provided"],
         ["Email", data.get("email") || "Not provided"],
         ["Phone", data.get("phone") || "Not provided"],
-        ...(type === "visit"
+        ["Preferred contact", data.get("method") || "email"],
+        ...(type === "visit" || data.get("topic") === "first-visit"
           ? [
               ["Planned visit date", data.get("visitDate") || "Not specified"],
               ["Number of guests", data.get("guests") || "Not specified"],
@@ -75,6 +72,54 @@ function initializeChurchForms() {
     });
     const fields = form.querySelector(".church-form-fields");
     if (fields) fields.disabled = false;
+    const type = form.dataset.formType;
+    const select = form.querySelector('select[name="topic"]');
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get(type === "prayer" ? "prayerTopic" : "topic");
+    if (select && requested && [...select.options].some(option => option.value === requested)) {
+      select.value = requested;
+    }
+    const subject = form.querySelector('input[name="subject"]');
+    const category = form.querySelector('[name="category"]');
+    const method = form.querySelector('[name="method"]');
+    const phone = form.querySelector('[name="phone"]');
+    const message = form.querySelector('[name="message"]');
+    const extra = form.querySelector('.visit-extra');
+    function syncPhone() {
+      phone.required = method.value === "phone";
+      form.querySelector(`label[for="${phone.id}"]`).textContent = phone.required ? "Phone number (required for a call)" : "Phone number (optional)";
+    }
+    method.addEventListener("change",syncPhone); syncPhone();
+    if (category && select && subject) {
+      const original = [...select.options].map(o => ({value:o.value,label:o.textContent}));
+      let lastSuggestion = "";
+      function updateTopic() {
+        const firstVisit = select.value === "first-visit";
+        const prayer = select.value === "prayer";
+        message.required = !firstVisit;
+        form.querySelector(`label[for="${message.id}"]`).textContent = firstVisit ? "Additional questions (optional)" : "Your question, message or prayer request (required)";
+        const name = form.querySelector('[name="name"]');
+        name.required = !prayer;
+        form.querySelector(`label[for="${name.id}"]`).textContent = prayer ? "Your name (optional)" : "Your name (required)";
+        extra.hidden = !firstVisit;
+        extra.querySelectorAll("input").forEach(x=>x.disabled = !firstVisit);
+        const suggestion = select.value === "baptism" && params.get("intent") === "request" ? "Request Water Baptism" : (topicLabels[select.value] || "");
+        if (!subject.value.trim() || subject.value === lastSuggestion) { subject.value = suggestion; lastSuggestion = suggestion; }
+      }
+      function filterTopics(preselected = "") {
+        select.replaceChildren(new Option("Select a topic", ""));
+        const group = SITE_CONTENT.CONTACT_TOPICS[category.value];
+        if (group) group.topics.forEach(t=>select.add(new Option(t.label,t.id)));
+        select.value = preselected;
+        updateTopic();
+      }
+      const initial = select.value || "general";
+      const idx = SITE_CONTENT.CONTACT_TOPICS.findIndex(g=>g.topics.some(t=>t.id===initial));
+      if(idx>=0) category.value=String(idx);
+      filterTopics(initial);
+      category.addEventListener("change",()=>filterTopics());
+      select.addEventListener("change",updateTopic);
+    }
     const fallback = form.querySelector(".form-email-fallback");
     if (fallback) fallback.hidden = true;
   });
@@ -86,8 +131,8 @@ function initSlideshow() {
   if (!root) return;
   const slides = [...root.querySelectorAll(".church-slide")],
     dots = [...root.querySelectorAll(".slide-dot")];
-  let current = 0,
-    playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = 0, playing = true, hovering = false, focused = false;
+  const motionBlocked = () => document.documentElement.classList.contains("divine-paused") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const playButton = root.querySelector(".slide-play");
   function show(index) {
     current = (index + slides.length) % slides.length;
@@ -102,11 +147,12 @@ function initSlideshow() {
   }
   function start() {
     clearInterval(slideTimer);
-    if (playing) slideTimer = setInterval(() => show(current + 1), 6500);
-    playButton.textContent = playing ? "Pause" : "Play";
+    if (playing && !motionBlocked() && !hovering && !focused && !document.hidden) slideTimer = setInterval(() => show(current + 1), 6500);
+    playButton.disabled = motionBlocked();
+    playButton.textContent = motionBlocked() ? "Effects paused" : playing ? "Pause" : "Play";
     playButton.setAttribute(
       "aria-label",
-      playing ? "Pause slideshow" : "Play slideshow",
+      motionBlocked() ? "Slideshow paused by motion preference" : playing ? "Pause slideshow" : "Play slideshow",
     );
   }
   root.querySelector(".slide-prev").addEventListener("click", () => {
@@ -127,12 +173,14 @@ function initSlideshow() {
     playing = !playing;
     start();
   });
-  root.addEventListener("mouseenter", () => clearInterval(slideTimer));
-  root.addEventListener("mouseleave", start);
-  root.addEventListener("focusin", () => clearInterval(slideTimer));
+  root.addEventListener("mouseenter", () => {hovering=true;start();});
+  root.addEventListener("mouseleave", () => {hovering=false;start();});
+  root.addEventListener("focusin", () => {focused=true;start();});
   root.addEventListener("focusout", (e) => {
-    if (!root.contains(e.relatedTarget)) start();
+    if (!root.contains(e.relatedTarget)) {focused=false;start();}
   });
+  document.addEventListener("open-door-motion-change", start);
+  document.addEventListener("visibilitychange", start);
   start();
 }
 
@@ -142,7 +190,7 @@ function initKingdomMotion() {
     ".cinematic-hero", ".kingdom-gallery", ".home-foundation",
     ".scripture-foundation-section", ".page-intro", ".kingdom-banner",
     ".home-media", ".timeline-section", ".heritage-flow",
-    ".upcoming-events-section", ".service-times-section",
+    ".upcoming-events-section", ".service-times-section", ".deep-word-invitation", ".word-library", ".spiritual-journey",
   ].join(", ");
   const sections = [...document.querySelectorAll(sectionSelector)].filter(
     (section) => !section.matches(".home-foundation .scripture-foundation-section, .heritage-flow .kingdom-banner, .heritage-flow .timeline-section")
@@ -200,6 +248,7 @@ function initKingdomMotion() {
   function applyMotionPreference() {
     observer?.disconnect();
     root.classList.toggle("divine-paused", paused || motion.matches);
+    document.dispatchEvent(new Event("open-door-motion-change"));
     button.hidden = motion.matches;
     button.setAttribute("aria-pressed", String(paused));
     button.textContent = paused ? "Resume visual effects" : "Pause visual effects";
@@ -302,6 +351,38 @@ function initCopyAddress() {
   });
 }
 
+function initWordSearch() {
+  const search = document.querySelector("#study-search");
+  if (!search) return;
+  search.hidden = false;
+  const studies = [...document.querySelectorAll(".word-study")];
+  const groups = [...document.querySelectorAll(".study-group")];
+  function filter() {
+    const query = search.value.trim().toLowerCase();
+    let visible = 0;
+    for (const item of studies) {
+      item.hidden = !item.textContent.toLowerCase().includes(query);
+      if (!item.hidden) visible++;
+    }
+    for (const group of groups) group.hidden = !group.querySelector(".word-study:not([hidden])");
+    document.querySelector("#study-count").textContent = visible + " studies found";
+    document.querySelector("#study-empty").hidden = visible !== 0;
+  }
+  function openAnchor() {
+    const item = studies.find(x => "#" + x.id === location.hash);
+    const group = groups.find(x => "#" + x.id === location.hash);
+    if (!item && !group) return;
+    search.value = "";
+    filter();
+    if (item) item.querySelector("details").open = true;
+    (item || group).scrollIntoView({behavior: "instant", block: "start"});
+  }
+  search.addEventListener("input", filter);
+  window.addEventListener("hashchange", openAnchor);
+  document.querySelector(".study-index")?.addEventListener("click", () => { search.value = ""; filter(); });
+  filter();
+  openAnchor();
+}
 function route() {
   const relativePath = location.pathname.slice(SITE_BASE.length);
   const segment = relativePath.split("/").filter(Boolean)[0];
@@ -321,8 +402,9 @@ function route() {
     template.innerHTML = upcomingEventsSection({ showAllLink: validPage !== "events" }).trim();
     eventSection.replaceWith(template.content.firstElementChild);
   }
-  initSlideshow();
   initKingdomMotion();
+  initSlideshow();
+  initWordSearch();
   initArtworkViewer();
   initNavigationGroups();
   initCopyAddress();
@@ -369,7 +451,7 @@ if (typeof document !== "undefined") {
       window.scrollTo({
         top: 0,
         left: 0,
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        behavior: document.documentElement.classList.contains("divine-paused") || window.matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "auto"
           : "smooth",
       });

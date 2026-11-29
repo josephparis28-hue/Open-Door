@@ -1,284 +1,134 @@
 # Open Door Church
 
-## Rooted in Truth. Equipped to Win
-
+**Rooted in Truth. Equipped to Win.**  
 *A legacy of faith. A future of purpose.*
 
-**Established:** November 1926\
-**Location:** 402 W Oklahoma St, Pampa, TX 79065
+Established November 1926 · 402 W Oklahoma St, Pampa, TX 79065
 
-**Facebook:**\
-[Official Open Door Church Facebook Page](https://www.facebook.com/share/1DZhR4D1Pu/?mibextid=wwXIfr)
+## About the website
 
----
+This website was built to help people get to know Open Door Church and find a place to grow in their relationship with Jesus Christ. It brings together our history, what we believe, the Winner’s Mindset, service information, ministries, events, worship, giving, and ways to connect with the church.
 
-## About Open Door Church
+Modern Royal 4.1.2 is called **The Unsearchable Riches of Christ — The Deep Things of God**. The heart of this update is 1 Corinthians 2:10. Rather than simply adding more Scripture references to each page, we want visitors to see how the Word of God relates to everyday life. The new Explore the Word page gives people a place to read Scripture in the KJV, reflect, pray and ask questions. The seven existing Biblical Foundations remain in their original order.
 
-Open Door Church exists to help people know Jesus Christ, grow in their faith, and live with purpose. Through worship, biblical teaching, discipleship, prayer, and outreach, we seek to serve our community and honor God.
+The new teaching material is for church leadership to review before publishing. The website can point people to Scripture; spiritual revelation comes from God through His Spirit. We have tried to keep Scripture quotations faithful to the KJV, explain passages in context and distinguish our own explanations and suggested prayers from the Bible itself. The artwork is Scripture-inspired, not a literal record of heaven. The Winner’s Mindset and the four guiding principles are applications of biblical truth, not additional Scripture.
 
-Our ministry is guided by four core principles:
+## What's new in this version
 
-- **Imagine**
-- **Innovate**
-- **Initiate**
-- **Investigate**
+The 4.1.2 layout pass keeps the existing words and artwork. Cards now share consistent widths, gaps and padding, incomplete rows are centered, portraits fit without cropping, and the worship panels and buttons align more naturally. The teaching library gives open studies a full reading row. The forms and both administration layouts are easier to use on smaller screens. Scripture links now open the KJV on Blue Letter Bible, with a separate button for each passage. Teaching sections use matching buttons for reading more and asking a question.
 
-The Scriptures remain the foundation of our faith and ministry.
+- The homepage now connects the gospel-centered welcome, service times, seven Biblical Foundations, Kingdom artwork, studies and opportunities to worship and serve. The approved foundations keep their original wording and order; reflection questions and study links help visitors explore them.
+- Explore the Word groups the 36 studies into five themes, with related studies and a simple guide to reading, understanding, reflecting, praying, applying and continuing in the Word. These are study aids, not a measure of salvation or spiritual maturity.
+- Page jump links, clearer buttons, consistent focus and hover styles, and more intentional spacing help people find what they need on small and large screens.
 
----
+- Eighteen additional studies include the gospel, new birth, sanctification, holiness, the mind of Christ, the inner man, the Kingdom of God and the return of Jesus Christ. All 36 studies include a short KJV excerpt, its context, a reflection and a practical application.
+- Each public page has its own Scripture-centered focus and a link to related teaching and questions.
+- All eight Kingdom gallery images remain in place, with explanations and links to related studies.
+- Contact topics include general questions, first-time visits, biblical questions, spiritual growth, prayer, ministries, events, giving and other assistance.
+- Email is required on every form. Phone numbers are optional unless a visitor requests a call. A first-time visitor does not have to write a message or provide a date or guest count. Prayer requests require a message but not a name.
+- The global Pause Visual Effects setting now also controls slideshow rotation, smooth scrolling and decorative CSS transitions. Device reduced-motion settings are respected.
+- The local Admin Center can edit the new studies and contact topics. The separate Cloudflare backend package includes a starting implementation for private drafts, role-based access, publishing and revision recovery.
 
-## Website Purpose
+## Finding your way around
 
-This website serves as the primary online presence for Open Door Church. It provides information about:
+| Page | What you'll find |
+| --- | --- |
+| Home | Welcome, service schedule, events, worship photos and Kingdom artwork |
+| Our History | The church's story and centennial heritage |
+| Our Leadership | Leadership information and approved photographs |
+| What We Believe | Church beliefs and teaching on baptism, the Holy Spirit, tongues and deliverance |
+| Vision & Mission | The Winner’s Mindset, four guiding principles and seven Biblical Foundations |
+| Ministries | Ways to serve and grow together |
+| Events | Upcoming gatherings and announcements |
+| Sermons & Media | Worship services and messages on Facebook |
+| Plan Your Visit | Directions, photos, service information and first-visit form |
+| Tithes & Giving | Biblical stewardship and giving information |
+| Contact | General and biblical questions, prayer and church contact information |
+| Explore the Word | Searchable Scripture studies and reflection questions |
 
-- Worship services
-- Church beliefs
-- Vision and mission
-- Ministries
-- Events and announcements
-- Sermons and media
-- Giving opportunities
-- Visitor information
-- Prayer requests and contact information
+## Working on the website
 
----
+The site is written in readable HTML, CSS and JavaScript. Most of the information that changes regularly lives in JSON files in the `data` folder. The page templates live in `script.js`; `styles.css` controls the shared design and `interactions.js` handles the slideshow, navigation, forms, study search and motion controls. `build-seo.js` turns the templates and data into complete HTML pages that search engines can read.
 
-## Website Structure
-
-| Page             | Purpose                                             |
-| ---------------- | --------------------------------------------------- |
-| Home             | Welcome, service times, events, and church overview |
-| About            | Church history and centennial heritage              |
-| Our Pastor       | Approved pastoral biography and photograph          |
-| Beliefs          | What We Believe                                     |
-| Vision & Mission | Vision, mission, and Winner's Mindset               |
-| Ministries       | Opportunities to connect and serve                  |
-| Events           | Church events and announcements                     |
-| Sermons & Media  | Messages and Facebook resources                     |
-| Plan Your Visit  | Visitor information and directions                  |
-| Giving           | Tithes and giving information                       |
-| Contact          | Contact forms and prayer requests                   |
-
----
-
-## Content Management Instructions
-
-### Content Preservation
-
-Preserve all approved:
-
-- Church wording
-- Scripture references
-- Beliefs and doctrinal statements
-- Ministry descriptions
-- Historical information
-- Vision and mission statements
-
-Do not rewrite church content or publish unverified information without leadership approval.
-
----
-
-### Updating Church Information
-
-Verify before publishing:
-
-- Service times
-- Event dates
-- Contact information
-- Ministry leaders
-- Social media links
-- Giving links
-- Visitor information
-
-Only publish confirmed information.
-
-### Current Service Times
-
-- Sunday Morning: Sunday School at 10:00 AM; Morning Worship at 11:30 AM.
-- Wednesday: Worship & Word at 6:15 PM.
-
-Edit `data/service-times.json` and rebuild to update the Home and Plan Your Visit pages, including the visitor FAQ.
-
-The public church email is `Opendoorcogic1907@gmail.com`. Edit `data/church.json` and rebuild to update the contact links and the default email recipient. Topic-specific routing can be configured in `email-config.js`.
-
-### Our Pastor
-
-The new Our Pastor page is linked under About. Edit `data/pastor.json` after the pastor approves the profile. Enter the name, an array of biography paragraphs, and an optional approved image path (for example `assets/images/pastor.webp`). Add the photo to the assets folder before rebuilding. Leave unconfirmed fields blank. Do not publish an invented biography or a photograph without permission.
-
----
-
-### Forms and Communication
-
-The website currently uses email-based contact forms.
-
-- Forms do not store data.
-- Forms prepare an email in the visitor's email application.
-- Users must manually send the message.
-- Do not collect sensitive financial, legal, or medical information through forms.
-
----
-
-## Design System
-
-## Design Philosophy
-
-The website should communicate:
-
-- Biblical truth
-- Hospitality
-- Trust
-- Excellence
-- Clarity
-
-The experience should feel welcoming, accessible, and easy to navigate for first-time visitors.
-
----
-
-### Modern Royal 3.1 – Divine Presence
-
-Current design direction:
-
-- Scripture-centered presentation
-- Kingdom-themed artwork
-- Warm, welcoming atmosphere
-- Mobile-first responsive layouts
-- Accessible navigation
-- Full-image display without cropping
-- Subtle motion and visual effects
-- High readability and strong contrast
-
-Modern Royal 3.2 – Seamless Kingdom Flow builds on Divine Presence with continuous lighting, coordinated background edges, subtle gold particles and sparkles, and the existing refined gold frames. Decorative motion can be paused and respects reduced-motion preferences.
-
-Modern Royal 3.3 – Refined Simplicity groups related content, reduces repeated navigation, simplifies the footer, and organizes visitor and contact information. Approved Scripture, artwork, full-image containment, and decorative effects remain protected.
-
-Modern Royal 3.4 – Kingdom Harmony brings a shared teal-to-linen transition system, a unified heritage layout, connected mission principles and biblical applications, balanced contact forms, and approved Christ-centered wording. Existing artwork, full-image containment, gold framing, and motion preferences remain protected.
-
----
-
-### Brand Colors
-
-| Color         | Hex     |
-| ------------- | ------- |
-| Deep Teal     | #164C52 |
-| Muted Teal    | #478487 |
-| Moran Brown   | #82583F |
-| Warm Linen    | #EEE6D9 |
-| Antique Brass | #B89A55 |
-
----
-
-## Typography
-
-### Headings
-
-- Cinzel
-
-### Body Text
-
-- Lato
-
----
-
-## Artwork Guidelines
-
-- Preserve approved church photography.
-- Preserve Kingdom of Heaven artwork collections.
-- Use full-image containment.
-- Avoid aggressive cropping.
-- Obtain permission before publishing identifiable people.
-
----
-
-## Technical Overview
-
-The site is built using:
-
-- HTML
-- CSS
-- JavaScript
-
-Hosting:
-
-- Current: GitHub Pages
-- Future: Cloudflare Pages
-
-No backend server or database is required.
-
----
-
-## Important Files
-
-| File            | Purpose                               |
-| --------------- | ------------------------------------- |
-| script.js       | Main content and page templates       |
-| styles.css      | Shared design system                  |
-| interactions.js | User interactions and navigation      |
-| seo-pages.json  | SEO metadata                          |
-| build-seo.js    | Page generation and SEO build process |
-| email-config.js | Email routing configuration           |
-| data/church.json | Public address and email             |
-| data/service-times.json | Confirmed service schedule    |
-| data/pastor.json | Approved pastor profile              |
-| assets/images   | Photography and artwork               |
-
----
-
-## Development Workflow
-
-### Local Preview
-
-1. Open the project in VS Code.
-2. Open `index.html` using Live Server.
-3. Verify navigation, images, forms, and responsive layouts.
-
----
-
-### Build Commands
+You need Node.js to rebuild the site and Python 3 with Beautiful Soup 4 for the formatting tool. From the project folder, run:
 
 ```powershell
-node --check script.js
-node --check interactions.js
-node --check build-seo.js
 node build-seo.js
-python -X utf8 format-html.py
-python -X utf8 validate.py
+python -m pip install beautifulsoup4
+python format-html.py
+python validate.py
 ```
 
----
+To see the website locally, use a local web server (for example VS Code Live Server). Don't open the HTML directly from the file explorer, because some browser features work differently from a file URL.
 
-## Release Checklist
+### Updating content with the local Admin Center
 
-Before publishing:
+You don't have to edit code for routine updates. Start the local editor with:
 
-- Verify church content
-- Verify Scripture references
-- Verify service times
-- Verify event information
-- Check desktop layouts
-- Check mobile layouts
-- Test forms
-- Review accessibility
-- Validate links
-- Confirm Facebook and giving links
+```powershell
+node tools/admin-server.js
+```
 
----
+Open `http://127.0.0.1:8787/admin/` in your browser. Choose a section, make your changes and review the preview. You can save a private draft or rebuild the website with approved changes. Close the server with Ctrl+C when you are finished. The local editor is only for your own computer; don't expose it to the internet or upload its private folders to hosting.
 
-## Modern Royal 3.5 – Kingdom Excellence
+For leadership photo normalization, see `tools/requirements-admin.txt` and install the dependencies with `python -m pip install -r tools/requirements-admin.txt`. The local editor keeps draft and revision files in `.admin-private/`; back that folder up privately if you want to retain the history.
 
-- Open service schedule and a prominent Plan Your Visit navigation action.
-- All eleven pages, approved beliefs, Scripture quotations and original artwork retained.
-- Events are filtered by the Pampa calendar date; Home shows up to three upcoming events, and Events shows all upcoming events. Use `YYYY-MM-DD` dates in `data/events.json`.
-- Email forms remain disabled until JavaScript attaches the submission handler. If unavailable, use the displayed direct church email. The website prepares email only; visitors must send it themselves.
-- Keep contact and prayer forms stacked. Update the confirmed schedule in `data/service-times.json` and the public address/email in `data/church.json`.
-- Publish only the leadership-approved pastor biography and photograph; use `data/pastor.json`. New formal beliefs, testimonies and any weekly Scripture selection require church approval.
-- SEO: set `SITE_URL` to the confirmed HTTPS origin and `SITE_PATH` to the actual deployment path before building. For GitHub Pages use the repository subpath; for a custom domain at its root use an empty `SITE_PATH`. Do not publish a placeholder canonical URL or sitemap.
-- Retain the existing appearance, artwork dimensions, accessibility settings and motion controls when refactoring styles.
+### Where to make changes
 
----
+| File or folder | What it does |
+| --- | --- |
+| `data/church.json` | Public contact information, Facebook and verified Tithely link |
+| `data/service-times.json`, `data/events.json` | Confirmed services and events |
+| `data/leadership.json`, `data/ministries.json` | Leadership and ministry information |
+| `data/biblical-themes.json` | Seven Biblical Foundations |
+| `data/spiritual-teaching.json`, `data/word-studies.json` | Biblical teaching material |
+| `data/contact-topics.json` | Contact categories and topics |
+| `data/page-content.json` | Page introductions and homepage wording |
+| `data/gallery.json`, `data/artwork.json`, `data/scriptures.json` | Artwork and Scripture content |
+| `script.js`, `styles.css`, `interactions.js` | Templates, visual design and browser behavior |
+| `site-content.js` | Generated content; rebuild instead of editing this file |
+| `email-config.js` | Public email routing for the email-opening forms |
+| `seo-pages.json`, `build-seo.js` | Page descriptions and generated HTML, canonical URLs and sitemap |
+| `tools/` | Local editor, photo tools and Cloudflare packaging |
+| `cloudflare/` | Optional private online backend source and setup guide |
 
-## Stewardship Statement
+Please preserve approved church wording, Scripture references and historical information. Keep unconfirmed service times, events, leadership details and giving links blank until they are verified. Scripture quotations should remain exact; explanations and applications should be identified as such.
 
-This website exists to support the mission of Open Door Church and serve the community with clarity, excellence, and biblical truth.
+## Hosting on Cloudflare
 
-*"For no one can lay any foundation other than the one already laid, which is Jesus Christ."*\
-**1 Corinthians 3:11**
+There are two different ways to use Cloudflare. Choose the one that fits what the church needs right now.
+
+**Public website only:** Upload the separate Cloudflare Public ZIP to Pages using Direct Upload. The file has the public pages, artwork and browser code, but no local Admin Center, source data or private history. The forms open the visitor's email application; visitors must send their prepared message themselves. When you update content using the local editor, rebuild and upload a new public package.
+
+To build another public package, set the confirmed domain first (replace the example below with your own confirmed domain):
+
+```powershell
+$env:SITE_URL="https://your-confirmed-domain.org"
+node tools/package-cloudflare.js dist
+```
+
+Zip the **contents** of `dist`, not the enclosing folder. The release package leaves domain-dependent canonical tags and sitemap out until the actual domain is known. Don't use the example domain in production.
+
+**Online Admin Center and direct submissions:** Use the separate Cloudflare Admin package instead of the static Pages deployment for the same hostname. It includes a Worker with public-page rendering, D1 content storage, an Access-protected administration area and an optional direct email endpoint. Read the README in that package before deploying. The account, domain, administrator roles, Access application, D1 database and email/Turnstile configuration still need to be set up and tested. The package is not a deployed service.
+
+The design targets Cloudflare Free. It avoids a paid database or image storage subscription; online image uploads are intentionally left to the local editor. Free limits and domain registration costs still apply. Please don't enable paid services without church approval.
+
+## Contact forms and privacy
+
+The static version uses email links and never stores form entries on the website. The online version can send messages to a verified church inbox after server-side validation and spam verification are configured. It does not promise automatic answers to spiritual questions; church leadership responds. No payment information should be submitted through the forms. These forms are not an emergency service. Keep private drafts, passwords, authentication secrets and personal information out of the public site and source repository.
+
+## Before going live
+
+Review the expanded teaching text with leadership, confirm service times, check contact details, add the verified Tithely link when available, and confirm the domain. Test the website on a phone and computer, including keyboard navigation, image enlargement, pause effects, contact email delivery and the Admin Center. The validation script checks internal links and assets; it is not a substitute for a full accessibility or security review.
+
+Thank you for helping maintain a website that welcomes people, points them to Jesus Christ and encourages them to grow in God's Word.
+
+## Adding leaders
+
+Open the local Admin Center and choose **Our Leadership**. The featured pastor has room for an approved portrait, biography, Scripture reference, ministry responsibilities, vision, journey of faith and a video link. You can also add as many approved team profiles as you need within the editor’s limits. Choose Add leader, enter their name and official role, and optionally fill in their ministry, group, responsibilities, service date, Scripture and biography. Move entries up or down to set their display order. Profiles in the same group will appear together on the Leadership page. Leave unknown details blank.
+
+Upload portraits through the local portrait library and select the photo for the person. Preview before saving approved information. A missing photo gets a neutral placeholder; the site never invents a name or position. Only publish information the person and church have approved. Do not enter private phone numbers or private email addresses. Visitors can contact the church through the pastoral guidance form.
+
+The Cloudflare Admin package supports editing leader profiles, saving drafts and publishing, but adding new portrait files still requires the local workflow and redeployment. If an older online database is already in use, export it and reconcile the new study and leadership fields before deploying 4.1. Do not overwrite live church data with the initial seed.
+
+The 36 studies include short KJV excerpts alongside context, understanding, application, reflection and prayer. The excerpts and new explanations need a final review against the Bible by church leadership before publishing.

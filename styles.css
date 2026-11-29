@@ -4099,3 +4099,387 @@ html.divine-paused #main .divine-particle-layer span { animation: none !importan
     border-top: 1px solid var(--harmony-line);
   }
 }
+
+/* Modern Royal 3.6 — Kingdom Stewardship: leadership profiles. */
+.leadership-role { color: var(--moran-brown, #82583f); font-weight: 700; }
+.leadership-feature .leadership-portrait { margin: 0; width: 100%; max-width: 440px; justify-self: center; }
+.leadership-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.leadership-feature .leadership-portrait img { height: clamp(300px, 36vw, 460px); }
+.leadership-team-grid, .leadership-journey-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: clamp(24px,4vw,48px); }
+.leadership-member { min-width: 0; text-align: center; }
+.leadership-member .leadership-portrait { margin: 0 auto 20px; max-width: 320px; }
+.leadership-member .leadership-portrait img { height: 300px; }
+.leadership-member details { text-align: left; }
+.leadership-member summary { cursor: pointer; color: #164c52; font-weight: 700; }
+.leadership-video { text-align: center; }
+.leadership-journey-grid article { border-top: 1px solid #b89a55; padding-top: 18px; }
+@media (max-width: 760px) { .leadership-feature .leadership-portrait img { height: 320px; } }
+
+/* Modern Royal 3.8 — Kingdom Intelligence: seven biblical themes */
+.spiritual-journey-list {
+  max-width: 980px;
+  margin-block: 32px 0;
+  list-style: none;
+  counter-reset: faith-theme;
+  padding-inline: 24px;
+}
+.spiritual-journey-list li {
+  counter-increment: faith-theme;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 24px 0;
+  border-top: 1px solid #b89a5566;
+}
+.spiritual-journey-list li::before {
+  content: counter(faith-theme, decimal-leading-zero);
+  color: #82583f;
+  font-family: Cinzel, Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.spiritual-journey-list h3 { margin: 0 0 8px; }
+.spiritual-journey-list p { margin: 0 0 8px; }
+.spiritual-journey-list .verse { font-weight: 700; }
+@media (max-width: 600px) {
+  .spiritual-journey-list li { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; }
+  .spiritual-journey-list { padding-inline: 16px; }
+}
+
+/* Modern Royal 3.8.2 — Baptism and Holy Spirit teaching */
+#main .spiritual-teaching .teaching-verse {
+  max-width: 76ch;
+  margin: 28px auto;
+  padding: 20px 24px;
+  border-left: 3px solid #b89a55;
+  background: #103438;
+  color: #eee6d9;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+#main .spiritual-teaching .teaching-verse cite { color: #ead39b; font-style: normal; font-weight: 700; }
+#main .spiritual-teaching .scripture-foundation-card { scroll-margin-top: 130px; overflow-wrap: anywhere; }
+#main .spiritual-teaching .teaching-references { font-size: .9rem; line-height: 1.6; }
+#main .spiritual-teaching .teaching-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; margin-top: 28px; }
+#main .spiritual-teaching .teaching-actions .button { background: #b89a55; color: #102f32; border: 1px solid #b89a55; text-align: center; white-space: normal; }
+#main .spiritual-teaching .teaching-actions .button:hover { background: #eee6d9; color: #102f32; }
+#main .spiritual-teaching .teaching-return { color: #ead39b; text-decoration: underline; text-underline-offset: .2em; }
+#main :is(#spiritual-journey-title,#contact-form-title,#prayer-form-title,#baptism-holy-spirit) { scroll-margin-top: 130px; }
+@media (max-width: 600px) { #main .spiritual-teaching .teaching-actions { flex-direction: column; align-items: stretch; text-align: center; } }
+
+/* Modern Royal 3.8.3: eight artworks in balanced, responsive rows. */
+@media (min-width: 1080px) {
+  .kingdom-art-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 521px) and (max-width: 1079px) {
+  .kingdom-art-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Modern Royal 3.9: shared motion and Scripture studies. */
+:root {
+  --od-interaction: 200ms;
+  --od-menu: 220ms;
+  --od-frame: 350ms;
+  --od-reveal: 800ms;
+}
+.button, .text-link, .direction-link, .primary-nav a {
+  transition: color var(--od-interaction) ease, background-color var(--od-interaction) ease, border-color var(--od-interaction) ease, box-shadow var(--od-interaction) ease;
+}
+.deep-word-invitation { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.deep-word-invitation blockquote { max-width: 56rem; margin: 1.5rem auto; font-size: clamp(1.1rem, 2vw, 1.5rem); }
+.word-study-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; align-items: start; }
+.word-study { border: 1px solid #B89A55; border-radius: .5rem; background: #f8f4eb; color: #164C52; overflow: hidden; }
+.word-study summary { cursor: pointer; padding: 1rem 1.25rem; }
+.word-study summary h3 { display: inline; font-size: 1.1rem; }
+.word-study summary .verse { display: block; margin-top: .4rem; }
+.word-study-body { padding: 0 1.25rem 1.25rem; }
+.word-study-body h4 { margin-top: 1rem; }
+.word-study-body p { margin-bottom: .5rem; }
+#study-search { display: block; width: min(100%, 32rem); padding: .75rem; border: 1px solid #82583F; border-radius: .25rem; font: inherit; color: #164C52; background: #fff; margin: .5rem 0; }
+.kingdom-art-card figcaption p { font-size: .9rem; margin: .5rem 0; }
+.kingdom-art-card figcaption .text-link { color: inherit; text-decoration: underline; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) { .word-study-grid { grid-template-columns: 1fr; } }
+html.divine-paused *, html.divine-paused *::before, html.divine-paused *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html.divine-paused ::view-transition-old(root), html.divine-paused ::view-transition-new(root) { animation: none !important; }
+html.divine-paused .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
+}
+
+/* Modern Royal 4.0 — The Revelation of Christ.
+   Shared layout rhythm and accessible action hierarchy. */
+:root {
+  --royal-space: clamp(2.5rem, 5.5vw, 5.25rem);
+  --royal-gap: clamp(1rem, 2.5vw, 2rem);
+  --royal-rule: #b89a5570;
+  --royal-linen: #f8f4eb;
+  --royal-ink: #10383e;
+}
+#main > .section:not(.kingdom-banner, .service-times-section),
+#main .journey-practice { padding-block: var(--royal-space); }
+#main .center-heading > :is(p, blockquote):not(.eyebrow, .verse, .scripture-reference) { max-width: 70ch; margin-inline: auto; }
+#main .center-heading h2 { text-wrap: balance; }
+#main :is(.section-copy, .word-study-body, .foundation-reflection) p { line-height: 1.75; }
+#main [id] { scroll-margin-top: 9rem; }
+#main .button, .site-header .nav-visit, .site-header .nav-word {
+  min-height: 46px;
+  border-radius: 6px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition: color var(--od-interaction) ease, background-color var(--od-interaction) ease,
+    border-color var(--od-interaction) ease, box-shadow var(--od-interaction) ease,
+    transform var(--od-interaction) ease;
+}
+#main .button:is(:hover,:focus-visible) { filter: none; transform: none; text-decoration: underline; text-underline-offset: .18em; }
+#main .button:active { transform: none; }
+#main .button-primary { background: #164c52; color: #fffaf1; border: 1px solid #164c52; }
+#main .button-primary:is(:hover,:focus-visible) { background: #10383e; color: #fffaf1; border-color: #10383e; }
+#main .button-outline { background: transparent; color: #164c52; border: 1px solid #164c52; }
+#main .button-outline:is(:hover,:focus-visible) { background: #164c52; color: #fffaf1; }
+#main :is(.divine-dark,.scripture-foundation-section,.kingdom-gallery,.cinematic-hero) .button-primary,
+#main .button-brass { background: #d8bd80; color: #10383e; border: 1px solid #d8bd80; }
+#main :is(.divine-dark,.scripture-foundation-section,.kingdom-gallery,.cinematic-hero) .button-primary:is(:hover,:focus-visible),
+#main .button-brass:is(:hover,:focus-visible) { background: #eee6d9; color: #10383e; border-color: #eee6d9; }
+#main :is(.divine-dark,.scripture-foundation-section,.kingdom-gallery,.cinematic-hero) .button-outline,
+#main .button-ghost { background: #10383eaa; color: #fffaf1; border: 1px solid #d8bd80; }
+#main :is(.divine-dark,.scripture-foundation-section,.kingdom-gallery,.cinematic-hero) .button-outline:is(:hover,:focus-visible),
+#main .button-ghost:is(:hover,:focus-visible) { background: #eee6d9; color: #10383e; }
+#main .text-link, #main .scripture-read-link { text-decoration: underline; text-underline-offset: .18em; }
+#main .text-link:hover, #main .scripture-read-link:hover { text-decoration-thickness: 2px; }
+#main .button:focus-visible, #main .page-jump-links a:focus-visible, #main summary:focus-visible { outline: 3px solid #82583f; outline-offset: 4px; }
+#main :is(.divine-dark,.scripture-foundation-section,.cinematic-hero) :focus-visible { outline-color: #f2d9a8; }
+.site-header .primary-nav > .nav-word { color: #f1d9a4; border: 1px solid #b89a5570; padding: .65rem .85rem; }
+.site-header .primary-nav > .nav-word:is(:hover,:focus-visible) { color: #10383e; background: #eee6d9; }
+.site-header .primary-nav > .nav-visit { background: #d8bd80; color: #10383e; border: 1px solid #d8bd80; }
+.site-header .primary-nav > .nav-visit:is(:hover,:focus-visible) { color: #10383e; background: #eee6d9; }
+.hero-theme { font-family: Cinzel, Georgia, serif; font-size: clamp(.9rem,1.6vw,1.2rem); color: #f2d9a8; margin: 1.3rem 0 .5rem; }
+.hero-scripture { color: #fffaf1; font-size: clamp(1rem,1.7vw,1.25rem); max-width: 44ch; margin: .5rem 0; padding: .7rem 0 .7rem 1rem; border-left: 2px solid #d8bd80; }
+.hero-scripture cite, .journey-anchor cite { display: block; font: 700 .8rem Lato, sans-serif; margin-top: .5rem; }
+.hero-scripture cite { color: #f2d9a8; }
+.royal-intro .lead { max-width: 68ch; margin-inline: auto; }
+.intro-scripture { color: #82583f; margin: 1rem 0; font-weight: 700; }
+.intro-scripture span { font-weight: 400; margin-right: .5rem; }
+.page-jump-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-block: 1.5rem 0; }
+.page-jump-links a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .85rem; border: 1px solid #82583f80; border-radius: 6px; color: #10383e; background: #f8f4eb; font-weight: 700; font-size: .9rem; text-align: center; }
+.page-jump-links a:is(:hover,:focus-visible) { background: #164c52; color: #fffaf1; }
+.deep-word-invitation blockquote, .journey-anchor { padding: 1.5rem; border-block: 1px solid var(--royal-rule); font-family: Georgia, serif; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.6; }
+.journey-anchor { max-width: 52rem; margin: 1.5rem auto; }
+#main .spiritual-journey-list { max-width: 860px; }
+#main .spiritual-journey-list li { position: relative; padding: 1.4rem 0; }
+#main .spiritual-journey-list li::before { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #b89a55; border-radius: 50%; line-height: 1; }
+#main .spiritual-journey-list li:not(:last-child)::after { content: ''; position: absolute; top: calc(1.4rem + 44px); bottom: 0; left: 21px; width: 1px; background: var(--royal-rule); }
+.foundation-reflection { font-size: .98rem; color: #10383e; padding: .6rem 0; }
+.foundation-actions, .study-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.home-study-grid, .journey-practice-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--royal-gap); }
+.home-study-card, .journey-practice-grid article { padding: clamp(1rem,2.5vw,1.75rem); border: 1px solid var(--royal-rule); border-top: 2px solid #b89a55; border-radius: 6px; background: var(--royal-linen); color: var(--royal-ink); }
+.home-study-card { display: flex; flex-direction: column; align-items: start; }
+.home-study-card .text-link { margin-top: auto; }
+.home-connect { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: var(--royal-gap); align-items: center; border-top: 1px solid var(--royal-rule); }
+.study-library-heading { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: var(--royal-gap); align-items: end; }
+.study-search-wrap { min-width: 0; }
+.study-search-wrap label { display: block; font-weight: 700; }
+.study-index { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 2.5rem; }
+.study-group { padding: clamp(1.5rem,3vw,2.5rem) 0; border-top: 1px solid var(--royal-rule); }
+.study-group-heading { display: flex; align-items: center; gap: 1rem; margin: 0 0 1.2rem; }
+.study-group-heading h3 { margin: 0; }
+.study-number { display: grid; flex-shrink: 0; place-items: center; width: 46px; height: 46px; border: 1px solid #b89a55; border-radius: 50%; color: #82583f; font-family: Cinzel, Georgia, serif; }
+.word-study-grid { align-items: stretch; }
+.word-study { min-width: 0; }
+.word-study summary { min-height: 92px; list-style: none; position: relative; padding: 1.2rem 3rem 1.2rem 1.2rem; }
+.word-study summary::-webkit-details-marker { display: none; }
+.word-study summary::after { content: '+'; position: absolute; top: 1.25rem; right: 1.25rem; font-size: 1.4rem; font-weight: 700; }
+.word-study details[open] summary::after { content: '−'; }
+.word-study summary h4 { margin: 0; font-size: 1.15rem; }
+.word-study details[open] summary { border-bottom: 1px solid var(--royal-rule); }
+.word-study-body { padding: 1.25rem; }
+.study-part { padding: 1rem 0; border-bottom: 1px solid var(--royal-rule); }
+.study-part h5, .study-related h5 { margin: 0 0 .5rem; font-size: 1rem; color: #82583f; }
+.study-actions { margin-block: 1.5rem; }
+.study-related { padding: 1rem; background: #eee6d9; border-radius: 6px; }
+.study-related .text-link { display: block; padding: .35rem 0; }
+@media (max-width: 850px) {
+  .home-study-grid, .journey-practice-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .home-connect, .study-library-heading { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  #main [id] { scroll-margin-top: 6rem; }
+  .home-study-grid, .journey-practice-grid, .word-study-grid { grid-template-columns: 1fr; }
+  #main .spiritual-journey-list li { grid-template-columns: 38px minmax(0,1fr); }
+  #main .spiritual-journey-list li::before { width: 34px; height: 34px; font-size: 1rem; }
+  #main .spiritual-journey-list li:not(:last-child)::after { top: calc(1.4rem + 34px); left: 16px; }
+  .cinematic-actions, .home-connect .actions, .study-actions { align-items: stretch; flex-direction: column; }
+  .cinematic-actions .button, .home-connect .button, .study-actions .button { width: 100%; }
+  .study-index .button { flex: 1 1 100%; }
+  .page-jump-links a { flex: 1 1 45%; justify-content: center; }
+}
+/* A paused or reduced-motion site remains fully readable and interactive. */
+html.divine-paused #main .button, html.divine-paused .primary-nav a { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { #main .button, .primary-nav a { transition: none !important; } }
+
+/* Modern Royal 4.1: Scripture excerpts and flexible leadership directory. */
+.study-excerpt, .foundation-verse { border-left: 3px solid #b89a55; background: rgba(184,154,85,.09); margin: 1.2rem 0; padding: 1rem 1.3rem; font-family: Georgia,serif; line-height: 1.65; }
+.study-excerpt p { margin: 0 0 .6rem; }
+.study-excerpt cite,.foundation-verse cite { display: block; font: 700 .82rem/1.5 Lato,Arial,sans-serif; margin-top: .6rem; }
+.gospel-invitation .center-heading { max-width: 800px; margin-inline:auto; }
+.gospel-invitation .actions { justify-content:center; }
+.leadership-directory { display:grid; gap:clamp(2rem,5vw,4rem); }
+.leadership-group > h3 { border-bottom:1px solid #b89a55; padding-bottom:.7rem; margin-bottom:1.3rem; }
+.leadership-team-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); align-items:stretch; gap:1.5rem; }
+.leadership-member { border:1px solid #b89a55; border-radius:12px; overflow:hidden; background:#fffaf1; color:#164c52; max-width:440px; width:100%; justify-self:center; text-align:left; box-shadow:0 8px 24px #164c5210; }
+.leadership-member .leadership-portrait { max-width:none; margin:0; border:0; border-radius:0; background:#e5ded2; }
+.leadership-member .leadership-portrait img { height:260px; object-fit:contain; }
+.leader-no-photo { height:260px; display:grid; place-items:center; color:#82583f; background:linear-gradient(145deg,#eee6d9,#d9c9aa); }
+.leader-card-copy { padding:1.25rem; overflow-wrap:anywhere; }
+.leader-card-copy h4 { font-family:Cinzel,Georgia,serif; font-size:1.3rem; margin:0 0 .5rem; color:#164c52; }
+.leadership-details p { margin:.5rem 0; overflow-wrap:anywhere; }
+.leader-card-copy details { margin-top:1rem; border-top:1px solid #b89a55; padding-top:.7rem; }
+.leadership-service-grid { margin-top:1.5rem; }
+.leadership-service-grid .feature-card { display:flex; flex-direction:column; align-items:flex-start; }
+.leadership-service-grid .feature-card .button { margin-top:auto; }
+@media(max-width:540px){.leader-no-photo,.leadership-member .leadership-portrait img{height:220px}.leader-card-copy{padding:1rem}.study-excerpt,.foundation-verse{padding:.8rem 1rem}}
+
+/* Modern Royal 4.1.1 — Proportional layout and alignment.
+   Shared gutters and card widths keep the approved artwork and wording intact. */
+:root {
+  --layout-gutter: clamp(16px, 3vw, 32px);
+  --layout-gap: clamp(16px, 2.2vw, 28px);
+  --layout-card-pad: clamp(16px, 2vw, 26px);
+}
+.container, .home-media {
+  width: min(calc(100% - 2 * var(--layout-gutter)), var(--container));
+}
+#main > .page-intro { margin-bottom: 0; }
+#main .center-heading { margin-bottom: clamp(20px, 3vw, 36px); }
+#main .section-copy, #main .form-intro, #main .form-field,
+#main .study-group-heading > div, #main .latest-message-copy { min-width: 0; }
+#main .section-copy h2, #main .center-heading h2, #main .feature-card h3,
+#main .home-study-card h3, #main .word-study h4 { overflow-wrap: anywhere; text-wrap: balance; }
+#main .split-section { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+#main .split-section .section-photo { width: 100%; min-width: 0; margin-inline: 0; }
+#main .pastor-profile:not(.split-section) .section-copy p { margin-inline: auto; }
+#main .actions, #main .foundation-actions, #main .teaching-actions { gap: 12px; align-items: stretch; }
+#main .actions > .button, #main .teaching-actions > .button { justify-content: center; align-items: center; }
+#main .actions > .button { flex: 0 1 auto; min-width: min(10rem, 100%); }
+#main .home-connect .actions { justify-content: flex-end; }
+#main .home-media { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--layout-gap); align-items: stretch; }
+#main .home-media > :is(.showcase-section, .latest-message) { display: flex; flex-direction: column; }
+#main .home-media > :is(.showcase-section, .latest-message) > .container { flex: 1; display: flex; flex-direction: column; gap: 18px; }
+#main .home-media .section-heading-row { margin: 0; }
+#main .home-media :is(.section-heading-row, .latest-message-copy) { flex: 1 0 auto; }
+#main .home-media :is(.church-slideshow, .latest-message-art) { margin-top: auto; width: 100%; }
+#main .home-media .latest-message-art { aspect-ratio: auto; grid-template-rows: auto auto; }
+#main .home-media .latest-message-art img { aspect-ratio: 16/9; height: auto; }
+#main .kingdom-art-grid { gap: var(--layout-gap); align-items: stretch; }
+#main .kingdom-art-card { display: flex; flex-direction: column; min-width: 0; }
+#main .kingdom-art-card figcaption { display: flex; flex: 1; flex-direction: column; padding: var(--layout-card-pad); gap: 6px; }
+#main .kingdom-art-card figcaption .text-link {
+  margin-top: auto;
+  padding-top: 8px;
+  align-self: center;
+  text-align: center;
+  width: fit-content;
+  max-width: 100%;
+}
+/* A centered final row preserves card width, rather than stretching a lone card. */
+#main :is(.home-study-grid, .journey-practice-grid, .scripture-foundation-grid,
+.feature-grid, .giving-scripture-grid, .photo-grid, .timeline-grid,
+.leadership-team-grid, .leadership-journey-grid, .upcoming-events-grid) {
+  --columns: 3; display: flex; flex-wrap: wrap; justify-content: center;
+  align-items: stretch; gap: var(--layout-gap);
+}
+#main :is(.home-study-grid, .journey-practice-grid, .scripture-foundation-grid,
+.feature-grid, .giving-scripture-grid, .photo-grid, .timeline-grid,
+.leadership-team-grid, .leadership-journey-grid, .upcoming-events-grid) > * {
+  flex: 0 0 calc((100% - (var(--columns) - 1) * var(--layout-gap)) / var(--columns));
+  min-width: 0; max-width: 100%; margin-inline: 0; overflow-wrap: anywhere;
+}
+#main .feature-grid-two { --columns: 2; }
+#main :is(.home-study-card,.feature-card,.giving-scripture-card,.scripture-foundation-card,.leader-card-copy) { padding: var(--layout-card-pad); }
+#main :is(.feature-card,.home-study-card,.leadership-member,.photo-grid figure) { display: flex; flex-direction: column; }
+#main :is(.feature-card,.home-study-card) > :is(.button,.text-link):last-child { margin-top: auto; align-self: flex-start; }
+#main .home-study-card h3 { margin-bottom: 16px; }
+#main .mission-grid, #main .belief-grid { gap: var(--layout-gap); align-items: stretch; }
+#main :is(.mission-card,.belief-card) { min-width: 0; overflow-wrap: anywhere; }
+#main :is(.mission-card,.belief-card) .card-number { margin-bottom: 10px; }
+#main .photo-grid figure figcaption { flex: 1; }
+#main .leadership-team-grid { --columns: 3; }
+#main .leadership-member { max-width: 420px; }
+#main .leadership-member :is(.leadership-portrait,.leader-no-photo) { flex: none; width: 100%; height: auto; aspect-ratio: 4 / 3; margin: 0; }
+#main .leadership-member .leadership-portrait img { width: 100%; height: 100%; object-fit: contain; }
+#main .leader-card-copy { display: flex; flex-direction: column; flex: 1; }
+#main .leader-card-copy details { margin-top: auto; }
+#main .word-study-grid { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: var(--layout-gap); }
+#main .word-study { flex: 0 0 calc((100% - var(--layout-gap)) / 2); min-width: 0; overflow-wrap: anywhere; }
+#main .word-study summary { min-height: 112px; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+#main .word-study summary .verse { margin: 0; }
+#main .word-study:has(details[open]) { flex-basis: 100%; }
+#main .word-study-body { max-width: 78ch; margin-inline: auto; padding: var(--layout-card-pad); }
+#main .study-group-heading { align-items: center; }
+#main .study-group-heading .verse { margin-bottom: 0; }
+#main #study-search { width: 100%; max-width: none; }
+#main .church-form { width: 100%; max-width: 100%; min-width: 0; }
+#main .form-row { gap: 16px; align-items: start; }
+#main .form-field :is(input:not([type=checkbox]):not([type=radio]),select) { min-width: 0; min-height: 48px; }
+#main .form-submit { min-height: 48px; width: 100%; }
+#main .contact-forms-stacked { width: min(calc(100% - 2 * var(--layout-gutter)), 880px); }
+#main .contact-grid { gap: var(--layout-gap); align-items: stretch; }
+#main .contact-grid > * { min-width: 0; overflow-wrap: anywhere; }
+.site-footer .footer-grid > * { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 1050px) {
+  #main :is(.home-study-grid,.journey-practice-grid,.scripture-foundation-grid,.feature-grid,.giving-scripture-grid,.photo-grid,.timeline-grid,.leadership-team-grid,.leadership-journey-grid,.upcoming-events-grid) { --columns: 2; }
+  #main :is(.mission-grid,.belief-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 850px) {
+  #main .home-media, #main .split-section { grid-template-columns: minmax(0,1fr); }
+  #main .split-section.reverse .section-photo { order: 0; }
+  #main .home-connect .actions { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  #main :is(.home-study-grid,.journey-practice-grid,.scripture-foundation-grid,.feature-grid,.giving-scripture-grid,.photo-grid,.timeline-grid,.leadership-team-grid,.leadership-journey-grid,.upcoming-events-grid) { --columns: 1; }
+  #main :is(.mission-grid,.belief-grid,.form-row) { grid-template-columns: minmax(0,1fr); }
+  #main .word-study { flex-basis: 100%; }
+  #main .word-study summary { min-height: 90px; }
+  #main .actions > .button { flex: 1 1 100%; width: 100%; }
+  #main .home-connect .actions { justify-content: stretch; }
+  #main .page-jump-links a { flex: 1 1 calc(50% - .5rem); }
+  #main .page-jump-links a:last-child:nth-child(odd) { flex-grow: 0; }
+  #main .church-form { padding: 16px; }
+}
+
+/* Modern Royal 4.1.2 — balanced reading and question actions. */
+#main .bible-reading { margin: 1.25rem auto; max-width: 48rem; }
+#main .bible-reading-label { font-weight: 700; margin: 0 0 .65rem; font-size: .9rem; }
+#main .bible-reading-label span { font-weight: 400; font-size: .82rem; }
+#main .bible-link-grid, #main .study-actions, #main .teaching-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: .75rem; }
+#main .bible-link-grid > .button { flex: 0 1 14rem; min-width: min(12rem,100%); }
+#main :is(.study-actions,.teaching-actions) > .button { flex: 0 1 15rem; min-width: min(12rem,100%); }
+#main :is(.study-actions,.teaching-actions,.bible-link-grid) > .button { display: inline-flex; justify-content: center; align-items: center; gap: .5rem; margin: 0; padding: .75rem 1rem; min-height: 48px; }
+#main .scripture-foundation-section .teaching-actions { margin-top: 1.75rem; }
+#main .spiritual-teaching .scripture-foundation-grid > .scripture-foundation-card { display: flex; flex-direction: column; }
+#main .spiritual-teaching .scripture-foundation-grid > .scripture-foundation-card > .question-button { align-self: stretch; margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 48px; }
+#main .spiritual-teaching .teaching-actions > .button-outline { background: #10383e; color: #fffaf1; border: 1px solid #d8bd80; }
+#main .spiritual-teaching .teaching-actions > .button-outline:is(:hover,:focus-visible) { background: #eee6d9; color: #10383e; }
+#main .teaching-return { flex-basis: 100%; text-align: center; padding: .5rem; }
+#main .word-study-body .bible-reading { margin-inline: 0; }
+#main .word-study-body .bible-link-grid { justify-content: flex-start; }
+#main .word-study-body .bible-link-grid > .button { flex: 1 1 12rem; }
+@media (max-width: 600px) {
+  #main :is(.study-actions,.teaching-actions,.bible-link-grid) { flex-direction: column; }
+  #main :is(.study-actions,.teaching-actions,.bible-link-grid) > .button { flex: 0 0 auto; width: 100%; min-width: 0; }
+}
