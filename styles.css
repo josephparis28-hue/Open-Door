@@ -4388,14 +4388,7 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
 #main .kingdom-art-grid { gap: var(--layout-gap); align-items: stretch; }
 #main .kingdom-art-card { display: flex; flex-direction: column; min-width: 0; }
 #main .kingdom-art-card figcaption { display: flex; flex: 1; flex-direction: column; padding: var(--layout-card-pad); gap: 6px; }
-#main .kingdom-art-card figcaption .text-link {
-  margin-top: auto;
-  padding-top: 8px;
-  align-self: center;
-  text-align: center;
-  width: fit-content;
-  max-width: 100%;
-}
+#main .kingdom-art-card figcaption .text-link { margin-top: auto; padding-top: 8px; align-self: flex-start; }
 /* A centered final row preserves card width, rather than stretching a lone card. */
 #main :is(.home-study-grid, .journey-practice-grid, .scripture-foundation-grid,
 .feature-grid, .giving-scripture-grid, .photo-grid, .timeline-grid,
@@ -4482,4 +4475,167 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
 @media (max-width: 600px) {
   #main :is(.study-actions,.teaching-actions,.bible-link-grid) { flex-direction: column; }
   #main :is(.study-actions,.teaching-actions,.bible-link-grid) > .button { flex: 0 0 auto; width: 100%; min-width: 0; }
+}
+
+/* Modern Royal 4.2 — quiet, connected reading and proportionate layout. */
+:root {
+  --container: 1200px;
+  --layout-gap: clamp(16px, 2vw, 24px);
+  --layout-card-pad: clamp(16px, 2vw, 24px);
+  --quiet-section-space: clamp(40px, 5vw, 72px);
+}
+#main > .section, #main > .home-flow-group { padding-block: var(--quiet-section-space); }
+#main .inline-reading-link { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+#main .inline-reading-link:is(:hover,:focus-visible) { color: inherit; text-decoration-thickness: 2px; }
+#main .inline-reading-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+#main .home-worship .service-times-section { padding-block: 0 24px; }
+#main .home-worship .worship-links .actions, #main .home-foundations-preview .actions { justify-content: center; align-items: center; }
+#main .home-worship .worship-links { text-align: center; }
+#main .quiet-disclosure { margin: 24px auto 0; max-width: 100%; border: 1px solid #b89a5566; border-radius: 8px; background: #fffaf1; color: #10383e; text-align: left; }
+#main .quiet-disclosure > summary { cursor: pointer; font-weight: 700; padding: 16px 20px; }
+#main .quiet-disclosure > .section { padding-block: 32px; }
+#main .home-foundations-preview { max-width: 760px; padding: var(--layout-card-pad); border-block: 1px solid #b89a5570; text-align: center; }
+#main .home-foundations-preview ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 24px; list-style-position: inside; padding: 0; margin: 16px 0 24px; text-align: left; }
+#main .home-foundations-preview li { padding: 10px 0; border-bottom: 1px solid #b89a5540; }
+#main .home-foundations-preview li small { display: block; margin-left: 1.3rem; }
+#main .home-journey .center-heading { max-width: 760px; margin-inline: auto; }
+#main .home-life .split-section { padding-block: 0; }
+#main .home-life .upcoming-events-section { padding-block: 40px 0; }
+#main .life-links { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+#main .kingdom-art-card { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+#main .kingdom-art-card figcaption { align-items: center; text-align: center; background: transparent; padding: 16px 8px 8px; }
+#main .kingdom-art-card figcaption strong, #main .kingdom-art-card figcaption small, #main .kingdom-art-card figcaption p { width: 100%; text-align: center; margin-inline: auto; }
+#main .kingdom-art-card figcaption .text-link { align-self: center; text-align: center; }
+#main .kingdom-art-card .gallery-study-title { color: #fffaf1; }
+#main .kingdom-art-card figcaption small { font-size: .85rem; }
+#main .kingdom-art-card .art-expand { border: 1px solid #b89a55; border-radius: 8px; overflow: hidden; }
+#main .study-group { padding: 0; border: 0; margin-top: 16px; }
+#main .study-collection { border: 1px solid #b89a5566; border-radius: 8px; background: #fffaf1; color: #10383e; }
+#main .study-collection > summary { cursor: pointer; display: flex; list-style: none; position: relative; padding: 18px 48px 18px 18px; margin: 0; min-height: 88px; }
+#main .study-collection > summary::-webkit-details-marker { display: none; }
+#main .study-collection > summary::after { content: '+'; position: absolute; right: 20px; font-size: 1.5rem; }
+#main .study-collection[open] > summary::after { content: '−'; }
+#main .study-collection[open] > summary { border-bottom: 1px solid #b89a5566; }
+#main .collection-label { display: flex; flex-direction: column; min-width: 0; gap: 4px; }
+#main .collection-title { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1rem,2vw,1.25rem); }
+#main .study-collection > .word-study-grid { padding: var(--layout-card-pad); }
+#main .word-study-body { max-width: 760px; }
+#main .word-study-body .bible-reading { text-align: left; line-height: 1.8; }
+#main .study-related .inline-reading-link { display: block; padding-block: .3rem; }
+#main .study-actions { align-items: center; }
+#main .home-connect .actions { justify-content: center; }
+#main .scripture-foundation-section .teaching-actions { align-items: center; }
+#main .scripture-foundation-section .section .container { width: 100%; }
+#main .button { min-height: 48px; }
+@media (max-width: 600px) {
+  #main .home-foundations-preview ol { grid-template-columns: minmax(0,1fr); }
+  #main .life-links { justify-content: center; }
+  #main .study-collection > summary { min-height: 80px; padding: 12px 35px 12px 12px; gap: 10px; }
+  #main .study-collection > summary::after { right: 12px; }
+  #main .study-collection .study-number { width: 34px; height: 34px; }
+  #main .study-collection > .word-study-grid { padding: 10px; }
+  #main .home-connect { text-align: center; }
+  #main .worship-links .actions { flex-direction: column; }
+}
+/* The optional worship gallery must remain inside the disclosure at narrow widths. */
+#main .worship-preview .showcase-section > .container { width: calc(100% - 24px); }
+#main .worship-preview .church-slideshow, #main .worship-preview .slide-stage { width: 100%; max-width: 100%; min-width: 0; }
+@media (max-width: 600px) {
+  #main .worship-preview .slide-stage { aspect-ratio: 4 / 3; min-height: 0; }
+  #main .worship-preview .slide-toolbar { flex-wrap: wrap; }
+  #main .worship-preview .slide-stage figcaption { max-width: 100%; overflow-wrap: anywhere; }
+}
+
+/* Modern Royal 4.3 — One continuous, Scripture-centered reading experience. */
+:root {
+  --flow-reading: 760px;
+  --flow-space: clamp(40px, 5vw, 72px);
+  --flow-quiet-gold: #b89a55;
+  --flow-paper: #f8f4eb;
+}
+/* The same gentle decorative field is available across all public pages.
+   It never conceals text, changes layout, or captures input. */
+#main .flow-region { position: relative; isolation: isolate; }
+#main .flow-region > .divine-veil-layer {
+  background: radial-gradient(ellipse at 76% 5%, #e6ce8b24, transparent 62%);
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+#main :is(.cinematic-hero,.kingdom-gallery,.scripture-foundation-section).flow-region > .divine-veil-layer {
+  background: radial-gradient(ellipse at 76% 9%, #e6ce8b3a, transparent 64%);
+}
+#main .flow-region.divine-in > .divine-veil-layer { animation: flow-unveil 1.2s var(--divine-ease) both; }
+#main .divine-float { animation: quiet-rise 800ms var(--divine-ease) both; }
+@keyframes quiet-rise { from { transform: translateY(5px); } to { transform: none; } }
+#main .divine-particle-layer span { opacity: .25; box-shadow: 0 0 6px #f2cf7355; }
+#main .divine-in > .divine-particle-layer span { animation: harmony-mote var(--mote-duration, 20s) ease-in-out var(--mote-delay, 0s) 1 both; }
+#main > .home-worship { background: linear-gradient(180deg,#103438 0,#eee6d9 54px,#f8f4eb 130px); padding-top: calc(var(--flow-space) + 30px); }
+#main > .home-journey { background: linear-gradient(180deg,#f8f4eb,#eee6d9); }
+#main .continuous-reflection { margin: var(--flow-space) auto 0; }
+#main .continuous-reflection > .scripture-foundation-section { padding: var(--flow-space) 0; border-radius: 8px; }
+#main .continuous-reflection .scripture-foundation-section > .container { width: calc(100% - 32px); }
+#main .continuous-worship { margin-top: 24px; }
+#main .continuous-worship .showcase-section { padding-block: 16px 0; background: transparent; }
+#main .continuous-worship .showcase-section > .container { width: 100%; }
+#main .continuous-worship .church-slideshow { max-width: 900px; margin-inline: auto; }
+#main .faq-answer { padding: 18px 0; border-bottom: 1px solid #b89a5570; }
+#main .faq-answer h3 { font-size: 1.05rem; margin: 0 0 .6rem; }
+#main .faq-answer p { margin: 0; }
+#main .leader-biography { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid #b89a5570; }
+/* The full study is always readable. Topic links jump to it, rather than opening boxes. */
+#main .word-library { background: var(--flow-paper); }
+#main .study-index { justify-content: center; align-items: center; gap: 8px 14px; margin: 24px auto; max-width: var(--flow-reading); text-align: center; }
+#main .study-index a { padding: 4px 0; }
+#main .study-group { max-width: var(--flow-reading); margin: var(--flow-space) auto 0; padding: 0; border: 0; }
+#main .continuous-collection { background: transparent; border: 0; border-radius: 0; }
+#main .continuous-collection > .study-group-heading { display: flex; gap: 16px; align-items: center; padding: 0 0 18px; margin: 0; border-bottom: 1px solid #b89a5570; }
+#main .collection-label { min-width: 0; }
+#main .collection-title { font-size: clamp(1.35rem, 3vw, 2rem); margin: 0; color: #10383e; }
+#main .study-topic-index { display: flex; flex-wrap: wrap; gap: 10px 20px; padding: 18px 0; margin-bottom: 16px; border-bottom: 1px solid #b89a5540; }
+#main .study-topic-index a { font-size: .94rem; }
+#main .continuous-collection > .word-study-grid { display: block; padding: 0; }
+#main .word-study { width: 100%; background: transparent; color: #10383e; border: 0; border-radius: 0; overflow: visible; margin: 0; padding: 32px 0; }
+#main .word-study + .word-study { border-top: 1px solid #b89a5570; }
+#main .study-article-heading h4 { font-size: clamp(1.25rem,2.6vw,1.65rem); margin: 0 0 16px; color: #10383e; }
+#main .word-study-body { width: 100%; max-width: var(--flow-reading); padding: 0; margin: 0; }
+#main .word-study-body .study-excerpt { margin: 0 0 20px; padding: 18px 22px; background: #eee6d9; border-left: 3px solid #b89a55; border-radius: 0 6px 6px 0; }
+#main .word-study-body .study-part { border: 0; padding: 12px 0; }
+#main .word-study-body .study-part h5, #main .study-related h5 { font-size: 1rem; font-family: var(--font-body); color: #82583f; }
+#main .study-related { background: transparent; padding: 12px 0 0; border-top: 1px solid #b89a5540; border-radius: 0; }
+#main .study-related .inline-reading-link { display: inline-block; margin-right: 18px; padding: 4px 0; }
+#main .study-question { margin-block: 16px; }
+#main .collection-end { text-align: center; padding: 12px 0; }
+#main .library-contact { padding-top: var(--flow-space); }
+#main .study-library-heading { max-width: var(--flow-reading); margin-inline: auto; grid-template-columns: 1fr; gap: 12px; }
+#main .study-search-wrap { max-width: 100%; }
+#main .page-jump-links a { background: transparent; border: 0; box-shadow: none; padding: 4px 8px; min-height: 0; }
+#main .kingdom-art-card figcaption { align-items: center; text-align: center; }
+.site-footer .footer-page-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; padding-block: 20px; border-top: 1px solid #b89a5540; }
+.site-footer .footer-page-links a { margin: 0; font-size: .88rem; }
+.site-header .primary-nav { gap: 6px 16px; }
+.site-header .primary-nav > a { padding-inline: 4px; }
+.site-header .primary-nav > .nav-word, .site-header .primary-nav > .nav-giving { background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: #fffaf1; }
+.site-header .primary-nav > .nav-word:is(:hover,:focus-visible), .site-header .primary-nav > .nav-giving:is(:hover,:focus-visible) { background: transparent; color: #f0d69a; border-bottom-color: #b89a55; }
+.site-header .primary-nav > a[aria-current="page"] { border-bottom-color: #b89a55; }
+@media (max-width: 1100px) {
+  .site-header .primary-nav.open { grid-template-columns: repeat(2,minmax(0,1fr)); background: #103438; gap: 4px 16px; }
+  .site-header .primary-nav > a { white-space: normal; }
+}
+@media (max-width: 600px) {
+  #main .study-index > span { display: none; }
+  #main .study-index { gap: 8px 16px; }
+  #main .study-topic-index { gap: 8px 14px; }
+  #main .word-study { padding-block: 26px; }
+  #main .word-study-body .study-excerpt { padding: 14px; }
+  #main .continuous-reflection .scripture-foundation-section > .container { width: calc(100% - 24px); }
+  #main .continuous-worship .slide-stage { min-height: 0; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 760px) {
+  #main .divine-in > .divine-particle-layer span { animation: none; }
+}
+html.divine-paused #main :is(.flow-region,.divine-float),
+html.divine-paused #main .flow-region > .divine-veil-layer,
+html.divine-paused #main .divine-particle-layer span { animation: none !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  #main :is(.flow-region,.divine-float), #main .flow-region > .divine-veil-layer { animation: none !important; transform: none !important; }
+  #main .divine-particle-layer { display: none; }
 }

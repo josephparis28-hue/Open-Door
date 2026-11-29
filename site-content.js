@@ -86,19 +86,19 @@ const SITE_CONTENT = {
       "heading": "Water Baptism",
       "subtitle": "Buried with Christ. Raised to walk in newness of life.",
       "description": "Water baptism is an act of faith and obedience to Jesus Christ. Peter calls his hearers to repent and be baptized in the name of Jesus Christ. Romans 6 connects baptism with Christ’s death and resurrection and calls believers to walk in newness of life.",
-      "references": "Matthew 28:19–20; Acts 2:38–41; Romans 6:3–6; Colossians 2:12; Acts 8:35–39"
+      "references": "Matthew 28:19–20, Acts 2:38–41, Romans 6:3–6, Colossians 2:12, Acts 8:35–39"
     },
     "holySpirit": {
       "heading": "Receiving the Holy Spirit",
       "subtitle": "The promise of the Father. The power to live and serve.",
       "description": "The Holy Spirit empowers believers to live according to God's Word, bear spiritual fruit, grow in spiritual understanding, and become effective witnesses of Jesus Christ. The promise of the Holy Spirit was not limited to the day of Pentecost but extends to those whom the Lord calls. Jesus teaches that the Spirit of truth glorifies Him (John 16:13–14).",
-      "references": "Luke 11:13; Acts 1:4–8; Acts 2:38–39; Acts 8:14–17; Acts 19:1–6; John 16:13"
+      "references": "Luke 11:13, Acts 1:4–8, Acts 2:38–39, Acts 8:14–17, Acts 19:1–6, John 16:13"
     },
     "tongues": {
       "heading": "Speaking in Tongues",
       "subtitle": "Speaking as the Spirit gives utterance.",
       "description": "Acts records speaking in tongues in connection with receiving the Holy Spirit. At Pentecost, believers spoke as the Spirit gave utterance. Paul teaches about tongues, prayer, interpretation and edification, and calls believers to exercise spiritual gifts in love and order. Paul instructs believers not to forbid speaking with tongues and to let all things be done decently and in order (1 Corinthians 14:39–40).",
-      "references": "Acts 2:4; Acts 10:44–46; Acts 19:6; 1 Corinthians 12:7–11; 1 Corinthians 14:2–4, 13–15, 27–28, 39–40"
+      "references": "Acts 2:4, Acts 10:44–46, Acts 19:6, 1 Corinthians 12:7–11, 1 Corinthians 14:2–4, 13–15, 27–28, 39–40"
     }
   },
   "PAGE_COPY": {
@@ -168,9 +168,9 @@ const SITE_CONTENT = {
     {
       "id": "nature-of-god",
       "title": "The Nature of God",
-      "references": "Isaiah 6:1–8; Exodus 34:6–7",
+      "references": "Isaiah 6:1–8, Exodus 34:6–7",
       "context": "Isaiah sees the Lord’s holiness, confesses his sin, receives cleansing and responds to God’s call.",
-      "understanding": "The Lord reveals His holiness, mercy, longsuffering, goodness and truth. Exodus 34 also affirms His justice; His mercy does not make sin insignificant.",
+      "understanding": "The Lord reveals His holiness, mercy, longsuffering, goodness and truth. Exodus 34 also affirms His justice, and His mercy does not make sin insignificant.",
       "application": "Approach worship with humility and respond to God’s Word.",
       "reflection": "Where do I need to respond to God with greater reverence?",
       "prayer": "Lord, teach me to honor Your holiness.",
@@ -180,7 +180,7 @@ const SITE_CONTENT = {
     {
       "id": "jesus-christ",
       "title": "Jesus Christ",
-      "references": "Colossians 1:15–20; Colossians 2:9–10",
+      "references": "Colossians 1:15–20, Colossians 2:9–10",
       "context": "Paul describes Christ’s supremacy over creation and His work of reconciliation through the cross.",
       "understanding": "Christ has preeminence over all creation and reconciles through the cross. Paul declares that all the fulness of the Godhead dwells in Him bodily and that believers are complete in Him.",
       "application": "Let Christ have first place in your decisions.",
@@ -192,9 +192,9 @@ const SITE_CONTENT = {
     {
       "id": "salvation",
       "title": "Salvation Through Jesus Christ",
-      "references": "Ephesians 2:1–10; 2 Corinthians 5:17–21",
+      "references": "Ephesians 2:1–10, 2 Corinthians 5:17–21",
       "context": "Paul contrasts spiritual death with new life given by grace through faith.",
-      "understanding": "Salvation is God’s gift through faith, not earned by works. God reconciles people to Himself through Christ; those in Christ are a new creation, called to walk in good works.",
+      "understanding": "Salvation is God’s gift through faith, not earned by works. God reconciles people to Himself through Christ, and those in Christ are a new creation, called to walk in good works.",
       "application": "Respond to the gospel with repentance, faith and obedience.",
       "reflection": "Am I relying on Christ or my own achievements?",
       "prayer": "Father, help me trust in Your grace and live faithfully.",
@@ -204,8 +204,8 @@ const SITE_CONTENT = {
     {
       "id": "baptism",
       "title": "Water Baptism",
-      "references": "Romans 6:3–6; Acts 2:38–41; Colossians 2:12",
-      "context": "Paul connects baptism to Christ’s death and resurrection; Acts records Peter’s call to repent and be baptized.",
+      "references": "Romans 6:3–6, Acts 2:38–41, Colossians 2:12",
+      "context": "Paul connects baptism to Christ’s death and resurrection, and Acts records Peter’s call to repent and be baptized.",
       "understanding": "Peter calls his hearers to repent and be baptized in the name of Jesus Christ for the remission of sins. Romans 6 and Colossians 2 connect baptism to burial with Christ and being raised through faith in God’s working.",
       "application": "Speak with church leadership about baptism and walk in newness of life.",
       "reflection": "What does leaving my former way of life mean today?",
@@ -216,8 +216,8 @@ const SITE_CONTENT = {
     {
       "id": "holy-spirit",
       "title": "Receiving the Holy Spirit",
-      "references": "Acts 1:4–8; Acts 2:38–39; John 16:13–14; Galatians 5:22–25; Luke 24:49",
-      "context": "Jesus promises His disciples power to witness; Peter speaks of the gift of the Holy Spirit. Jesus teaches that the Spirit glorifies Him, and Paul describes the fruit of walking in the Spirit.",
+      "references": "Acts 1:4–8, Acts 2:38–39, John 16:13–14, Galatians 5:22–25, Luke 24:49",
+      "context": "Jesus promises His disciples power to witness, and Peter speaks of the gift of the Holy Spirit. Jesus teaches that the Spirit glorifies Him, and Paul describes the fruit of walking in the Spirit.",
       "understanding": "The Holy Spirit is the promised gift of the Father. He empowers witnesses of Christ, glorifies Christ, guides into truth and bears fruit in believers who walk in the Spirit.",
       "application": "Seek God in prayer, study His Word and ask the church for guidance.",
       "reflection": "How can I depend on the Spirit in daily life?",
@@ -228,7 +228,7 @@ const SITE_CONTENT = {
     {
       "id": "tongues",
       "title": "Speaking in Tongues",
-      "references": "Acts 2:4–11; Acts 10:44–46; Acts 19:6; 1 Corinthians 12:7–11; 1 Corinthians 14:1–40",
+      "references": "Acts 2:4–11, Acts 10:44–46, Acts 19:6, 1 Corinthians 12:7–11, 1 Corinthians 14:1–40",
       "context": "Acts records speaking in tongues when people receive the Holy Spirit. At Pentecost the hearers recognize their own languages. Paul teaches about prayer, interpretation and edification in gathered worship.",
       "understanding": "Acts records tongues in connection with receiving the Holy Spirit. The Spirit gives gifts as He wills. In 1 Corinthians 14:39–40 Paul says not to forbid speaking in tongues and to let all things be done decently and in order. Public tongues are subject to the instructions for interpretation and edification.",
       "application": "Study these passages and seek biblical guidance about prayer and spiritual gifts.",
@@ -240,10 +240,10 @@ const SITE_CONTENT = {
     {
       "id": "deliverance",
       "title": "Deliverance",
-      "references": "Colossians 1:12–14; John 8:31–36",
+      "references": "Colossians 1:12–14, John 8:31–36",
       "context": "Paul gives thanks for deliverance from the power of darkness and redemption in Christ. Jesus teaches that those who continue in His word know the truth and that the Son makes people free.",
       "understanding": "Christ is the source of redemption and freedom from bondage to sin. We seek His help in faith, without assuming the cause of every struggle or promising an immediate outcome.",
-      "application": "Seek prayer, resist sin and ask trusted church leaders for support; seek qualified professional care when needed.",
+      "application": "Seek prayer, resist sin and ask trusted church leaders for support, and seek qualified professional care when needed.",
       "reflection": "Where do I need to walk in the freedom and truth of Christ?",
       "prayer": "Lord Jesus, help me stand in Your truth and freedom.",
       "excerptReference": "Colossians 1:13",
@@ -252,8 +252,8 @@ const SITE_CONTENT = {
     {
       "id": "healing",
       "title": "Divine Healing",
-      "references": "James 5:13–16; 1 John 5:14",
-      "context": "James calls the suffering and sick to prayer and church care; John teaches prayer according to God’s will.",
+      "references": "James 5:13–16, 1 John 5:14",
+      "context": "James calls the suffering and sick to prayer and church care, and John teaches prayer according to God’s will.",
       "understanding": "James instructs believers to pray for the sick. We trust God’s power to heal and pray according to His will, without claiming that illness proves a lack of faith or promising a particular outcome.",
       "application": "Ask for prayer and continue appropriate medical care.",
       "reflection": "How can I support someone who is suffering?",
@@ -264,10 +264,10 @@ const SITE_CONTENT = {
     {
       "id": "warfare",
       "title": "Spiritual Warfare",
-      "references": "Ephesians 6:10–18; 2 Corinthians 10:3–5",
+      "references": "Ephesians 6:10–18, 2 Corinthians 10:3–5",
       "context": "Paul calls believers to stand in God’s strength with truth, righteousness, faith, salvation, the Word and prayer.",
-      "understanding": "Our struggle is not against flesh and blood. Paul describes the armour of God: truth, righteousness, preparation of the gospel of peace, faith, salvation and the sword of the Spirit, which is the word of God. Pray always; bring thoughts into obedience to Christ, not hostility toward people.",
-      "application": "Practice prayer, truthfulness, faith and peace; seek wise support.",
+      "understanding": "Our struggle is not against flesh and blood. Paul describes the armour of God: truth, righteousness, preparation of the gospel of peace, faith, salvation and the sword of the Spirit, which is the word of God. Pray always, and bring thoughts into obedience to Christ, not hostility toward people.",
+      "application": "Practice prayer, truthfulness, faith and peace, and seek wise support.",
       "reflection": "Where can I stand more firmly in God’s truth?",
       "prayer": "Lord, strengthen me to stand in faith and love.",
       "excerptReference": "Ephesians 6:10",
@@ -276,7 +276,7 @@ const SITE_CONTENT = {
     {
       "id": "renewing",
       "title": "Renewing the Mind",
-      "references": "Romans 12:1–2; Ephesians 4:22–24",
+      "references": "Romans 12:1–2, Ephesians 4:22–24",
       "context": "Paul urges believers, in view of God’s mercies, to offer themselves to God and be transformed.",
       "understanding": "In response to God’s mercy, believers are called to put off the old man, be renewed in the spirit of their mind and put on the new man, created in righteousness and true holiness.",
       "application": "Examine a daily habit in light of Scripture and choose an obedient response.",
@@ -288,9 +288,9 @@ const SITE_CONTENT = {
     {
       "id": "discernment",
       "title": "Spiritual Wisdom and Discernment",
-      "references": "1 Corinthians 2:1–16; Acts 17:11; 1 John 4:1",
+      "references": "1 Corinthians 2:1–16, Acts 17:11, 1 John 4:1",
       "context": "Paul contrasts human wisdom with God’s wisdom revealed by the Spirit, centered on Jesus Christ crucified. The Bereans examine the Scriptures, and John calls believers to test the spirits.",
-      "understanding": "Paul contrasts the wisdom of this world with God’s wisdom in Christ crucified. The Spirit reveals the things of God; having the mind of Christ does not make every personal impression authoritative. Examine teachings by Scripture and test the spirits.",
+      "understanding": "Paul contrasts the wisdom of this world with God’s wisdom in Christ crucified. The Spirit reveals the things of God, and having the mind of Christ does not make every personal impression authoritative. Examine teachings by Scripture and test the spirits.",
       "application": "Test teachings by Scripture in context and seek wise counsel.",
       "reflection": "Do I examine what I hear before accepting it?",
       "prayer": "Father, give me wisdom and a teachable heart.",
@@ -300,9 +300,9 @@ const SITE_CONTENT = {
     {
       "id": "gifts",
       "title": "Spiritual Gifts",
-      "references": "1 Corinthians 12:4–27; 1 Corinthians 13:1–13",
+      "references": "1 Corinthians 12:4–27, 1 Corinthians 13:1–13",
       "context": "Paul describes diverse gifts given by one Spirit for the common good of the body.",
-      "understanding": "The Spirit distributes gifts as He wills for the good of the body. Love is essential; gifts do not establish spiritual superiority.",
+      "understanding": "The Spirit distributes gifts as He wills for the good of the body. Love is essential, and gifts do not establish spiritual superiority.",
       "application": "Discover ways to serve with humility and accountability.",
       "reflection": "How can my gifts strengthen someone else?",
       "prayer": "Holy Spirit, guide me to serve the body of Christ.",
@@ -324,8 +324,8 @@ const SITE_CONTENT = {
     {
       "id": "kingdom-authority",
       "title": "Kingdom Authority",
-      "references": "Matthew 28:18–20; Matthew 6:33; Philippians 2:9–11",
-      "context": "The risen Christ declares His authority and commissions disciples; Jesus teaches seeking God’s Kingdom and righteousness.",
+      "references": "Matthew 28:18–20, Matthew 6:33, Philippians 2:9–11",
+      "context": "The risen Christ declares His authority and commissions disciples, and Jesus teaches seeking God’s Kingdom and righteousness.",
       "understanding": "All authority belongs to the risen Christ. Every knee will bow and every tongue confess His lordship to the glory of God the Father. His commission calls us to make disciples, teach His commands and submit to Him.",
       "application": "Seek His righteousness and serve others without claiming control over them.",
       "reflection": "Am I submitting my plans to Christ’s authority?",
@@ -350,7 +350,7 @@ const SITE_CONTENT = {
       "title": "The Fullness of God",
       "references": "Ephesians 3:14–21",
       "context": "Paul prays for inner strength through the Spirit, Christ dwelling in hearts by faith and knowledge of His love.",
-      "understanding": "Paul prays that the Father would strengthen believers by His Spirit in the inner man, that Christ may dwell in their hearts by faith, and that they may know the love of Christ which passes knowledge. The fulness of God is not personal divinity or superiority; the prayer points to God’s power at work in His people.",
+      "understanding": "Paul prays that the Father would strengthen believers by His Spirit in the inner man, that Christ may dwell in their hearts by faith, and that they may know the love of Christ which passes knowledge. The fulness of God is not personal divinity or superiority, and the prayer points to God’s power at work in His people.",
       "application": "Pray for others to grow in faith, strength and love.",
       "reflection": "How can I demonstrate Christ’s love today?",
       "prayer": "Father, strengthen us by Your Spirit and root us in love.",
@@ -360,8 +360,8 @@ const SITE_CONTENT = {
     {
       "id": "abiding",
       "title": "Abiding in Christ",
-      "references": "John 15:1–10; Hebrews 12:1–2",
-      "context": "Jesus uses the vine and branches to teach dependence and fruitfulness; Hebrews calls believers to endurance.",
+      "references": "John 15:1–10, Hebrews 12:1–2",
+      "context": "Jesus uses the vine and branches to teach dependence and fruitfulness, and Hebrews calls believers to endurance.",
       "understanding": "Jesus teaches that apart from Him we can do nothing. Abiding in His love involves keeping His commandments and bearing fruit. Hebrews calls believers to lay aside every weight and sin and run with patience, looking unto Jesus.",
       "application": "Continue in prayer, Scripture and fellowship even during trials.",
       "reflection": "What helps me remain steadfast in Christ?",
@@ -372,9 +372,9 @@ const SITE_CONTENT = {
     {
       "id": "eternal-life",
       "title": "Eternal Life",
-      "references": "John 17:1–3; John 3:16",
+      "references": "John 17:1–3, John 3:16",
       "context": "Jesus prays to the Father and describes eternal life as knowing the Father and Jesus Christ whom He sent.",
-      "understanding": "Jesus describes eternal life as knowing the only true God and Jesus Christ whom He sent; John 3:16 connects everlasting life with believing in the Son.",
+      "understanding": "Jesus describes eternal life as knowing the only true God and Jesus Christ whom He sent, and John 3:16 connects everlasting life with believing in the Son.",
       "application": "Let eternal hope shape present priorities and love for others.",
       "reflection": "How does knowing Christ change what I value?",
       "prayer": "Father, deepen my knowledge of You through Jesus Christ.",
@@ -384,7 +384,7 @@ const SITE_CONTENT = {
     {
       "id": "gospel",
       "title": "The Gospel of Jesus Christ",
-      "references": "1 Corinthians 15:1–4; Romans 10:9–13",
+      "references": "1 Corinthians 15:1–4, Romans 10:9–13",
       "excerptReference": "1 Corinthians 15:3",
       "excerpt": "Christ died for our sins according to the scriptures;",
       "context": "Paul reminds the Corinthians of the gospel he received and preached: Christ died for our sins, was buried and rose again the third day according to the Scriptures.",
@@ -396,7 +396,7 @@ const SITE_CONTENT = {
     {
       "id": "new-birth",
       "title": "Being Born Again",
-      "references": "John 3:1–8; 1 Peter 1:23",
+      "references": "John 3:1–8, 1 Peter 1:23",
       "excerptReference": "John 3:3",
       "excerpt": "Except a man be born again, he cannot see the kingdom of God.",
       "context": "Jesus speaks with Nicodemus about the necessity of being born again and born of water and of the Spirit.",
@@ -408,7 +408,7 @@ const SITE_CONTENT = {
     {
       "id": "sanctification",
       "title": "Sanctification",
-      "references": "John 17:17–19; 1 Thessalonians 4:3–8",
+      "references": "John 17:17–19, 1 Thessalonians 4:3–8",
       "excerptReference": "John 17:17",
       "excerpt": "Sanctify them through thy truth: thy word is truth.",
       "context": "Jesus prays for His disciples as He sends them into the world. Paul calls believers to holiness.",
@@ -432,7 +432,7 @@ const SITE_CONTENT = {
     {
       "id": "mind-of-christ",
       "title": "The Mind of Christ",
-      "references": "Philippians 2:1–11; 1 Corinthians 2:16",
+      "references": "Philippians 2:1–11, 1 Corinthians 2:16",
       "excerptReference": "Philippians 2:5",
       "excerpt": "Let this mind be in you, which was also in Christ Jesus:",
       "context": "Paul urges unity and humility, pointing to Christ who humbled Himself and became obedient unto death.",
@@ -444,10 +444,10 @@ const SITE_CONTENT = {
     {
       "id": "inner-man",
       "title": "Strengthening the Inner Man",
-      "references": "Ephesians 3:14–19; 2 Corinthians 4:16–18",
+      "references": "Ephesians 3:14–19, 2 Corinthians 4:16–18",
       "excerptReference": "Ephesians 3:16",
       "excerpt": "to be strengthened with might by his Spirit in the inner man;",
-      "context": "Paul prays to the Father for spiritual strength, faith and love; in Corinthians he contrasts outward affliction with inward renewal.",
+      "context": "Paul prays to the Father for spiritual strength, faith and love, and in Corinthians he contrasts outward affliction with inward renewal.",
       "understanding": "God’s strength is not measured by outward ease. Believers can be inwardly renewed even amid trials.",
       "application": "Pray for spiritual strength for yourself and others.",
       "reflection": "Where do I need to depend upon God rather than outward circumstances?",
@@ -456,7 +456,7 @@ const SITE_CONTENT = {
     {
       "id": "image-of-christ",
       "title": "Conformed to the Image of Christ",
-      "references": "Romans 8:28–30; 2 Corinthians 3:18",
+      "references": "Romans 8:28–30, 2 Corinthians 3:18",
       "excerptReference": "Romans 8:29",
       "excerpt": "to be conformed to the image of his Son",
       "context": "Paul speaks of God’s purpose for those who love Him amid suffering and hope.",
@@ -468,7 +468,7 @@ const SITE_CONTENT = {
     {
       "id": "love-of-god",
       "title": "The Love of God",
-      "references": "1 John 4:7–21; Romans 5:8",
+      "references": "1 John 4:7–21, Romans 5:8",
       "excerptReference": "1 John 4:19",
       "excerpt": "We love him, because he first loved us.",
       "context": "John connects love for one another with God’s love shown in sending His Son.",
@@ -480,11 +480,11 @@ const SITE_CONTENT = {
     {
       "id": "glory-of-god",
       "title": "The Glory of God",
-      "references": "2 Corinthians 3:12–18; 4:5–6",
+      "references": "2 Corinthians 3:12–18, 4:5–6",
       "excerptReference": "2 Corinthians 3:18",
       "excerpt": "are changed into the same image from glory to glory, even as by the Spirit of the Lord.",
       "context": "Paul contrasts the veiled reading of the old covenant with freedom and transformation in the Lord.",
-      "understanding": "The Spirit transforms believers as they behold the Lord; glory is not a claim of personal divinity. God’s glory is seen in the face of Jesus Christ.",
+      "understanding": "The Spirit transforms believers as they behold the Lord, and glory is not a claim of personal divinity. God’s glory is seen in the face of Jesus Christ.",
       "application": "Seek to honor Christ rather than draw attention to yourself.",
       "reflection": "Does my life point others toward Christ?",
       "prayer": "Lord, transform us by Your Spirit for Your glory."
@@ -492,7 +492,7 @@ const SITE_CONTENT = {
     {
       "id": "gods-will",
       "title": "Knowing the Will of God",
-      "references": "Colossians 1:9–12; Romans 12:1–2",
+      "references": "Colossians 1:9–12, Romans 12:1–2",
       "excerptReference": "Colossians 1:9",
       "excerpt": "filled with the knowledge of his will in all wisdom and spiritual understanding;",
       "context": "Paul prays for believers to know God’s will and walk worthily, bearing fruit and increasing in knowledge.",
@@ -509,18 +509,18 @@ const SITE_CONTENT = {
       "excerpt": "pray to thy Father which is in secret;",
       "context": "Jesus teaches His disciples about prayer and fasting without seeking human praise.",
       "understanding": "Prayer and fasting express dependence on God, not a method of forcing an outcome. Jesus teaches sincerity, forgiveness and seeking the Father’s will.",
-      "application": "Set aside time to pray sincerely; consider fasting in a way appropriate to your health.",
+      "application": "Set aside time to pray sincerely, and consider fasting in a way appropriate to your health.",
       "reflection": "Am I seeking the Father or the approval of others?",
       "prayer": "Father, teach me to pray sincerely and seek Your will."
     },
     {
       "id": "forgiveness",
       "title": "Forgiveness and Reconciliation",
-      "references": "Ephesians 4:25–32; Colossians 3:12–15",
+      "references": "Ephesians 4:25–32, Colossians 3:12–15",
       "excerptReference": "Ephesians 4:32",
       "excerpt": "forgiving one another, even as God for Christ’s sake hath forgiven you.",
       "context": "Paul urges believers to put away bitterness and malice and to forgive as God has forgiven them.",
-      "understanding": "Forgiveness reflects God’s grace. Reconciliation calls for truth and wise care; forgiveness does not require returning to an unsafe situation.",
+      "understanding": "Forgiveness reflects God’s grace. Reconciliation calls for truth and wise care, and forgiveness does not require returning to an unsafe situation.",
       "application": "Pray about bitterness and seek wise support where relationships are difficult.",
       "reflection": "Where can I respond with mercy while acting wisely?",
       "prayer": "Lord, help me forgive and walk in truth and love."
@@ -528,7 +528,7 @@ const SITE_CONTENT = {
     {
       "id": "temptation",
       "title": "Overcoming Temptation",
-      "references": "1 Corinthians 10:1–14; James 1:12–15",
+      "references": "1 Corinthians 10:1–14, James 1:12–15",
       "excerptReference": "1 Corinthians 10:13",
       "excerpt": "but God is faithful, who will not suffer you to be tempted above that ye are able;",
       "context": "Paul warns against idolatry using Israel’s history and encourages believers to endure temptation.",
@@ -540,7 +540,7 @@ const SITE_CONTENT = {
     {
       "id": "kingdom-of-god",
       "title": "The Kingdom of God",
-      "references": "Romans 14:13–19; Matthew 6:33",
+      "references": "Romans 14:13–19, Matthew 6:33",
       "excerptReference": "Romans 14:17",
       "excerpt": "For the kingdom of God is not meat and drink; but righteousness, and peace, and joy in the Holy Ghost.",
       "context": "Paul addresses disputes about food and calls believers not to stumble one another.",
@@ -556,7 +556,7 @@ const SITE_CONTENT = {
       "excerptReference": "1 Corinthians 11:26",
       "excerpt": "ye do shew the Lord’s death till he come.",
       "context": "Paul recalls the Lord’s Supper and corrects divisions and careless participation in the gathered church.",
-      "understanding": "The Lord’s Supper remembers Christ’s death and looks forward to His coming; Paul calls believers to examine themselves.",
+      "understanding": "The Lord’s Supper remembers Christ’s death and looks forward to His coming, and Paul calls believers to examine themselves.",
       "application": "Ask church leadership about participating and reflect on Christ’s sacrifice.",
       "reflection": "Am I approaching the Lord’s Supper with reverence and love?",
       "prayer": "Lord Jesus, help me remember Your sacrifice with thanksgiving."
@@ -576,7 +576,7 @@ const SITE_CONTENT = {
     {
       "id": "return-of-christ",
       "title": "The Return of Jesus Christ",
-      "references": "Acts 1:6–11; 1 Thessalonians 4:13–18",
+      "references": "Acts 1:6–11, 1 Thessalonians 4:13–18",
       "excerptReference": "Acts 1:11",
       "excerpt": "shall so come in like manner as ye have seen him go into heaven.",
       "context": "After Jesus ascends, the disciples are told He will return. Paul comforts grieving believers with the hope of His coming.",
@@ -1111,7 +1111,7 @@ const SITE_CONTENT = {
       [
         "Malachi 3:10",
         "",
-        "God calls Israel to covenant faithfulness in bringing tithes into the storehouse; the passage is not a guarantee of personal wealth."
+        "God calls Israel to covenant faithfulness in bringing tithes into the storehouse, and the passage is not a guarantee of personal wealth."
       ],
       [
         "Proverbs 3:9",

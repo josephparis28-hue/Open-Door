@@ -186,32 +186,24 @@ function initSlideshow() {
 
 // Divine Presence: one observer, decorative layers only, visible content by default.
 function initKingdomMotion() {
-  const sectionSelector = [
-    ".cinematic-hero", ".kingdom-gallery", ".home-foundation",
-    ".scripture-foundation-section", ".page-intro", ".kingdom-banner",
-    ".home-media", ".timeline-section", ".heritage-flow",
-    ".upcoming-events-section", ".service-times-section", ".deep-word-invitation", ".word-library", ".spiritual-journey",
-  ].join(", ");
-  const sections = [...document.querySelectorAll(sectionSelector)].filter(
-    (section) => !section.matches(".home-foundation .scripture-foundation-section, .heritage-flow .kingdom-banner, .heritage-flow .timeline-section")
-  );
-  const frames = [...document.querySelectorAll(
-    ".kingdom-art-card, .section-photo, .kingdom-page-art-frame, .photo-grid figure, .mission-card"
-  )];
+  // One gentle decorative field for each main region, with smaller reveals on its headings.
+  const sections = [...document.querySelectorAll("#main > section, #main > .page-intro, #main > .refined-group")];
+  const frames = [...document.querySelectorAll("#main .section-photo, #main .kingdom-page-art-frame, #main .kingdom-art-card, #main .photo-grid figure, #main .center-heading, #main .study-group-heading, #main .study-article-heading, #main .faq-answer, #main .leadership-member, #main .section-copy")].filter(item => !sections.includes(item));
   const sectionSet = new Set(sections);
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const particles = [[8, 22], [92, 79], [13, 9], [94, 35], [62, 12], [5, 74], [86, 25], [93, 88], [3, 49], [97, 62], [21, 91], [79, 5]];
+  const particles = [[8, 22], [92, 79], [13, 9], [94, 35], [62, 12], [5, 74]];
 
   sections.forEach((section) => {
-    if (section.matches(".cinematic-hero, .kingdom-gallery, .home-foundation, .scripture-foundation-section, .kingdom-banner, .timeline-section, .heritage-band, .heritage-flow")) {
+    if (section.matches(".cinematic-hero, .kingdom-gallery")) {
       section.classList.add("divine-dark");
     }
     const veil = document.createElement("div");
     veil.className = "divine-veil-layer";
     veil.setAttribute("aria-hidden", "true");
+    section.classList.add("flow-region");
     section.prepend(veil);
 
-    if (section.matches(".cinematic-hero, .kingdom-gallery, .home-foundation, .scripture-foundation-section, .heritage-flow")) {
+    if (section.matches(".cinematic-hero, .kingdom-gallery, .scripture-foundation-section")) {
       const layer = document.createElement("div");
       layer.className = "divine-particle-layer";
       layer.setAttribute("aria-hidden", "true");
@@ -271,16 +263,6 @@ function initKingdomMotion() {
   });
   motion.addEventListener?.("change", applyMotionPreference);
   applyMotionPreference();
-}
-
-function initNavigationGroups() {
-  const groups = [...document.querySelectorAll(".nav-group")];
-  groups.forEach(group => group.addEventListener("toggle", () => {
-    if (group.open) groups.filter(other => other !== group).forEach(other => { other.open = false; });
-  }));
-  document.addEventListener("click", event => {
-    groups.filter(group => !group.contains(event.target)).forEach(group => { group.open = false; });
-  });
 }
 
 function initArtworkViewer() {
@@ -364,7 +346,13 @@ function initWordSearch() {
       item.hidden = !item.textContent.toLowerCase().includes(query);
       if (!item.hidden) visible++;
     }
-    for (const group of groups) group.hidden = !group.querySelector(".word-study:not([hidden])");
+    for (const group of groups) {
+      group.hidden = !group.querySelector(".word-study:not([hidden])");
+      for (const link of group.querySelectorAll(".study-topic-index a")) {
+        const target = studies.find(study => "#" + study.id === link.getAttribute("href"));
+        link.hidden = Boolean(target?.hidden);
+      }
+    }
     document.querySelector("#study-count").textContent = visible + " studies found";
     document.querySelector("#study-empty").hidden = visible !== 0;
   }
@@ -374,12 +362,11 @@ function initWordSearch() {
     if (!item && !group) return;
     search.value = "";
     filter();
-    if (item) item.querySelector("details").open = true;
     (item || group).scrollIntoView({behavior: "instant", block: "start"});
   }
   search.addEventListener("input", filter);
   window.addEventListener("hashchange", openAnchor);
-  document.querySelector(".study-index")?.addEventListener("click", () => { search.value = ""; filter(); });
+  document.querySelector(".study-index")?.addEventListener("click", (event) => { if (event.target.closest("a")) { search.value = ""; filter(); } });
   filter();
   openAnchor();
 }
@@ -406,7 +393,6 @@ function route() {
   initSlideshow();
   initWordSearch();
   initArtworkViewer();
-  initNavigationGroups();
   initCopyAddress();
   initializeChurchForms();
   document.title =
@@ -434,9 +420,7 @@ function route() {
       menu.setAttribute("aria-expanded", "false");
       menu.setAttribute("aria-label", "Open navigation");
       document.getElementById("primary-nav").classList.remove("open");
-      const openGroup = e.target.closest("details[open]");
-      if (openGroup) { openGroup.open = false; openGroup.querySelector("summary").focus(); }
-      else if (menu.offsetWidth) menu.focus();
+      if (menu.offsetWidth) menu.focus();
     }
   });
   if (!window.location.hash) {
