@@ -10,8 +10,9 @@ const SITE_BASE =
 
 const NAV = [
   ["home", "Home"],
-  ["about", "About"],
-  ["beliefs", "Beliefs"],
+  ["about", "Our History"],
+  ["pastor", "Our Pastor"],
+  ["beliefs", "What We Believe"],
   ["vision", "Vision & Mission"],
   ["ministries", "Ministries"],
   ["events", "Events"],
@@ -29,10 +30,39 @@ const IMAGES = {
 };
 const link = (page, label, cls = "", current = false) =>
   `<a class="${cls}" href="${page === "home" ? `${SITE_BASE}/` : `${SITE_BASE}/${page}/`}"${current ? ' aria-current="page"' : ""}>${label}</a>`;
+// Intrinsic dimensions reserve image space; CSS retains the approved frame.
+const PHOTO_DIMENSIONS = {
+  "pulpit.webp": [
+    1350,
+    1800
+  ],
+  "sanctuary.webp": [
+    1800,
+    1350
+  ],
+  "church-exterior.webp": [
+    1800,
+    1154
+  ],
+  "worship-hero.webp": [
+    1012,
+    1800
+  ],
+  "welcome-area.webp": [
+    1800,
+    1095
+  ]
+};
+function photoDimensions(src) {
+  const dimensions = PHOTO_DIMENSIONS[src.split("/").pop()];
+  return dimensions ? `width="${dimensions[0]}" height="${dimensions[1]}"` : "";
+}
 const image = (src, alt, cls = "", eager = false) =>
-  `<img class="${cls}" src="${src}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  `<img class="${cls}" src="${src}" alt="${alt}" ${photoDimensions(src)} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 // One address and one directions component for every page.
 const CHURCH_ADDRESS = SITE_CONTENT.CHURCH.address;
+const CHURCH_EMAIL = SITE_CONTENT.CHURCH.email;
+const emailLink = () => `<a class="church-email" href="mailto:${escapeHtml(CHURCH_EMAIL)}">${escapeHtml(CHURCH_EMAIL)}</a>`;
 const FACEBOOK_URL = "https://www.facebook.com/share/1DZhR4D1Pu/?mibextid=wwXIfr";
 const MAP_DESTINATION = encodeURIComponent(CHURCH_ADDRESS);
 const MAP_LINKS = {
@@ -62,13 +92,22 @@ const SERVICE_SCHEDULE = SITE_CONTENT.SERVICE_SCHEDULE;
 // Example: { title: 'Church Fellowship', date: '2027-01-17', time: '6:00 PM', location: 'Church fellowship hall', description: 'Join us for fellowship.' }
 const UPCOMING_EVENTS = SITE_CONTENT.UPCOMING_EVENTS;
 
+// Interpret calendar dates in the church's time zone.
+function churchCalendarDate(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(now);
+  const get = (type) => parts.find((part) => part.type === type).value;
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
 function upcomingEventsSection({ showAllLink = true } = {}) {
-  const visibleEvents = UPCOMING_EVENTS.filter(
-    (event) => event && event.title && event.date,
-  )
-    .slice()
-    .sort((a, b) => String(a.date).localeCompare(String(b.date)))
-    .slice(0, 3);
+  const today = churchCalendarDate();
+  const upcoming = UPCOMING_EVENTS.filter((event) => {
+    if (!event || !event.title || !/^\d{4}-\d{2}-\d{2}$/.test(event.date)) return false;
+    const date = new Date(`${event.date}T00:00:00Z`);
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === event.date && event.date >= today;
+  }).sort((a, b) => a.date.localeCompare(b.date));
+  const visibleEvents = showAllLink ? upcoming.slice(0, 3) : upcoming;
 
   return `
     <section class="section upcoming-events-section" aria-labelledby="upcoming-events-title">
@@ -105,7 +144,7 @@ function upcomingEventsSection({ showAllLink = true } = {}) {
             <div class="upcoming-events-empty-icon" aria-hidden="true">✦</div>
             <div>
               <h3>Events will be announced here</h3>
-              <p>Stay connected for upcoming events. You can also follow the church's official Facebook page for announcements.</p>
+              <p>Follow the church’s official Facebook page for upcoming events and announcements.</p>
               <a class="text-link" href="${FACEBOOK_URL}" target="_blank" rel="noopener noreferrer">Church announcements on Facebook ↗</a>
             </div>
           </div>
@@ -130,9 +169,18 @@ function escapeScheduleText(value) {
   );
 }
 
+function groupedServices() {
+  const days = new Map();
+  for (const service of SERVICE_SCHEDULE) {
+    if (!days.has(service.day)) days.set(service.day, []);
+    days.get(service.day).push(service);
+  }
+  return [...days];
+}
+
 function serviceTimesSection() {
   return `
-    <section class="section service-times-section" aria-labelledby="service-times-title">
+    <section class="section service-times-section excellence-schedule" aria-labelledby="service-times-title">
       <div class="container">
         <div class="service-times-heading">
           ${eyebrow("Join us in worship")}
@@ -140,15 +188,19 @@ function serviceTimesSection() {
           <p>We look forward to worshiping with you.</p>
         </div>
         <div class="service-times-grid">
-          ${SERVICE_SCHEDULE.map(
-            (service) => `
+          ${groupedServices().map(([day, services]) => `
             <article class="service-time-card">
-              <span class="service-time-day">${escapeScheduleText(service.day)}</span>
-              <h3>${escapeScheduleText(service.name)}</h3>
-              <p class="service-time-value">${service.time ? escapeScheduleText(service.time) : "Time to be announced"}</p>
+              <h3 class="service-time-day">${escapeScheduleText(day)}</h3>
+              <dl class="service-time-list">
+                ${services.map(service => `
+                  <div class="service-time-entry">
+                    <dt>${escapeScheduleText(service.name)}</dt>
+                    <dd class="service-time-value">${service.time ? escapeScheduleText(service.time) : "Time to be announced"}</dd>
+                  </div>
+                `).join("")}
+              </dl>
             </article>
-          `,
-          ).join("")}
+          `).join("")}
         </div>
       </div>
     </section>
@@ -220,7 +272,7 @@ const beliefs = [
 const visitSteps = () =>
   `<section class="section section-muted" aria-labelledby="visit-steps-title"><div class="container center-heading">${eyebrow("Your first Sunday")}<h2 id="visit-steps-title">You Are Welcome Here</h2><p>A simple guide to getting acquainted with Open Door Church.</p></div><div class="container visit-steps"><article><span>01</span><h3>Explore the Church</h3><p>See photos of the exterior, welcome area, and sanctuary before your visit.</p></article><article><span>02</span><h3>Check the Details</h3><p>See our current service schedule. Get directions to ${escapeHtml(CHURCH_ADDRESS)}.</p></article><article><span>03</span><h3>Come as You Are</h3><p>Join us as we gather around worship, fellowship, and the Word of God.</p></article></div></section>`;
 const visitFAQ = () =>
-  `<section class="section container faq-layout" aria-labelledby="faq-title"><div>${eyebrow("Good to know")}<h2 id="faq-title">First Visit Questions</h2><p>We want your visit to feel comfortable and straightforward.</p></div><div class="faq-list"><details><summary>Where is Open Door Church located?</summary><p>Open Door Church is at ${escapeHtml(CHURCH_ADDRESS)}<br>${directionsLinks()}</p></details><details><summary>What time are services?</summary><p>${SERVICE_SCHEDULE.map(service => `${escapeScheduleText(service.day)}: ${service.time ? escapeScheduleText(service.time) : "Time to be announced"}`).join("; ")}.</p></details><details><summary>What will I find inside?</summary><p>Take a look at the welcome area and sanctuary photos on this page to become familiar with the space.</p></details><details><summary>How can I contact the church?</summary><p>Visit our Contact page. Contact information coming soon.</p></details></div></section>`;
+  `<section class="section container faq-layout" aria-labelledby="faq-title"><div>${eyebrow("Good to know")}<h2 id="faq-title">First Visit Questions</h2><p>We want your visit to feel comfortable and straightforward.</p></div><div class="faq-list"><details><summary>Where is Open Door Church located?</summary><p>Open Door Church is at ${escapeHtml(CHURCH_ADDRESS)}<br>${directionsLinks()}</p></details><details><summary>What time are services?</summary><p>${groupedServices().map(([day, services]) => `<strong>${escapeScheduleText(day)}:</strong> ${services.map(service => `${escapeScheduleText(service.name)} at ${service.time ? escapeScheduleText(service.time) : "a time to be announced"}`).join("; ")}`).join("<br>")}.</p></details><details><summary>What will I find inside?</summary><p>Take a look at the welcome area and sanctuary photos on this page to become familiar with the space.</p></details><details><summary>How can I contact the church?</summary><p>Email ${emailLink()} or visit our ${link("contact", "Contact page")}.</p></details></div></section>`;
 // Accessible, reusable forms for contact, first-time visitors, and prayer requests.
 function churchForm(type) {
   const configurations = {
@@ -253,9 +305,12 @@ function churchForm(type) {
           ${eyebrow("Connect with Open Door")}
           <h2 id="${type}-form-title">${configuration.heading}</h2>
           <p>${configuration.description}</p>
-          <p class="form-privacy-note">${type === "visit" ? "This form prepares an email in your own email app. You must press Send there to deliver it. The website does not store or transmit the message." : "Your email app will open with your message ready to send. Press Send to deliver it."}</p>
+          <p class="form-privacy-note">Your email app will open with your message ready to send. Press Send to deliver it.</p>
         </div>
-        <form class="church-form" data-form-type="${type}" method="get" action="#">
+        <form class="church-form" data-form-type="${type}" method="post" action="#">
+          <p class="form-email-fallback">Email us directly at ${emailLink()} if the form is unavailable.</p>
+          <fieldset class="church-form-fields" disabled>
+            <legend class="visually-hidden">${configuration.heading}</legend>
           <div class="form-row">
             <div class="form-field">
               <label for="${type}-name">${nameField}</label>
@@ -323,6 +378,7 @@ function churchForm(type) {
           </div>
           
           <button class="button button-primary form-submit" type="submit">Open ${isPrayer ? "Prayer Email" : "Email"}</button>
+          </fieldset>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -359,7 +415,7 @@ const SLIDES = [
   },
 ];
 function slideshow() {
-  return `<section class="section showcase-section" aria-labelledby="showcase-title"><div class="container"><div class="section-topline">${eyebrow("Worship and fellowship")}<span class="fine-rule"></span></div><div class="section-heading-row"><h2 id="showcase-title">Life at Open Door</h2><p>A glimpse of the people, spaces, and heritage of Open Door Church.</p></div><div class="church-slideshow" aria-roledescription="carousel" aria-label="Church photographs"><div class="slide-stage">${SLIDES.map((slide, i) => `<figure class="church-slide ${i === 0 ? "is-active" : ""}" aria-hidden="${i !== 0}"><img src="${slide.src}" alt="${slide.alt}" loading="${i === 0 ? "eager" : "lazy"}"><figcaption><strong>${slide.title}</strong><span>${slide.subtitle}</span></figcaption></figure>`).join("")}</div><div class="slide-toolbar"><button type="button" class="slide-arrow slide-prev" aria-label="Previous photo">←</button><div class="slide-dots" aria-label="Choose a photo">${SLIDES.map((_, i) => `<button type="button" class="slide-dot ${i === 0 ? "is-active" : ""}" data-slide="${i}" aria-label="Show photo ${i + 1}" aria-current="${i === 0}"></button>`).join("")}</div><button type="button" class="slide-arrow slide-next" aria-label="Next photo">→</button><button type="button" class="slide-play" aria-label="Pause slideshow">Pause</button></div></div></div></section>`;
+  return `<section class="section showcase-section" aria-labelledby="showcase-title"><div class="container"><div class="section-topline">${eyebrow("Worship and fellowship")}<span class="fine-rule"></span></div><div class="section-heading-row"><h2 id="showcase-title">Life at Open Door</h2><p>A glimpse of the people, spaces, and heritage of Open Door Church.</p></div><div class="church-slideshow" aria-roledescription="carousel" aria-label="Church photographs"><div class="slide-stage">${SLIDES.map((slide, i) => `<figure class="church-slide ${i === 0 ? "is-active" : ""}" aria-hidden="${i !== 0}"><img src="${slide.src}" alt="${slide.alt}" ${photoDimensions(slide.src)} loading="${i === 0 ? "eager" : "lazy"}"><figcaption><strong>${slide.title}</strong><span>${slide.subtitle}</span></figcaption></figure>`).join("")}</div><div class="slide-toolbar"><button type="button" class="slide-arrow slide-prev" aria-label="Previous photo">←</button><div class="slide-dots" aria-label="Choose a photo">${SLIDES.map((_, i) => `<button type="button" class="slide-dot ${i === 0 ? "is-active" : ""}" data-slide="${i}" aria-label="Show photo ${i + 1}" aria-current="${i === 0}"></button>`).join("")}</div><button type="button" class="slide-arrow slide-next" aria-label="Next photo">→</button><button type="button" class="slide-play" aria-label="Pause slideshow">Pause</button></div></div></div></section>`;
 }
 const escapeHtml = (value) =>
   String(value ?? "").replace(
@@ -523,6 +579,32 @@ function missionScriptures() {
   `;
 }
 
+// Edit data/pastor.json only with approved information and a permitted photograph.
+function pastorProfile() {
+  const pastor = SITE_CONTENT.PASTOR;
+  const name = String(pastor.name || "").trim();
+  const biography = Array.isArray(pastor.biography)
+    ? pastor.biography.filter(paragraph => typeof paragraph === "string" && paragraph.trim())
+    : [];
+  const photo = String(pastor.photo || "").trim();
+  const hasPhoto = /^assets\/images\/[A-Za-z0-9_./-]+\.(webp|jpg|jpeg|png)$/i.test(photo)
+    && !photo.split("/").includes("..");
+  return `
+    <section class="section container pastor-profile${hasPhoto ? " split-section" : " narrow"}" aria-labelledby="pastor-story-title">
+      ${hasPhoto ? `<figure class="section-photo pastor-portrait">${image(`${SITE_BASE}/${escapeHtml(photo)}`, name ? `Portrait of ${escapeHtml(name)}` : "Portrait of our pastor")}</figure>` : ""}
+      <div class="section-copy">
+        ${eyebrow("Our leader")}
+        <h2 id="pastor-story-title">${name ? escapeHtml(name) : "Our Pastor’s Story"}</h2>
+        ${biography.length ? biography.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("") : "<p>A brief biography of our pastor will be shared here soon.</p>"}
+        <div class="pastor-actions actions">
+          ${link("sermons", "Watch Services", "button button-primary")}
+          ${link("contact", "Connect With Us", "button button-outline")}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 const pages = {
   home: () => `
     <section class="cinematic-hero" aria-labelledby="hero-title">
@@ -541,7 +623,7 @@ const pages = {
     ${serviceTimesSection()}
     <div class="home-group home-media">
     ${slideshow()}
-    <section class="section latest-message" aria-labelledby="latest-title"><div class="container latest-message-layout"><div class="latest-message-copy">${eyebrow("Worship beyond Sunday")}<h2 id="latest-title">Growing Through the Word</h2><p>Explore worship services and biblical teaching from Open Door Church. Watch services on our official Facebook page.</p>${link("sermons", "Explore Sermons & Media", "button button-primary")}</div><a class="latest-message-art" href="${FACEBOOK_URL}" target="_blank" rel="noopener noreferrer" aria-label="Watch Open Door Church services on Facebook (opens in a new tab)" style="display: block; text-decoration: none;"><img src="${IMAGES.pulpit}" alt="Open Door Church pulpit and cross" loading="lazy"><div class="latest-message-art-overlay"><span class="video-play-symbol" aria-hidden="true">▶</span><strong>Watch Our Services</strong><small>Watch on Facebook</small></div></a></div></section>
+    <section class="section latest-message" aria-labelledby="latest-title"><div class="container latest-message-layout"><div class="latest-message-copy">${eyebrow("Worship beyond Sunday")}<h2 id="latest-title">Growing Through the Word</h2><p>Explore worship services and biblical teaching from Open Door Church. Watch services on our official Facebook page.</p>${link("sermons", "Explore Sermons & Media", "button button-primary")}</div><a class="latest-message-art" href="${FACEBOOK_URL}" target="_blank" rel="noopener noreferrer" aria-label="Watch Open Door Church services on Facebook (opens in a new tab)" style="display: block; text-decoration: none;"><img src="${IMAGES.pulpit}" alt="Open Door Church pulpit and cross" ${photoDimensions(IMAGES.pulpit)} loading="lazy"><div class="latest-message-art-overlay"><span class="video-play-symbol" aria-hidden="true">▶</span><strong>Watch Our Services</strong><small>Watch on Facebook</small></div></a></div></section>
     </div>
     ${upcomingEventsSection()}
     ${kingdomGallery()}
@@ -560,19 +642,23 @@ const pages = {
     </div>`,
   about:
     () => `${intro("Our heritage", "A Century of Faith", "Established in November 1926, Open Door Church has served generations of believers, remaining committed to the truth of God’s Word. As we honor our heritage, we look forward in faith, trusting God to guide the generations to come.")}
-    <section class="section container split-section"><div class="section-photo">${image(IMAGES.exterior, "Open Door Church exterior and entrance")}</div><div class="section-copy">${eyebrow("Established 1926")}<h2>An Unchanging Foundation</h2><p>Through seasons of growth and transitions of leadership, the church has remained anchored in God’s Word as its standard for life.</p><p>Guided by a Winner’s Mindset, Open Door seeks to equip believers to walk in Christ’s victory spiritually and naturally. We are grounded in truth and growing as believers, even through trials.</p></div></section>
+    <section class="section container split-section"><div class="section-photo">${image(IMAGES.exterior, "Open Door Church exterior and entrance")}</div><div class="section-copy">${eyebrow("Established 1926")}<h2>An Unchanging Foundation</h2><p>Through seasons of growth and transitions of leadership, the church has remained anchored in God’s Word as its standard for life.</p><p>Guided by a Winner’s Mindset, Open Door seeks to equip believers to walk in Christ’s victory spiritually and naturally. We are grounded in truth and growing in Christ, even through trials.</p></div></section>
     <div class="heritage-flow">
       ${kingdomBanner("set-2-throne-room-scene.webp", "A Heritage of Faith", "Our history is grounded in the Word of God.")}
       ${centennialTimeline()}
     </div>
     <div class="refined-group about-next">
     <section class="section section-muted"><div class="container center-heading">${eyebrow("1926–Present")}<h2>Honoring 100 Years</h2><p>We celebrate the faithfulness of God and the generations who have helped carry the ministry forward.</p></div></section>
-    <section class="section container split-section reverse"><div class="section-photo">${image(IMAGES.welcome, "Open Door Church welcome area with chairs and wall decorations")}</div><div class="section-copy">${eyebrow("Looking ahead")}<h2>Moving Forward in Faith</h2><p>Our commitment remains to stand on biblical truth, cultivate faith, and pursue excellence in serving God and others.</p>${link("vision", "Our Vision & Mission", "text-link")}</div></section>
+    <section class="section container split-section reverse"><div class="section-photo">${image(IMAGES.welcome, "Open Door Church welcome area with chairs and wall decorations")}</div><div class="section-copy">${eyebrow("Looking ahead")}<h2>Moving Forward in Faith</h2><p>Our commitment remains to stand on biblical truth, cultivate faith, and pursue excellence in serving God and others.</p><div class="actions">${link("vision", "Our Vision & Mission", "text-link")}${link("pastor", "Our Pastor", "text-link")}</div></div></section>
     </div>
     ${scriptureSection("about")}`,
+  pastor:
+    () => `${intro("Leadership at Open Door", "Our Pastor", "A biblical calling to serve, teach God’s Word, and care for His people.")}
+    ${pastorProfile()}
+    ${scriptureSection("pastor")}`,
   beliefs:
     () => `${intro("Our foundation", "What We Believe", "Our faith is founded upon Jesus Christ, established in the truth of God’s Word, and guided by the Holy Spirit. The Scriptures remain our final authority for faith and practice.")}
-    <section class="section container split-section"><div class="section-photo">${image(IMAGES.pulpit, "Open Door Church pulpit and cross")}</div><div class="section-copy">${eyebrow("Grounded in scripture")}<h2>God’s Word Is Our Standard</h2><p>The Holy Spirit will lead and guide us in all truth, and the Scriptures remain our final authority for faith and practice. We believe the Bible is the inspired, infallible, and authoritative Word of God.</p><p>We believe the same Spirit who empowered the early Church continues to empower believers today.</p></div></section>
+    <section class="section container split-section"><div class="section-photo">${image(IMAGES.pulpit, "Open Door Church pulpit and cross")}</div><div class="section-copy">${eyebrow("Grounded in scripture")}<h2>God’s Word Is Our Standard</h2><p>The Holy Spirit guides us in truth. We believe the Bible is the inspired, infallible, and authoritative Word of God.</p><p>We believe the same Spirit who empowered the early Church continues to empower believers today.</p></div></section>
     ${kingdomBanner("set-1-living-word-scene.webp", "The Living Word", "The Scriptures remain our standard for faith and practice.")}
     <section class="section section-muted"><div class="container belief-grid">${beliefs.map(([name, body, reference], i) => `<article class="belief-card"><span class="card-number">0${i + 1}</span><h2>${name}</h2><p>${body}</p><p class="verse">${reference}</p></article>`).join("")}</div></section>
     ${scriptureSection("beliefs")}`,
@@ -607,7 +693,7 @@ const pages = {
     ${scriptureSection("events")}`,
   sermons:
     () => `${intro("The Word", "Sermons & Media", "Explore worship services, biblical teaching, and messages that encourage spiritual growth and the practical application of God’s Word.")}
-    <section class="section container split-section"><div class="section-photo">${image(IMAGES.hero, "A message being delivered at Open Door Church")}</div><div class="section-copy">${eyebrow("Worship & the Word")}<h2>Growing Through the Word</h2><p>Watch worship services and biblical teaching on our official Facebook page.</p>
+    <section class="section container split-section"><div class="section-photo">${image(IMAGES.hero, "A message being delivered at Open Door Church")}</div><div class="section-copy">${eyebrow("Worship & the Word")}<h2>Growing Through the Word</h2>
       <div class="refined-inline-cta">
         ${eyebrow("Official church Facebook")}
         <h3>Watch & Stay Connected</h3>
@@ -617,7 +703,7 @@ const pages = {
     ${scriptureSection("sermons")}`,
   visit:
     () => `${intro("You are welcome", "Plan Your Visit", "We look forward to welcoming you to Open Door Church. Join us as we worship God, grow in His Word, and fellowship with one another.")}
-    <section class="section container split-section"><div class="section-photo">${image(IMAGES.exterior, "Front exterior and sign of Open Door Church")}</div><div class="section-copy">${eyebrow("Your first visit")}<h2>Find Your Way to Open Door</h2><p>See the church building before you arrive and explore our worship space below.</p><div class="info-list"><div><strong>Service times</strong><span>See the service schedule below</span></div><div><strong>Church address</strong><span>${escapeHtml(CHURCH_ADDRESS)}</span></div><div><strong>Directions</strong><span>${directionsLinks()}</span></div></div></div></section>
+    <section class="section container split-section"><div class="section-photo">${image(IMAGES.exterior, "Front exterior and sign of Open Door Church")}</div><div class="section-copy">${eyebrow("Your first visit")}<h2>Find Your Way to Open Door</h2><p>See the church building before you arrive and explore our worship space below.</p><div class="info-list"><div><strong>Service times</strong><span><a href="#service-times-title">View our service schedule</a></span></div><div><strong>Church address</strong><span>${escapeHtml(CHURCH_ADDRESS)}</span></div><div><strong>Directions</strong><span>${directionsLinks()}</span></div></div></div></section>
     ${serviceTimesSection()}
     <div class="refined-group visit-information">
     ${visitSteps()}
@@ -627,7 +713,7 @@ const pages = {
     ${churchForm("visit")}
     ${scriptureSection("visit")}`,
   giving:
-    () => `${intro("Worship through generosity", "Tithes & Giving", "Honoring God with our firstfruits and giving with a willing heart.")}
+    () => `${intro("Worship through generosity", "Tithes & Giving", "Honoring God with our firstfruits and giving with willing hearts.")}
     ${kingdomBanner("set-2-cross-scene.webp", "A Heart of Generosity", "Giving is an expression of worship, obedience, gratitude, and trust in God. We give willingly and cheerfully, honoring Him with what He has entrusted to us.")}
 
     <section class="section container" aria-labelledby="giving-heading">
@@ -674,8 +760,8 @@ const pages = {
     ${scriptureSection("giving")}`,
   contact:
     () => `${intro("Connect with us", "Contact Open Door", "We welcome your questions and prayer requests and look forward to connecting with you.")}
-    <section class="section container"><div class="contact-grid"><article class="info-card"><h2>Visit</h2><p>${escapeHtml(CHURCH_ADDRESS)}<br>${directionsLinks()}</p>${link("visit", "Plan Your Visit", "text-link")}</article><article class="info-card"><h2>Call or Email</h2><p>Contact information coming soon.</p>${unavailable("Contact Details")}</article><article class="info-card"><h2>Stay Connected</h2><p>Follow Open Door Church for worship services, announcements, and community updates.</p><a class="button button-primary" href="${FACEBOOK_URL}" target="_blank" rel="noopener noreferrer">Visit Our Official Facebook Page ↗</a></article></div></section>
-    <div class="refined-group contact-forms">
+    <section class="section container"><div class="contact-grid"><article class="info-card"><h2>Visit</h2><p>${escapeHtml(CHURCH_ADDRESS)}<br>${directionsLinks()}</p>${link("visit", "Plan Your Visit", "text-link")}</article><article class="info-card"><h2>Email Us</h2><p>${emailLink()}</p></article><article class="info-card"><h2>Stay Connected</h2><p>Follow Open Door Church for worship services, announcements, and community updates.</p><a class="button button-primary" href="${FACEBOOK_URL}" target="_blank" rel="noopener noreferrer">Visit Our Official Facebook Page ↗</a></article></div></section>
+    <div class="refined-group contact-forms contact-forms-stacked">
       ${churchForm("contact")}
       ${churchForm("prayer")}
     </div>
@@ -685,11 +771,11 @@ const pages = {
 function groupedNavigation(page) {
   const item = (id) => link(id, NAV.find(([key]) => key === id)[1], page === id ? "active" : "", page === id);
   const group = (label, ids) => `<details class="nav-group"><summary${ids.includes(page) ? ' class="active"' : ''}>${label}</summary><div class="nav-dropdown">${ids.map(item).join("")}</div></details>`;
-  return item("home") + group("About", ["about", "beliefs", "vision"]) + group("Connect", ["ministries", "events"]) + item("sermons") + item("visit") + item("contact") + link("giving", "Giving", "nav-giving", page === "giving");
+  return item("home") + group("About", ["about", "pastor", "beliefs", "vision"]) + group("Connect", ["ministries", "events"]) + item("sermons") + item("contact") + link("visit", "Plan Your Visit", "nav-visit", page === "visit") + link("giving", "Giving", "nav-giving", page === "giving");
 }
 
 function header(page) {
-  return `<div class="top-ribbon"><div class="container ribbon-inner"><span>Celebrating 100 years of faith • 1926–Present</span>${link("visit", "New here? Plan your visit ↗")}</div></div><header class="site-header"><div class="container header-inner">
+  return `<div class="top-ribbon"><div class="container ribbon-inner"><span>Celebrating 100 years of faith • 1926–Present</span></div></div><header class="site-header"><div class="container header-inner">
     ${link("home", '<span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">Open Door <span>Church</span><small>EST. NOVEMBER 1926</small></span>', "brand")}
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">${groupedNavigation(page)}</nav>
@@ -710,6 +796,7 @@ function footer() {
       <div>
         <h3>Connect</h3>
         ${link("contact", "Contact")}
+        ${emailLink()}
         <a href="${FACEBOOK_URL}" target="_blank" rel="noopener noreferrer" aria-label="Open Door Church official Facebook page">Facebook ↗</a>
         ${link("giving", "Giving")}
       </div>

@@ -73,6 +73,10 @@ function initializeChurchForms() {
           : "Your email app should open with your message ready to send. Press Send to deliver it.";
       window.location.href = url;
     });
+    const fields = form.querySelector(".church-form-fields");
+    if (fields) fields.disabled = false;
+    const fallback = form.querySelector(".form-email-fallback");
+    if (fallback) fallback.hidden = true;
   });
 }
 
@@ -309,6 +313,13 @@ function route() {
   if (!document.querySelector("#app #main")) {
     document.getElementById("app").innerHTML =
       `${header(validPage)}<main id="main" tabindex="-1">${pages[validPage]()}</main>${footer(validPage)}`;
+  }
+  // Re-evaluate events on opening a page, even if the HTML build is old.
+  const eventSection = document.querySelector(".upcoming-events-section");
+  if (eventSection && UPCOMING_EVENTS.length) {
+    const template = document.createElement("template");
+    template.innerHTML = upcomingEventsSection({ showAllLink: validPage !== "events" }).trim();
+    eventSection.replaceWith(template.content.firstElementChild);
   }
   initSlideshow();
   initKingdomMotion();

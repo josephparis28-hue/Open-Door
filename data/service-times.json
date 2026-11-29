@@ -1,12 +1,17 @@
 [
-    {
-        "day": "Sunday",
-        "name": "Sunday Worship",
-        "time": ""
-    },
-    {
-        "day": "Wednesday",
-        "name": "Midweek Bible Study",
-        "time": "6:00 PM"
-    }
+  {
+    "day": "Sunday Morning",
+    "name": "Sunday School",
+    "time": "10:00 AM"
+  },
+  {
+    "day": "Sunday Morning",
+    "name": "Morning Worship",
+    "time": "11:30 AM"
+  },
+  {
+    "day": "Wednesday",
+    "name": "Worship & Word",
+    "time": "6:15 PM"
+  }
 ]

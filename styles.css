@@ -3987,3 +3987,115 @@ html.divine-paused #main .divine-particle-layer span { animation: none !importan
   #main .divine-particle-layer { display: none; }
   #main .divine-in > .divine-particle-layer span { animation: none; }
 }
+
+/* Confirmed service schedule and pastoral profile — Kingdom Harmony. */
+#main .service-times-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+  border-block: 1px solid var(--harmony-line);
+}
+#main .excellence-schedule .service-time-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: clamp(18px, 2.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+#main .excellence-schedule .service-time-card + .service-time-card {
+  border-left: 1px solid var(--harmony-line);
+}
+#main .service-time-card .service-time-day {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+#main .service-time-list {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+#main .service-time-entry + .service-time-entry {
+  padding-top: 12px;
+  border-top: 1px solid var(--harmony-line);
+}
+#main .service-time-entry dt {
+  font-weight: 700;
+  line-height: 1.45;
+}
+#main .service-time-entry dd {
+  margin: 4px 0 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  line-height: 1.4;
+}
+.church-email {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.pastor-profile:not(.split-section) {
+  max-width: 780px;
+  text-align: center;
+}
+.pastor-profile:not(.split-section) .pastor-actions {
+  justify-content: center;
+}
+.pastor-profile .pastor-portrait img {
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 760px) {
+  #main .service-times-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Modern Royal 3.5 — Kingdom Excellence: shared interaction and form safety. */
+.site-header .primary-nav > .nav-visit {
+  background: #b89a55;
+  color: #082b30;
+  padding: 10px 15px;
+  border: 1px solid #b89a55;
+  border-radius: 5px;
+  font-weight: 800;
+}
+.site-header .primary-nav > .nav-giving {
+  background: transparent;
+  color: #f2cf73;
+  border: 1px solid #b89a55;
+}
+.site-header .primary-nav > :is(.nav-visit, .nav-giving):is(:hover, :focus-visible) {
+  background: #eee6d9;
+  color: #164c52;
+}
+.church-form-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 1.15rem;
+}
+.form-email-fallback[hidden] { display: none; }
+.church-form-fields:disabled { opacity: .7; }
+.church-form-fields:disabled .form-submit { cursor: not-allowed; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+#service-times-title { scroll-margin-top: 110px; }
+@media (max-width: 760px) {
+  #main .excellence-schedule .service-time-card + .service-time-card {
+    border-left: 0;
+    border-top: 1px solid var(--harmony-line);
+  }
+}

@@ -14,6 +14,7 @@ if (!/^(?:\/[A-Za-z0-9_-]+)*$/.test(sitePath)) throw Error("Invalid SITE_PATH");
 // Compile editable JSON into a synchronous browser-compatible data file.
 const contentFiles = {
   CHURCH: "church.json",
+  PASTOR: "pastor.json",
   SERVICE_SCHEDULE: "service-times.json",
   UPCOMING_EVENTS: "events.json",
   kingdomScenes: "gallery.json",
@@ -54,6 +55,7 @@ for (const [slug, [title, description]] of Object.entries(pages)) {
     name: "Open Door Church",
     description: "Christian church established in November 1926.",
     foundingDate: "1926-11",
+    email: content.CHURCH.email,
     address: {
       "@type": "PostalAddress",
       streetAddress: "402 W Oklahoma St",
@@ -68,9 +70,8 @@ for (const [slug, [title, description]] of Object.entries(pages)) {
     ...(base ? { url: base + sitePath + "/" } : {}),
   };
   const html = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="theme-color" content="#164C52">\n<title>${escape(title)}</title>\n<meta name="description" content="${escape(description)}">\n<meta name="robots" content="index,follow,max-image-preview:large">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Open Door Church">\n<meta property="og:title" content="${escape(title)}">\n<meta property="og:description" content="${escape(description)}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${escape(title)}">\n<meta name="twitter:description" content="${escape(description)}">\n${url ? `<link rel="canonical" href="${escape(url)}">\n<meta property="og:url" content="${escape(url)}">\n<meta property="og:image" content="${escape(base + sitePath + "/assets/images/church-exterior.webp")}">\n<meta name="twitter:image" content="${escape(base + sitePath + "/assets/images/church-exterior.webp")}">` : ""}\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:wght@400;500;700;900&display=swap" rel="stylesheet">\n<link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${prefix}styles.css?v=${version("styles.css")}">\n<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>\n<script src="${prefix}email-config.js" defer></script>
-
-<script src="${prefix}site-content.js?v=${version("site-content.js")}" defer></script>\n<script src="${prefix}script.js?v=${version("script.js")}" defer></script>\n<script src="${prefix}interactions.js?v=${version("interactions.js")}" defer></script>\n</head>\n<body>\n<a class="skip-link" href="#main">Skip to content</a>\n<div id="app">${context.staticRender(slug).replaceAll("/__SITE_ROOT__/", prefix || "./")}</div>\n</body>\n</html>\n`;
+<link rel="stylesheet" href="${prefix}styles.css?v=${version("styles.css")}">\n<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>\n<script src="${prefix}site-content.js?v=${version("site-content.js")}" defer></script>
+<script src="${prefix}email-config.js?v=${version("email-config.js")}" defer></script>\n<script src="${prefix}script.js?v=${version("script.js")}" defer></script>\n<script src="${prefix}interactions.js?v=${version("interactions.js")}" defer></script>\n</head>\n<body>\n<a class="skip-link" href="#main">Skip to content</a>\n<div id="app">${context.staticRender(slug).replaceAll("/__SITE_ROOT__/", prefix || "./")}</div>\n</body>\n</html>\n`;
   fs.writeFileSync(path.join(dir, "index.html"), html);
 }
 fs.writeFileSync(
