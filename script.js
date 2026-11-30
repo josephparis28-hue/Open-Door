@@ -981,7 +981,7 @@ function footer(page) {
   const footerLinks = ids => ids.map(id => link(id, NAV.find(([key]) => key === id)[1], "", page === id)).join("");
   return `<footer class="site-footer">
     <div class="container footer-grid">
-      <div class="footer-identity"><h2>Open Door Church</h2><p>Rooted in Truth. Equipped to Win.</p><p class="footer-small">Established November 1926</p><p>${escapeHtml(CHURCH_ADDRESS)}</p><p>Get directions: <a href="${escapeHtml(MAP_LINKS.google)}" target="_blank" rel="noopener noreferrer">Google Maps</a> · <a href="${escapeHtml(MAP_LINKS.apple)}" target="_blank" rel="noopener noreferrer">Apple Maps</a></p></div>
+      <div class="footer-identity"><h2>Open Door Church</h2><p>Rooted in Truth. Equipped to Win.</p><p class="footer-small">Established November 1926</p><p>${escapeHtml(CHURCH_ADDRESS)}</p><p>Get directions: <a href="${escapeHtml(MAP_LINKS.google)}" target="_blank" rel="noopener noreferrer">Google Maps</a> &nbsp; <a href="${escapeHtml(MAP_LINKS.apple)}" target="_blank" rel="noopener noreferrer">Apple Maps</a></p></div>
       <nav class="footer-links" aria-label="About the church"><h3>Our Church</h3>${footerLinks(["home","about","leadership","beliefs","vision"])}</nav>
       <nav class="footer-links" aria-label="Biblical teaching and fellowship"><h3>Grow & Serve</h3>${footerLinks(["sermons","ministries","events"])}</nav>
       <nav class="footer-links" aria-label="Visiting and contact"><h3>Connect</h3>${footerLinks(["visit","contact","giving"])}${emailLink()}<a href="${escapeHtml(FACEBOOK_URL)}" target="_blank" rel="noopener noreferrer">Facebook ↗</a></nav>
