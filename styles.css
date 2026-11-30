@@ -4681,8 +4681,80 @@ html.divine-paused #main .divine-particle-layer span { animation: none !importan
 #main .feature-card, #main .scripture-foundation-card, #main .belief-card { padding: var(--layout-card-pad); }
 #main .refined-group > .section + .section { margin-top: clamp(16px,3vw,32px); }
 #main .contact-forms-stacked > .form-section + .form-section { margin-top: clamp(24px,4vw,48px); }
-#main .direction-options .direction-link { background: transparent; border: 0; box-shadow: none; padding: 5px 0; min-height: 0; text-decoration: underline; text-underline-offset: 3px; }
-#main .direction-options .direction-link:is(:hover,:focus-visible) { background: transparent; color: inherit; }
+/* Keep the three address actions as matching outlined buttons outside the footer. */
+#main .direction-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin-block: 12px 0;
+}
+#main .direction-options :is(.direction-link, .copy-address) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 9px 14px;
+  border: 1px solid #164c52;
+  border-radius: 8px;
+  background: #fffaf1;
+  color: #164c52;
+  box-shadow: none;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.4;
+  white-space: normal;
+  cursor: pointer;
+  transition: color var(--od-interaction, 200ms) ease,
+    background-color var(--od-interaction, 200ms) ease,
+    border-color var(--od-interaction, 200ms) ease;
+}
+#main .direction-options .copy-address[hidden] {
+  display: none;
+}
+#main .direction-options :is(.direction-link, .copy-address):is(:hover, :focus-visible) {
+  background: #164c52;
+  color: #fffaf1;
+  border-color: #164c52;
+  text-decoration: none;
+}
+#main .direction-options :is(.direction-link, .copy-address):focus-visible {
+  outline: 2px solid #82583f;
+  outline-offset: 3px;
+}
+#main .direction-options .copy-status:not(:empty) {
+  flex: 0 0 100%;
+  text-align: center;
+}
+#main .info-list > div:has(.direction-options) {
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+#main .info-list > div:has(.direction-options) > span {
+  width: 100%;
+  min-width: 0;
+}
+#main .info-card:has(.direction-options) {
+  text-align: center;
+}
+@media (max-width: 520px) {
+  #main .direction-options :is(.direction-link, .copy-address) {
+    flex: 1 1 112px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main .direction-options :is(.direction-link, .copy-address) {
+    transition: none;
+  }
+}
 @media (max-width: 1100px) {
   .site-header .primary-nav.open { gap: 4px 20px; padding: 12px 20px 20px; }
   .site-header .primary-nav > a { padding: 12px 4px; }
