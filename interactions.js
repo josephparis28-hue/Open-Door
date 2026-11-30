@@ -397,36 +397,27 @@ function route() {
   initCopyAddress();
   initializeChurchForms();
   const menu = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("primary-nav");
+  const header = menu.closest(".site-header");
+  const isExpanded = () => menu.getAttribute("aria-expanded") === "true";
+  const setExpanded = (expanded) => {
+    menu.setAttribute("aria-expanded", String(expanded));
+    menu.setAttribute("aria-label", expanded ? "Close navigation" : "Open navigation");
+    nav.classList.toggle("open", expanded);
+  };
   document.documentElement.classList.add("navigation-ready");
-  menu.addEventListener("click", () => {
-    const expanded = menu.getAttribute("aria-expanded") === "true";
-    menu.setAttribute("aria-expanded", String(!expanded));
-    menu.setAttribute(
-      "aria-label",
-      expanded ? "Open navigation" : "Close navigation",
-    );
-    document.getElementById("primary-nav").classList.toggle("open", !expanded);
+  menu.addEventListener("click", () => setExpanded(!isExpanded()));
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setExpanded(false);
   });
-  document.getElementById("primary-nav").addEventListener("click", (event) => {
-    if (event.target.closest("a")) {
-      menu.setAttribute("aria-expanded", "false");
-      menu.setAttribute("aria-label", "Open navigation");
-      document.getElementById("primary-nav").classList.remove("open");
-    }
-  });
-  menu.closest(".site-header").addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-      menu.setAttribute("aria-expanded", "false");
-      menu.setAttribute("aria-label", "Open navigation");
-      document.getElementById("primary-nav").classList.remove("open");
+  header.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isExpanded()) {
+      setExpanded(false);
       if (menu.offsetWidth) menu.focus();
     }
   });
   document.addEventListener("pointerdown", (event) => {
-    if (menu.getAttribute("aria-expanded") !== "true" || menu.closest(".site-header").contains(event.target)) return;
-    menu.setAttribute("aria-expanded", "false");
-    menu.setAttribute("aria-label", "Open navigation");
-    document.getElementById("primary-nav").classList.remove("open");
+    if (isExpanded() && !header.contains(event.target)) setExpanded(false);
   });
   // Let native navigation restore scroll positions on Back and Forward.
 }
