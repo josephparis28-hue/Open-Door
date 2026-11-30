@@ -15,6 +15,62 @@
   --light: #fffcf7;
   --font-heading: "Cinzel", Georgia, serif;
   --font-body: "Lato", Arial, sans-serif;
+
+  color-scheme: light;
+
+  --surface: #fffaf1;
+  --page: var(--warm-linen);
+  --radius: 5px;
+
+  --frame-color: #f2cf73;
+  --frame-radius: 12px;
+  --frame-shadow: 0 0 16px #f2cf7333,0 8px 24px #082b3026;
+
+  --divine-ease: cubic-bezier(.22,.61,.36,1);
+
+  --flow-dark: #103438;
+  --flow-linen: #fffaf1;
+  --flow-light: #f2cf73;
+
+  --refined-section-space: clamp(30px, 4.4vw, 60px);
+  --refined-group-space: clamp(22px, 3vw, 40px);
+  --refined-rule: #b89a554d;
+
+  --harmony-bridge: clamp(64px, 7vw, 104px);
+  --harmony-line: #b89a5566;
+  --harmony-linen: #fffaf1;
+  --harmony-teal: #103438;
+  --harmony-mid: #81968a;
+  --harmony-space: clamp(32px, 4.5vw, 64px);
+  --harmony-reading: 74ch;
+  --harmony-reveal: 800ms;
+  --harmony-fade: 350ms;
+  --flow-edge: var(--harmony-bridge);
+
+  --od-interaction: 200ms;
+
+  --royal-space: clamp(2.5rem, 5.5vw, 5.25rem);
+  --royal-gap: clamp(1rem, 2.5vw, 2rem);
+  --royal-rule: #b89a5570;
+
+  --layout-gutter: clamp(16px, 3vw, 32px);
+
+  --container: 1200px;
+
+  --flow-space: clamp(48px, 6vw, 88px);
+  --quiet-section-space: var(--flow-space);
+  --section-space: var(--flow-space);
+  --layout-gap: clamp(20px, 3vw, 32px);
+  --layout-card-pad: clamp(20px, 2.7vw, 32px);
+
+  --divine-frame: 0 0 0 1px #82583f99, 0 0 0 2px #b89a551c,
+    0 0 10px #f2cf731c, 0 6px 16px #082b3033;
+  --divine-frame-active: 0 0 0 1px #b89a55, 0 0 0 2px #b89a5533,
+    0 0 14px #f2cf7333, 0 8px 20px #082b3040;
+
+  --royal-component-radius: 8px;
+  --royal-control-height: 48px;
+  --royal-control-padding: 9px 14px;
 }
 *,
 *::before,
@@ -1338,9 +1394,6 @@ p {
 }
 
 /* Final accessibility and interaction improvements. */
-:root {
-  color-scheme: light;
-}
 a,
 button,
 input,
@@ -1898,11 +1951,6 @@ h1, h2, h3 {
   }
 }
 
-:root {
-  --surface: #fffaf1;
-  --page: var(--warm-linen);
-  --radius: 5px;
-}
 body {
   background: var(--surface);
   font-size: 17px;
@@ -2085,11 +2133,6 @@ body {
 }
 
 /* Uniform Bold Royal frame; one frame per visual surface. */
-:root {
-  --frame-color: #f2cf73;
-  --frame-radius: 12px;
-  --frame-shadow: 0 0 16px #f2cf7333,0 8px 24px #082b3026;
-}
 .cinematic-hero-photo,.church-slideshow,.art-expand,.section-photo,.photo-grid figure,.kingdom-banner>img,.kingdom-page-art-frame,.royal-art-dialog {
   border: 3px solid var(--frame-color) !important;
   border-radius: var(--frame-radius) !important;
@@ -2306,11 +2349,6 @@ main img, .royal-art-dialog img {
 /* Keep the same 16:9 viewing area plus the existing 3px outer frame.
    The Facebook label is below the photo, never over its lettering. */
 
-:root {
-  --divine-ease: cubic-bezier(.22,.61,.36,1);
-  /* Layered edge: thin antique-brass keyline, warm halo, natural depth.
-     Shadows are external and never alter the image or frame geometry. */
-}
 .site-header {
   background: #0c343af0;
   backdrop-filter: blur(12px) saturate(112%);
@@ -2394,11 +2432,6 @@ html.divine-paused { scroll-behavior: auto !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .01ms !important; }
 }
 
-:root {
-  --flow-dark: #103438;
-  --flow-linen: #fffaf1;
-  --flow-light: #f2cf73;
-}
 #main { background: var(--flow-linen); }
 /* Light sections share the main canvas; a linen wash stays inside each band. */
 #main > :is(.service-times-section, .upcoming-events-section,
@@ -2523,11 +2556,6 @@ html.divine-paused .divine-veil-layer { animation: none !important; }
   .heritage-flow { --heritage-edge: 24px; }
 }
 
-:root {
-  --refined-section-space: clamp(30px, 4.4vw, 60px);
-  --refined-group-space: clamp(22px, 3vw, 40px);
-  --refined-rule: #b89a554d;
-}
 #main > .section:not(.kingdom-gallery, .scripture-foundation-section, .kingdom-banner),
 .refined-group > .section{
   padding-block: var(--refined-section-space);
@@ -2573,19 +2601,6 @@ html.divine-paused .divine-veil-layer { animation: none !important; }
 }
 @media (max-width: 480px) {
   .site-footer .footer-grid { grid-template-columns: minmax(0, 1fr); }
-}
-
-:root {
-  --harmony-bridge: clamp(64px, 7vw, 104px);
-  --harmony-line: #b89a5566;
-  --harmony-linen: #fffaf1;
-  --harmony-teal: #103438;
-  --harmony-mid: #81968a;
-  --harmony-space: clamp(32px, 4.5vw, 64px);
-  --harmony-reading: 74ch;
-  --harmony-reveal: 800ms;
-  --harmony-fade: 350ms;
-  --flow-edge: var(--harmony-bridge);
 }
 
 /* Kingdom atmosphere and the bridge into peaceful linen. */
@@ -2842,9 +2857,6 @@ html.divine-paused #main .divine-particle-layer span { animation: none !importan
 #main .spiritual-teaching .teaching-references { font-size: .9rem; line-height: 1.6; }
 #main :is(#spiritual-journey-title,#contact-form-title,#prayer-form-title,#baptism-holy-spirit) { scroll-margin-top: 130px; }
 
-:root {
-  --od-interaction: 200ms;
-}
 .button, .text-link, .direction-link, .primary-nav a {
   transition: color var(--od-interaction) ease, background-color var(--od-interaction) ease, border-color var(--od-interaction) ease, box-shadow var(--od-interaction) ease;
 }
@@ -2865,11 +2877,6 @@ html.divine-paused .reveal-on-scroll { opacity: 1 !important; transform: none !i
   .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
 }
 
-:root {
-  --royal-space: clamp(2.5rem, 5.5vw, 5.25rem);
-  --royal-gap: clamp(1rem, 2.5vw, 2rem);
-  --royal-rule: #b89a5570;
-}
 #main > .section:not(.kingdom-banner, .service-times-section){ padding-block: var(--royal-space); }
 #main .center-heading > :is(p, blockquote):not(.eyebrow, .verse, .scripture-reference) { max-width: 70ch; margin-inline: auto; }
 #main .center-heading h2 { text-wrap: balance; }
@@ -2949,9 +2956,6 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
 .leader-card-copy details { margin-top:1rem; border-top:1px solid #b89a55; padding-top:.7rem; }
 @media(max-width:540px){.leader-no-photo,.leadership-member .leadership-portrait img{height:220px}.leader-card-copy{padding:1rem}.study-excerpt{padding:.8rem 1rem}}
 
-:root {
-  --layout-gutter: clamp(16px, 3vw, 32px);
-}
 .container{
   width: min(calc(100% - 2 * var(--layout-gutter)), var(--container));
 }
@@ -3026,9 +3030,6 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
 #main .spiritual-teaching .scripture-foundation-grid > .scripture-foundation-card { display: flex; flex-direction: column; }
 #main .spiritual-teaching .scripture-foundation-grid > .scripture-foundation-card > .question-button { align-self: stretch; margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 48px; }
 
-:root {
-  --container: 1200px;
-}
 #main > .section, #main > .home-flow-group { padding-block: var(--quiet-section-space); }
 #main .inline-reading-link { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
 #main .inline-reading-link:is(:hover,:focus-visible) { color: inherit; text-decoration-thickness: 2px; }
@@ -3118,13 +3119,6 @@ html.divine-paused #main .divine-particle-layer span { animation: none !importan
   #main .divine-particle-layer { display: none; }
 }
 
-:root {
-  --flow-space: clamp(48px, 6vw, 88px);
-  --quiet-section-space: var(--flow-space);
-  --section-space: var(--flow-space);
-  --layout-gap: clamp(20px, 3vw, 32px);
-  --layout-card-pad: clamp(20px, 2.7vw, 32px);
-}
 .site-header .header-inner { min-height: 76px; gap: 24px; }
 .site-header .primary-nav { gap: 4px 14px; }
 .site-header .primary-nav > a { background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: #fffaf1; font-weight: 600; padding: 12px 2px; }
@@ -3267,12 +3261,6 @@ html { scroll-padding-top: 96px; }
   .site-footer .footer-grid > nav:last-child :is(h3,.church-email) { grid-column: 1 / -1; }
 }
 
-:root {
-  --divine-frame: 0 0 0 1px #82583f99, 0 0 0 2px #b89a551c,
-    0 0 10px #f2cf731c, 0 6px 16px #082b3033;
-  --divine-frame-active: 0 0 0 1px #b89a55, 0 0 0 2px #b89a5533,
-    0 0 14px #f2cf7333, 0 8px 20px #082b3040;
-}
 /* The reflection paragraph sits on deep teal, not the light reading canvas. */
 #main .scripture-foundation-section .reflection-next {
   color: #fffaf1;
@@ -3448,11 +3436,6 @@ html { scroll-padding-top: 96px; }
 @media (max-width: 520px) { #main .kingdom-art-pair { flex-direction: column; } #main .kingdom-art-card { flex: none; width: 100%; } #main .spiritual-teaching .scripture-foundation-card > p:first-of-type, #main .spiritual-teaching .teaching-card-verse { min-height: 0; } }
 
 /* Modern Royal 4.7 — Divine Harmony: shared component geometry and closing flow. */
-:root {
-  --royal-component-radius: 8px;
-  --royal-control-height: 48px;
-  --royal-control-padding: 9px 14px;
-}
 #main .button,
 #main .direction-options :is(.direction-link, .copy-address) {
   min-height: var(--royal-control-height);

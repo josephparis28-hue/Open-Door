@@ -408,7 +408,6 @@ const escapeHtml = (value) =>
         c
       ],
   );
-let slideTimer;
 const kingdomScenes = SITE_CONTENT.kingdomScenes;
 
 const GALLERY_MEANING = {
@@ -456,16 +455,7 @@ function kingdomGallery() {
 }
 
 // Use complete artwork, including its original lettering, without forced crop ratios.
-const FULL_BANNER_ART = {
-  "set-1-living-word-scene.webp": "set-1-living-word-display.webp",
-  "set-1-holy-spirit-scene.webp": "set-1-holy-spirit-display.webp",
-  "set-2-throne-room-scene.webp": "set-1-throne-room-display.webp",
-  "set-2-holy-spirit-scene.webp": "set-2-holy-spirit.webp",
-  "set-2-cross-scene.webp": "set-2-cross.webp",
-};
-
-function kingdomBanner(slug, title, subtitle) {
-  const file = FULL_BANNER_ART[slug] || slug;
+function kingdomBanner(file, title, subtitle) {
   return `
     <section class="kingdom-banner reveal-on-scroll" aria-label="${title}">
       <img src="${SITE_BASE}/assets/images/kingdom/${file}" alt="" ${photoDimensions(file)} loading="lazy" decoding="async">
@@ -842,7 +832,7 @@ const pages = {
     () => `${editableIntro("about")}
     <section class="section container split-section"><div class="section-photo">${image(IMAGES.exterior, "Open Door Church exterior and entrance")}</div><div class="section-copy">${eyebrow("Established 1926")}<h2 id="history-story">An Unchanging Foundation</h2><p>Through seasons of growth and transitions of leadership, the church has remained anchored in God’s Word as its standard for life.</p><p>Guided by a Winner’s Mindset, Open Door seeks to equip believers to walk in Christ’s victory spiritually and naturally. We seek to remain faithful to Christ, even through trials.</p><p>Learn about ${link("leadership", "our leadership", "inline-reading-link")} and ${link("vision", "our vision and mission", "inline-reading-link")}.</p></div></section>
     <div class="heritage-flow">
-      ${kingdomBanner("set-2-throne-room-scene.webp", "A Heritage of Faith", "Our history is grounded in the Word of God.")}
+      ${kingdomBanner("set-1-throne-room-display.webp", "A Heritage of Faith", "Our history is grounded in the Word of God.")}
       ${centennialTimeline()}
     </div>
     <div class="refined-group about-next">
@@ -856,14 +846,14 @@ const pages = {
   beliefs:
     () => `${editableIntro("beliefs")}
     <section class="section container split-section"><div class="section-photo">${image(IMAGES.pulpit, "Open Door Church pulpit and cross")}</div><div class="section-copy">${eyebrow("Grounded in scripture")}<h2>God’s Word Is Our Standard</h2><p>The Holy Spirit guides us in truth. We believe the Bible is the inspired, infallible, and authoritative Word of God.</p><p>We believe the same Spirit who empowered the early Church continues to empower believers today.</p></div></section>
-    ${kingdomBanner("set-1-living-word-scene.webp", "The Living Word", "The Scriptures remain our standard for faith and practice.")}
+    ${kingdomBanner("set-1-living-word-display.webp", "The Living Word", "The Scriptures remain our standard for faith and practice.")}
     <section class="section section-muted"><div class="container belief-grid" id="belief-statements">${beliefs.map(([name, body, reference], i) => `<article class="belief-card"><span class="card-number">0${i + 1}</span><h2>${name}</h2><p>${body}</p><p class="verse">${bibleReferenceLinks(reference)}</p></article>`).join("")}</div></section>
     ${gospelInvitation()}
     ${spiritualTeaching()}
     ${scriptureSection("beliefs")}`,
   vision:
     () => `${editableIntro("vision")}
-    ${kingdomBanner("set-1-holy-spirit-scene.webp", "Seek First the Kingdom", "Faith and purpose guided by the Holy Spirit.")}
+    ${kingdomBanner("set-1-holy-spirit-display.webp", "Seek First the Kingdom", "Faith and purpose guided by the Holy Spirit.")}
     <section class="section container narrow"><div class="center-heading">${eyebrow("Our vision")}<h2>Walk Worthy of the Lord</h2><p>Our vision is to see believers grow in the knowledge of God, walk worthy of the Lord and bear fruit in every good work (${bibleReferenceLinks("Colossians 1:9–10")}).</p></div></section>
     ${missionScriptures()}
     ${scriptureSection("vision")}`,
@@ -884,7 +874,7 @@ const pages = {
     ${scriptureSection("ministries")}`,
   events:
     () => `${editableIntro("events")}
-    ${kingdomBanner("set-2-holy-spirit-scene.webp", "Gather in Faith", "A place to worship, connect, and encourage one another.")}
+    ${kingdomBanner("set-2-holy-spirit.webp", "Gather in Faith", "A place to worship, connect, and encourage one another.")}
     <div class="refined-group event-directory">
     ${upcomingEventsSection({ showAllLink: false })}
     <section class="section section-muted"><div class="container editorial-cta"><div>${eyebrow("Visit us")}<h2>Worship With Us</h2><p>Find our location, explore the sanctuary and check the service schedule as you ${link("visit", "plan your visit", "inline-reading-link")}.</p></div></div></section>
@@ -912,7 +902,7 @@ const pages = {
     ${scriptureSection("visit")}`,
   giving:
     () => `${editableIntro("giving")}
-    ${kingdomBanner("set-2-cross-scene.webp", "Worship Through Giving", "Giving is an expression of worship, obedience, gratitude, and trust in God. We give willingly and cheerfully, honoring Him with what He has entrusted to us.")}
+    ${kingdomBanner("set-2-cross.webp", "Worship Through Giving", "Giving is an expression of worship, obedience, gratitude, and trust in God. We give willingly and cheerfully, honoring Him with what He has entrusted to us.")}
 
     <section class="section container" aria-labelledby="giving-heading">
       <div class="center-heading">

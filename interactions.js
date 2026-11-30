@@ -93,7 +93,8 @@ function initializeChurchForms() {
     const select = form.querySelector('select[name="topic"]');
     const params = new URLSearchParams(window.location.search);
     const requested = params.get(type === "prayer" ? "prayerTopic" : "topic");
-    if (select && requested && [...select.options].some(option => option.value === requested)) {
+    const validTopic = requested && select && [...select.options].some(option => option.value === requested);
+    if (validTopic) {
       select.value = requested;
     }
     const subject = form.querySelector('input[name="subject"]');
@@ -112,7 +113,6 @@ function initializeChurchForms() {
         prayer: "I would like to request prayer.",
         "first-visit": "I would like to plan my first visit to Open Door Church."
       };
-      const validTopic = requested && select && [...select.options].some(option => option.value === requested);
       if (validTopic) {
         const label = topicLabels[requested];
         if (intent === "question" && label) message.value = `I would like to ask a question about ${label}.`;
@@ -141,7 +141,7 @@ function initializeChurchForms() {
         form.querySelector(`label[for="${name.id}"]`).textContent = prayer ? "Your name" : "Your name (required)";
         extra.hidden = !firstVisit;
         extra.querySelectorAll("input").forEach(x=>x.disabled = !firstVisit);
-        const suggestion = select.value === "baptism" && params.get("intent") === "request" ? "Request Water Baptism" : (topicLabels[select.value] || "");
+        const suggestion = select.value === "baptism" && intent === "request" ? "Request Water Baptism" : (topicLabels[select.value] || "");
         if (!subject.value.trim() || subject.value === lastSuggestion) subject.value = suggestion;
         lastSuggestion = suggestion;
       }
@@ -165,7 +165,7 @@ function initializeChurchForms() {
 }
 
 function initSlideshow() {
-  clearInterval(slideTimer);
+  let slideTimer;
   const root = document.querySelector(".church-slideshow");
   if (!root) return;
   const slides = [...root.querySelectorAll(".church-slide")],

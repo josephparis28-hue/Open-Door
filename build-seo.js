@@ -38,12 +38,37 @@ if (base && !isHTTPSOrigin(base))
     "SITE_URL must be a complete HTTPS origin, e.g. https://example.org",
   );
 const crypto = require("crypto");
-const version = file => crypto.createHash("sha256").update(fs.readFileSync(path.join(root, file))).digest("hex").slice(0, 12);
+const versionedAssets = ["styles.css", "site-content.js", "email-config.js", "script.js", "interactions.js"];
+const assetVersions = Object.fromEntries(versionedAssets.map(file => [
+  file, crypto.createHash("sha256").update(fs.readFileSync(path.join(root, file))).digest("hex").slice(0, 12),
+]));
+const version = file => assetVersions[file];
 const escape = (s) =>
   String(s)
     .replace(/&/g, "&amp;")
     .replace(/"/g, "&quot;")
     .replace(/</g, "&lt;");
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Church",
+  name: "Open Door Church",
+  description: "Christian church established in November 1926.",
+  foundingDate: "1926-11",
+  email: content.CHURCH.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: content.CHURCH.address.split(",")[0].trim(),
+    addressLocality: content.CHURCH.address.split(",")[1].trim(),
+    addressRegion: content.CHURCH.address.split(",")[2].trim().split(/\s+/)[0],
+    postalCode: content.CHURCH.address.split(",")[2].trim().split(/\s+/)[1],
+    addressCountry: "US",
+  },
+  hasMap:
+    "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(content.CHURCH.address),
+  sameAs: [content.CHURCH.facebookUrl],
+  ...(content.CHURCH.phone ? { telephone: content.CHURCH.phone } : {}),
+  ...(base ? { url: base + sitePath + "/" } : {}),
+};
 for (const [slug, [title, description]] of Object.entries(pages)) {
   const isHome = slug === "home";
   const dir = isHome ? root : path.join(root, slug);
@@ -51,27 +76,6 @@ for (const [slug, [title, description]] of Object.entries(pages)) {
   const prefix = isHome ? "" : "../";
   const pathname = isHome ? `${sitePath}/` : `${sitePath}/${slug}/`;
   const url = base ? base + pathname : null;
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Church",
-    name: "Open Door Church",
-    description: "Christian church established in November 1926.",
-    foundingDate: "1926-11",
-    email: content.CHURCH.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: content.CHURCH.address.split(",")[0].trim(),
-      addressLocality: content.CHURCH.address.split(",")[1].trim(),
-      addressRegion: content.CHURCH.address.split(",")[2].trim().split(/\s+/)[0],
-      postalCode: content.CHURCH.address.split(",")[2].trim().split(/\s+/)[1],
-      addressCountry: "US",
-    },
-    hasMap:
-      "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(content.CHURCH.address),
-    sameAs: [content.CHURCH.facebookUrl],
-    ...(content.CHURCH.phone ? { telephone: content.CHURCH.phone } : {}),
-    ...(base ? { url: base + sitePath + "/" } : {}),
-  };
   const html = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="theme-color" content="#164C52">\n<script>try{if(localStorage.getItem("open-door-effects-paused")=="true"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("divine-paused")}catch(e){}</script>\n<title>${escape(title)}</title>\n<meta name="description" content="${escape(description)}">\n<meta name="robots" content="index,follow,max-image-preview:large">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Open Door Church">\n<meta property="og:title" content="${escape(title)}">\n<meta property="og:description" content="${escape(description)}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${escape(title)}">\n<meta name="twitter:description" content="${escape(description)}">\n${url ? `<link rel="canonical" href="${escape(url)}">\n<meta property="og:url" content="${escape(url)}">\n<meta property="og:image" content="${escape(base + sitePath + "/assets/images/church-exterior.webp")}">\n<meta name="twitter:image" content="${escape(base + sitePath + "/assets/images/church-exterior.webp")}">` : ""}\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:wght@400;500;700;900&display=swap" rel="stylesheet">\n<link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${prefix}styles.css?v=${version("styles.css")}">\n<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>\n<script src="${prefix}site-content.js?v=${version("site-content.js")}" defer></script>
 <script src="${prefix}email-config.js?v=${version("email-config.js")}" defer></script>\n<script src="${prefix}script.js?v=${version("script.js")}" defer></script>\n<script src="${prefix}interactions.js?v=${version("interactions.js")}" defer></script>\n</head>\n<body>\n<a class="skip-link" href="#main">Skip to content</a>\n<div id="app">${context.staticRender(slug).replaceAll("/__SITE_ROOT__/", prefix || "./")}</div>\n</body>\n</html>\n`;
