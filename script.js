@@ -1007,7 +1007,7 @@ const pages = {
     ${scriptureSection("giving")}`,
   contact:
     () => `${editableIntro("contact")}
-    <section class="section container"><div class="contact-grid"><article class="info-card"><h2>Visit</h2><p>${escapeHtml(CHURCH_ADDRESS)}<br>${directionsLinks()}</p>${link("visit", "Plan Your Visit", "text-link")}</article><article class="info-card"><h2>${CHURCH_PHONE ? "Call or Email" : "Email Us"}</h2><p>${emailLink()}</p>${CHURCH_PHONE ? `<p><a href="tel:${escapeHtml(CHURCH_PHONE.replace(/[^+\d]/g, ""))}">${escapeHtml(CHURCH_PHONE)}</a></p>` : ""}</article><article class="info-card"><h2>Stay Connected</h2><p>Follow Open Door Church on our <a class="inline-reading-link" href="${escapeHtml(FACEBOOK_URL)}" target="_blank" rel="noopener noreferrer">official Facebook page</a> for worship services, announcements, and community updates.</p></article></div></section>
+    <section class="section container"><div class="contact-grid"><article class="info-card"><h2>Visit</h2><p>${escapeHtml(CHURCH_ADDRESS)}<br>${directionsLinks()}</p></article><article class="info-card"><h2>${CHURCH_PHONE ? "Call or Email" : "Email Us"}</h2><p>${emailLink()}</p>${CHURCH_PHONE ? `<p><a href="tel:${escapeHtml(CHURCH_PHONE.replace(/[^+\d]/g, ""))}">${escapeHtml(CHURCH_PHONE)}</a></p>` : ""}</article><article class="info-card"><h2>Stay Connected</h2><p>Follow Open Door Church on our <a class="inline-reading-link" href="${escapeHtml(FACEBOOK_URL)}" target="_blank" rel="noopener noreferrer">official Facebook page</a> for worship services, announcements, and community updates.</p></article></div></section>
     <div class="refined-group contact-forms contact-forms-stacked">
       ${churchForm("contact")}
       ${churchForm("prayer")}
