@@ -2401,18 +2401,17 @@ html.divine-paused { scroll-behavior: auto !important; }
 }
 #main { background: var(--flow-linen); }
 /* Light sections share the main canvas; a linen wash stays inside each band. */
-#main > :is(.service-times-section, .upcoming-events-section, .pathways-section,
-  .section-muted, .form-section, .facebook-feature, .home-welcome, .home-visit,
-  .home-heritage, .home-media, .page-intro){
+#main > :is(.service-times-section, .upcoming-events-section,
+  .section-muted, .form-section, .page-intro){
   background: transparent;
 }
-#main > :is(.section-muted, .form-section, .upcoming-events-section, .pathways-section) {
+#main > :is(.section-muted, .form-section, .upcoming-events-section) {
   background: radial-gradient(ellipse at center, #eee6d9b0, transparent 76%);
 }
 /* Same dark canvas at every boundary; lighting is a single layer per band.
    Dark-to-light bridges occupy only existing edge padding. */
-:is(.cinematic-hero, .kingdom-gallery, .home-foundation, .kingdom-banner,
-  .timeline-section, .heritage-band, #main > .scripture-foundation-section) {
+:is(.cinematic-hero, .kingdom-gallery, .kingdom-banner,
+  .timeline-section, #main > .scripture-foundation-section) {
   --flow-start: var(--flow-dark);
   --flow-end: var(--flow-dark);
   position: relative;
@@ -2420,7 +2419,7 @@ html.divine-paused { scroll-behavior: auto !important; }
   background: linear-gradient(to bottom, var(--flow-start), var(--flow-dark) var(--flow-edge),
     var(--flow-dark) calc(100% - var(--flow-edge)), var(--flow-end));
 }
-#main > :is(.kingdom-gallery, .home-foundation, .kingdom-banner, .timeline-section, .scripture-foundation-section) {
+#main > :is(.kingdom-gallery, .kingdom-banner, .timeline-section, .scripture-foundation-section) {
   --flow-start: var(--flow-linen);
   --flow-end: var(--flow-linen);
 }
@@ -2429,7 +2428,7 @@ html.divine-paused { scroll-behavior: auto !important; }
   --flow-start: var(--flow-dark);
 }
 #main > :is(.kingdom-banner, .timeline-section, .scripture-foundation-section):has(+ :is(.kingdom-banner, .timeline-section, .scripture-foundation-section)),
-#main > :is(.home-foundation, .scripture-foundation-section):last-child {
+#main > :is(.scripture-foundation-section):last-child {
   --flow-end: var(--flow-dark);
 }
 .kingdom-gallery{ box-shadow: none; }
@@ -2575,10 +2574,6 @@ html.divine-paused .divine-veil-layer { animation: none !important; }
 @media (max-width: 480px) {
   .site-footer .footer-grid { grid-template-columns: minmax(0, 1fr); }
 }
-/* Join adjacent dark gallery/heritage bands; avoid a pale stripe between them. */
-#main > .kingdom-gallery:has(+ .home-heritage) {
-  --flow-end: var(--flow-dark);
-}
 
 :root {
   --harmony-bridge: clamp(64px, 7vw, 104px);
@@ -2601,7 +2596,7 @@ html.divine-paused .divine-veil-layer { animation: none !important; }
   box-shadow: none;
   padding: 20px;
 }
-#main > :is(.kingdom-gallery, .kingdom-banner, .heritage-flow, .scripture-foundation-section, .home-foundation) {
+#main > :is(.kingdom-gallery, .kingdom-banner, .heritage-flow, .scripture-foundation-section) {
   background: linear-gradient(180deg,
     var(--flow-start, var(--harmony-linen)),
     var(--harmony-teal) var(--harmony-bridge),
@@ -2613,9 +2608,6 @@ html.divine-paused .divine-veil-layer { animation: none !important; }
   --flow-start: var(--harmony-linen);
   --flow-end: var(--harmony-linen);
   padding-block: calc(var(--harmony-bridge) + 30px);
-}
-#main > .kingdom-gallery:has(+ .home-heritage) {
-  --flow-end: var(--harmony-linen);
 }
 #main > .kingdom-banner {
   padding-block: calc(var(--harmony-bridge) + 10px);
@@ -2635,13 +2627,13 @@ html.divine-paused .divine-veil-layer { animation: none !important; }
 }
 
 /* One continuous light field per spiritual environment. */
-#main :is(.kingdom-gallery, .home-foundation, .heritage-flow, .kingdom-banner, .scripture-foundation-section) > .divine-veil-layer {
+#main :is(.kingdom-gallery, .heritage-flow, .kingdom-banner, .scripture-foundation-section) > .divine-veil-layer {
   background: radial-gradient(ellipse at 75% 12%, #e6ce8b48, transparent 66%),
     conic-gradient(from 150deg at 75% 0%, transparent 0deg, #f2cf7327 12deg,
       transparent 25deg, #fff3c42a 38deg, transparent 57deg, transparent 360deg);
   mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent);
 }
-#main :is(.cinematic-hero, .kingdom-gallery, .home-foundation) > .divine-particle-layer span {
+#main :is(.cinematic-hero, .kingdom-gallery) > .divine-particle-layer span {
   box-shadow: 0 0 8px #f2cf7399;
 }
 @keyframes harmony-mote {
@@ -2666,7 +2658,7 @@ html.divine-paused .divine-veil-layer { animation: none !important; }
   box-shadow: none;
   padding-inline: 0;
 }
-#main :is(.home-mission, .harmony-mission) .mission-card,
+#main :is(.harmony-mission) .mission-card,
 #main .ministry-directory .feature-card {
   background: transparent;
   box-shadow: none;
@@ -2675,9 +2667,9 @@ html.divine-paused .divine-veil-layer { animation: none !important; }
   border-radius: 0;
   padding: 12px 22px 18px;
 }
-#main :is(.home-mission, .harmony-mission) .mission-card:first-child,
+#main :is(.harmony-mission) .mission-card:first-child,
 #main .ministry-directory .feature-card:first-child { border-left: 0; }
-#main :is(.home-mission, .harmony-mission) .card-number { color: #82583f; }
+#main :is(.harmony-mission) .card-number { color: #82583f; }
 .harmony-mission-note { text-align: center; margin-bottom: 26px; }
 .harmony-mission-note p:not(.eyebrow) { max-width: 70ch; margin-inline: auto; }
 .harmony-principles .harmony-application { border-top: 1px solid var(--harmony-line); padding-top: 18px; margin-top: 20px; }
@@ -2721,12 +2713,12 @@ html.divine-paused .divine-veil-layer { animation: none !important; }
   box-shadow: none;
 }
 @media (max-width: 900px) {
-  #main :is(.home-mission, .harmony-mission) .mission-card:first-child,
+  #main :is(.harmony-mission) .mission-card:first-child,
   #main .ministry-directory .feature-card:first-child { border-left: 1px solid var(--harmony-line); }
 }
 @media (max-width: 760px) {
   :root { --harmony-bridge: 60px; }
-  #main :is(.home-mission, .harmony-mission) .mission-card { padding: 12px 16px; }
+  #main :is(.harmony-mission) .mission-card { padding: 12px 16px; }
   #main .contact-forms-stacked { width: calc(100% - 32px); }
 }
 html.divine-paused #main .divine-particle-layer span { animation: none !important; }
@@ -2881,7 +2873,7 @@ html.divine-paused .reveal-on-scroll { opacity: 1 !important; transform: none !i
 #main > .section:not(.kingdom-banner, .service-times-section){ padding-block: var(--royal-space); }
 #main .center-heading > :is(p, blockquote):not(.eyebrow, .verse, .scripture-reference) { max-width: 70ch; margin-inline: auto; }
 #main .center-heading h2 { text-wrap: balance; }
-#main :is(.section-copy, .word-study-body, .foundation-reflection) p { line-height: 1.75; }
+#main :is(.section-copy) p { line-height: 1.75; }
 #main [id] { scroll-margin-top: 9rem; }
 #main .button{
   min-height: 46px;
@@ -2979,21 +2971,21 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
 #main .kingdom-art-card figcaption { display: flex; flex: 1; flex-direction: column; padding: var(--layout-card-pad); gap: 6px; }
 #main .kingdom-art-card figcaption .text-link { margin-top: auto; padding-top: 8px; align-self: flex-start; }
 /* A centered final row preserves card width, rather than stretching a lone card. */
-#main :is(.home-study-grid, .journey-practice-grid, .scripture-foundation-grid,
+#main :is(.scripture-foundation-grid,
 .feature-grid, .giving-scripture-grid, .photo-grid, .timeline-grid,
 .leadership-team-grid, .leadership-journey-grid, .upcoming-events-grid) {
   --columns: 3; display: flex; flex-wrap: wrap; justify-content: center;
   align-items: stretch; gap: var(--layout-gap);
 }
-#main :is(.home-study-grid, .journey-practice-grid, .scripture-foundation-grid,
+#main :is(.scripture-foundation-grid,
 .feature-grid, .giving-scripture-grid, .photo-grid, .timeline-grid,
 .leadership-team-grid, .leadership-journey-grid, .upcoming-events-grid) > * {
   flex: 0 0 calc((100% - (var(--columns) - 1) * var(--layout-gap)) / var(--columns));
   min-width: 0; max-width: 100%; margin-inline: 0; overflow-wrap: anywhere;
 }
-#main :is(.home-study-card,.feature-card,.giving-scripture-card,.scripture-foundation-card,.leader-card-copy) { padding: var(--layout-card-pad); }
-#main :is(.feature-card,.home-study-card,.leadership-member,.photo-grid figure) { display: flex; flex-direction: column; }
-#main :is(.feature-card,.home-study-card) > :is(.button,.text-link):last-child { margin-top: auto; align-self: flex-start; }
+#main :is(.feature-card,.giving-scripture-card,.scripture-foundation-card,.leader-card-copy) { padding: var(--layout-card-pad); }
+#main :is(.feature-card,.leadership-member,.photo-grid figure) { display: flex; flex-direction: column; }
+#main :is(.feature-card) > :is(.button,.text-link):last-child { margin-top: auto; align-self: flex-start; }
 #main .mission-grid, #main .belief-grid { gap: var(--layout-gap); align-items: stretch; }
 #main :is(.mission-card,.belief-card) { min-width: 0; overflow-wrap: anywhere; }
 #main :is(.mission-card,.belief-card) .card-number { margin-bottom: 10px; }
@@ -3013,7 +3005,7 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
 #main .contact-grid { gap: var(--layout-gap); align-items: stretch; }
 #main .contact-grid > * { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 1050px) {
-  #main :is(.home-study-grid,.journey-practice-grid,.scripture-foundation-grid,.feature-grid,.giving-scripture-grid,.photo-grid,.timeline-grid,.leadership-team-grid,.leadership-journey-grid,.upcoming-events-grid) { --columns: 2; }
+  #main :is(.scripture-foundation-grid,.feature-grid,.giving-scripture-grid,.photo-grid,.timeline-grid,.leadership-team-grid,.leadership-journey-grid,.upcoming-events-grid) { --columns: 2; }
   #main :is(.mission-grid,.belief-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 850px) {
@@ -3022,7 +3014,7 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
   #main .home-connect .actions { justify-content: flex-start; }
 }
 @media (max-width: 600px) {
-  #main :is(.home-study-grid,.journey-practice-grid,.scripture-foundation-grid,.feature-grid,.giving-scripture-grid,.photo-grid,.timeline-grid,.leadership-team-grid,.leadership-journey-grid,.upcoming-events-grid) { --columns: 1; }
+  #main :is(.scripture-foundation-grid,.feature-grid,.giving-scripture-grid,.photo-grid,.timeline-grid,.leadership-team-grid,.leadership-journey-grid,.upcoming-events-grid) { --columns: 1; }
   #main :is(.mission-grid,.belief-grid,.form-row) { grid-template-columns: minmax(0,1fr); }
 
   #main .actions > .button { flex: 1 1 100%; width: 100%; }
@@ -3298,7 +3290,7 @@ html { scroll-padding-top: 96px; }
   outline-color: #f0d69a;
 }
 /* Smooth the bridge without putting light gradients behind reading text. */
-#main > :is(.kingdom-gallery, .kingdom-banner, .heritage-flow, .scripture-foundation-section, .home-foundation) {
+#main > :is(.kingdom-gallery, .kingdom-banner, .heritage-flow, .scripture-foundation-section) {
   background: linear-gradient(180deg,
     var(--flow-start, var(--harmony-linen)) 0,
     color-mix(in srgb, var(--flow-start, var(--harmony-linen)) 75%, var(--harmony-teal)) calc(var(--harmony-bridge) * .22),
