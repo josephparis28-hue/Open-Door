@@ -811,7 +811,7 @@ const pages = {
     ${kingdomGallery()}
     <section class="section home-flow-group home-life" aria-labelledby="home-life-title"><div class="container split-section"><div class="section-photo">${image(IMAGES.exterior, "Exterior of Open Door Church with its brick sign")}</div><div class="section-copy"><h2 id="home-life-title">A Legacy of Faith. A Future of Purpose.</h2><p>Since November 1926, Open Door has remained anchored in God’s Word through generations of ministry.</p><p>Discover ${link("about", "our history", "inline-reading-link")}, meet ${link("leadership", "our leadership", "inline-reading-link")}, and learn about ${link("vision", "our vision and mission", "inline-reading-link")} and ${link("ministries", "ministries", "inline-reading-link")}.</p></div></div>${upcomingEventsSection()}</section>
     <section class="section container home-connect" aria-labelledby="home-connect-title"><div><h2 id="home-connect-title">Let Us Walk Together in Faith</h2><p>We welcome the opportunity to listen, pray and serve.</p></div><div class="actions"><a class="button button-primary question-button" href="${SITE_BASE}/contact/#contact-form-title">Ask a Question</a><a class="button button-outline" href="${SITE_BASE}/contact/#prayer-form-title">Request Prayer</a></div></section>
-<div class="container home-extra"><div class="continuous-reflection">${scriptureSection("home")}</div></div>`,
+    ${scriptureSection("home")}`,
   about:
     () => `${editableIntro("about")}
     <section class="section container split-section"><div class="section-photo">${image(IMAGES.exterior, "Open Door Church exterior and entrance")}</div><div class="section-copy">${eyebrow("Established 1926")}<h2 id="history-story">An Unchanging Foundation</h2><p>Through seasons of growth and transitions of leadership, the church has remained anchored in God’s Word as its standard for life.</p><p>Guided by a Winner’s Mindset, Open Door seeks to equip believers to walk in Christ’s victory spiritually and naturally. We seek to remain faithful to Christ, even through trials.</p><p>Learn about ${link("leadership", "our leadership", "inline-reading-link")} and ${link("vision", "our vision and mission", "inline-reading-link")}.</p></div></section>
@@ -940,7 +940,7 @@ const pages = {
 };
 
 function groupedNavigation(page) {
-  const items = [["home", "Home"], ["about", "About"], ["leadership", "Leadership"], ["beliefs", "Beliefs"], ["ministries", "Ministries"], ["visit", "Visit"], ["giving", "Giving"], ["contact", "Contact"]];
+  const items = [["home", "Home"], ["about", "About"], ["leadership", "Leadership"], ["beliefs", "Beliefs"], ["vision", "Vision"], ["ministries", "Ministries"], ["visit", "Visit"], ["giving", "Giving"], ["contact", "Contact"]];
   return items.map(([id, label]) => link(id, label, page === id ? "active" : "", page === id)).join("");
 }
 
