@@ -48,7 +48,7 @@ const SITE_CONTENT = {
     "waterBaptism": {
       "heading": "Water Baptism",
       "subtitle": "From the Kingdom of Darkness into the Kingdom of Heaven",
-      "description": "Water baptism represents the spiritual transfer from the kingdom of darkness into the Kingdom of Heaven through faith in Jesus Christ. In baptism, we identify with His death, burial and resurrection, leaving behind the old life and rising to walk in newness of life. Through Jesus Christ, we are delivered from the power of darkness and brought into the Kingdom of God’s beloved Son (Colossians 1:13).",
+      "description": "Water baptism represents the spiritual transfer from the kingdom of darkness into the Kingdom of Heaven through faith in Jesus Christ. In baptism, we identify with His death, burial and resurrection, leaving behind the old life and rising to walk in newness of life. Through Jesus Christ, we are delivered from the power of darkness and brought into the Kingdom of Heaven (Colossians 1:13).",
       "references": "Colossians 1:13, Acts 2:38–41, Romans 6:3–6, Colossians 2:12, Galatians 3:27, Matthew 28:19–20, Acts 8:35–39"
     },
     "holySpirit": {
