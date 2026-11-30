@@ -24,16 +24,6 @@ Until these steps are complete, public forms continue to open the visitor's emai
 
 This source package has not been deployed in a real Cloudflare account. Live Access authentication, D1 concurrency and restoration, Turnstile, email delivery, account limits, mobile rendering and cross-browser navigation must be tested before launch. Keep the public static site available until those tests pass. Public requests rendered by the Worker count toward its free request limit; a high-traffic site may need a different architecture. The final domain is needed for canonical URLs and sitemap. There is no monthly-cost guarantee if limits or products change. Review the free plan limits and any future paid options before enabling them.
 
-## Upgrading from 4.0
+## Updating an existing deployment
 
-Version 4.1 adds 18 studies, KJV excerpt fields and optional leadership profile fields. The seed is for a new database only. If 4.0 is already deployed, export the existing D1 row and reconcile its published and draft content against the 4.1 schema (including all 36 study IDs). Preserve approved edits and keep a private backup. Existing snapshots with the old schema cannot be restored without migration. Do not run a destructive replacement of live data.
-
-## Maintenance note (4.4.3)
-
-The public build now runs in a temporary workspace, so creating a Cloudflare package leaves your development pages and domain settings untouched. The direct email link stays visible, including when direct sending is unavailable. Worker-rendered pages include social metadata and honor reduced-motion preferences from startup.
-
-## Maintenance note (4.4.4)
-
-The online page renderer now uses versioned shared asset URLs so changes to styles or scripts are easier to pick up after deployment. Domain metadata is generated only for a valid HTTPS origin. The online editor preserves the study identifiers and requires a verified Facebook link.
-
-Version 4.4.7 retires the public study page. Archived study records remain in admin state for compatibility with existing D1 revisions. Do not overwrite live data. Deploy the new public assets and generated worker together.
+Export published content, drafts and revision history before upgrading. Reconcile them with the current content schema, preserve approved edits, and keep a private backup. Older revisions may require migration before restoration. The seed initializes a new database only. Do not replace an existing database with the initial seed. Deploy the generated Worker and matching public assets together. Shared asset URLs are versioned, and domain metadata requires a valid HTTPS origin.

@@ -81,10 +81,6 @@ function directionsLinks() {
 }
 
 const eyebrow = (text) => `<p class="eyebrow">${text}</p>`;
-const intro = (kicker, title, desc) =>
-  `<div class="page-intro container">${eyebrow(kicker)}<h1>${title}</h1><p class="lead">${desc}</p></div>`;
-const unavailable = (label) =>
-  `<span class="coming-soon" aria-label="${label} link to be added">${label} <small>Coming soon</small></span>`;
 
 // Edit data/service-times.json. Leave times blank until confirmed.
 // Add or remove entries as needed. Example time format: '10:30 AM'.
@@ -237,17 +233,6 @@ const mission = [
     number: "04",
   },
 ];
-function missionCards() {
-  return mission.map((m) => `
-    <article class="mission-card">
-      <span class="card-number">${m.number}</span>
-      <h3>${m.name}</h3>
-      <p>${m.summary}</p>
-      <span class="verse">${m.verse}</span>
-    </article>
-  `).join("");
-}
-
 const beliefs = [
   [
     "The Trinity",
@@ -429,42 +414,15 @@ let slideTimer;
 const kingdomScenes = SITE_CONTENT.kingdomScenes;
 
 const GALLERY_MEANING = {
-  "throne-room": [
-    "The holiness and sovereign reign of God (Revelation 4:8–11).",
-    "nature-of-god"
-  ],
-  "holy-spirit": [
-    "The Spirit of truth guides believers and glorifies Christ (John 16:13–14).",
-    "holy-spirit"
-  ],
-  "living-word": [
-    "God’s Word discerns the thoughts and intentions of the heart.",
-    "renewing"
-  ],
-  "spiritual-warfare": [
-    "Stand in the Lord’s strength with the whole armour of God.",
-    "warfare"
-  ],
-  "kingdom-gates": [
-    "Seek God’s kingdom and righteousness first.",
-    "kingdom-of-god"
-  ],
-  "kingdom-authority": [
-    "Christ’s authority calls us to discipleship.",
-    "kingdom-authority"
-  ],
-  "cross": [
-    "Redemption through Christ’s blood (Ephesians 1:7).",
-    "gospel"
-  ],
-  "worship": [
-    "Worship the Father in spirit and in truth (John 4:23–24).",
-    "love-of-god"
-  ]
+  "throne-room": "The holiness and sovereign reign of God (Revelation 4:8–11).",
+  "holy-spirit": "The Spirit of truth guides believers and glorifies Christ (John 16:13–14).",
+  "living-word": "God’s Word discerns the thoughts and intentions of the heart.",
+  "spiritual-warfare": "Stand in the Lord’s strength with the whole armour of God.",
+  "kingdom-gates": "Seek God’s kingdom and righteousness first.",
+  "kingdom-authority": "Christ’s authority calls us to discipleship.",
+  "cross": "Redemption through Christ’s blood (Ephesians 1:7).",
+  "worship": "Worship the Father in spirit and in truth (John 4:23–24)."
 };
-function galleryDescription(text) {
-  return linkedScriptureProse(text);
-}
 function kingdomGallery() {
   const scenes = kingdomScenes.filter(scene => scene.set === 1 || scene.homeGallery === true).sort((a,b) => a.height/a.width - b.height/b.width);
   const weight = scene => (scene.width || 512)/(scene.height || 432);
@@ -473,7 +431,7 @@ function kingdomGallery() {
               <a class="art-expand" href="${SITE_BASE}/assets/images/kingdom/${scene.file || `set-${scene.set}-${scene.slug}.webp`}" aria-label="Enlarge ${scene.title}">
                 <img src="${SITE_BASE}/assets/images/kingdom/${scene.file || `set-${scene.set}-${scene.slug}.webp`}" alt="Scripture-inspired artwork: ${scene.title}" loading="lazy" decoding="async" width="${scene.width || 512}" height="${scene.height || 432}">
               </a>
-              <figcaption><strong>${escapeHtml(scene.title)}</strong><small>${bibleReferenceLinks(scene.verse)}</small>${GALLERY_MEANING[scene.slug] ? `<p>${galleryDescription(GALLERY_MEANING[scene.slug][0])}</p>` : ""}</figcaption>
+              <figcaption><strong>${escapeHtml(scene.title)}</strong><small>${bibleReferenceLinks(scene.verse)}</small>${GALLERY_MEANING[scene.slug] ? `<p>${linkedScriptureProse(GALLERY_MEANING[scene.slug])}</p>` : ""}</figcaption>
             </figure>`;
   const rows = [];
   for (let i = 0; i < scenes.length; i += 4) {
@@ -645,10 +603,6 @@ function bibleReferenceLinks(references) {
 // Bible quotations are rendered separately and are not rewritten.
 function linkedScriptureProse(text) {
   return escapeHtml(text).replace(/\b(?:(?:[1-3] )?(?:John|Corinthians|Thessalonians|Timothy|Peter)|Genesis|Exodus|Deuteronomy|Isaiah|Jeremiah|Psalm|Proverbs|Micah|Habakkuk|Malachi|Matthew|Mark|Luke|Acts|Romans|Galatians|Ephesians|Philippians|Colossians|Hebrews|James|Jude|Revelation) \d+:\d+(?:[–-]\d+)?/g, reference => bibleReferenceLinks(reference));
-}
-
-function bibleLinks(references) {
-  return `<p class="bible-reading">Read the passages (Blue Letter Bible, KJV): ${bibleReferenceLinks(references)}</p>`;
 }
 
 const NEXT_READING = {

@@ -1,7 +1,7 @@
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote, parse_qs
 from html.parser import HTMLParser
-import os, re, json
+import os, re, json, hashlib
 root=Path(__file__).resolve().parent
 base=os.environ.get('SITE_PATH','/Open-Door')+'/'
 origin='https://local.invalid'
@@ -33,6 +33,10 @@ for p,parser in pages.items():
         if not u.path.startswith(base): errors.append(f'{p.name}: outside base {ref}'); continue
         dest=root/unquote(u.path[len(base):]); dest=dest/'index.html' if dest.is_dir() else dest
         if not dest.is_file(): errors.append(f'{p.relative_to(root)}: missing {ref}')
+        elif dest.suffix in ('.css', '.js') and 'v' in parse_qs(u.query):
+            expected = hashlib.sha256(dest.read_bytes()).hexdigest()[:12]
+            if parse_qs(u.query)['v'] != [expected]:
+                errors.append(f'{p.relative_to(root)}: stale asset version {ref}; run node build-seo.js')
         elif u.fragment and dest in pages and unquote(u.fragment) not in pages[dest].ids: errors.append(f'{p.relative_to(root)}: missing anchor {ref}')
 for ref in re.findall(r'url\([\'\"]?([^\)\'\"]+)',(root/'styles.css').read_text(encoding='utf-8')):
     if ref.startswith('assets/') and not (root/ref).is_file(): errors.append(f'CSS missing {ref}')
