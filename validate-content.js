@@ -34,7 +34,7 @@ function validateContent(content, root) {
   }
   const ids = content.CONTACT_TOPICS.flatMap(g=>g.topics.map(t=>t.id));
   assert(ids.every(id=>/^[a-z0-9-]+$/.test(id)) && new Set(ids).size===ids.length, "Contact topic IDs must be unique lowercase slugs.");
-  const requiredTopics = ["general","first-visit","service-times","history","membership","events","salvation","repentance","baptism","holy-spirit","tongues","deliverance","healing","warfare","gifts","deep-things","biblical-understanding","discipleship","renewing","discernment","gods-will","prayer","pastoral","family","testimony","ministry","volunteer","outreach","giving","website","other"];
+  const requiredTopics = ["general","first-visit","service-times","history","membership","events","salvation","repentance","baptism","holy-spirit","tongues","deliverance","healing","warfare","gifts","deep-things","biblical-understanding","discipleship","renewing","discernment","gods-will","prayer","pastoral","family","testimony","ministry","volunteer","outreach","giving","website","other","other-biblical"];
   assert(requiredTopics.every(id=>ids.includes(id)), "Keep the existing contact topic IDs so teaching and visitor links work.");
   const c = content.CHURCH;
   assert(/^[^,]+,\s*[^,]+,\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?$/.test(c.address), "Address must be Street, City, ST ZIP.");

@@ -150,14 +150,6 @@ const SITE_CONTENT = {
       "category": "Biblical Questions",
       "topics": [
         {
-          "id": "salvation",
-          "label": "Salvation & Receiving Jesus Christ"
-        },
-        {
-          "id": "repentance",
-          "label": "Repentance & Faith"
-        },
-        {
           "id": "baptism",
           "label": "Water Baptism — Questions or Requests"
         },
@@ -172,6 +164,14 @@ const SITE_CONTENT = {
         {
           "id": "deliverance",
           "label": "Deliverance"
+        },
+        {
+          "id": "salvation",
+          "label": "Salvation & Receiving Jesus Christ"
+        },
+        {
+          "id": "repentance",
+          "label": "Repentance & Faith"
         },
         {
           "id": "healing",
@@ -216,6 +216,10 @@ const SITE_CONTENT = {
         {
           "id": "lords-supper",
           "label": "The Lord’s Supper"
+        },
+        {
+          "id": "other-biblical",
+          "label": "Other Biblical Questions"
         }
       ]
     },

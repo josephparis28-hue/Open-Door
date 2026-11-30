@@ -32,14 +32,6 @@
     "category": "Biblical Questions",
     "topics": [
       {
-        "id": "salvation",
-        "label": "Salvation & Receiving Jesus Christ"
-      },
-      {
-        "id": "repentance",
-        "label": "Repentance & Faith"
-      },
-      {
         "id": "baptism",
         "label": "Water Baptism — Questions or Requests"
       },
@@ -54,6 +46,14 @@
       {
         "id": "deliverance",
         "label": "Deliverance"
+      },
+      {
+        "id": "salvation",
+        "label": "Salvation & Receiving Jesus Christ"
+      },
+      {
+        "id": "repentance",
+        "label": "Repentance & Faith"
       },
       {
         "id": "healing",
@@ -98,6 +98,10 @@
       {
         "id": "lords-supper",
         "label": "The Lord’s Supper"
+      },
+      {
+        "id": "other-biblical",
+        "label": "Other Biblical Questions"
       }
     ]
   },
