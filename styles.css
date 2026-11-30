@@ -4556,17 +4556,25 @@ html { scroll-padding-top: 96px; }
     color-mix(in srgb, var(--flow-end, var(--harmony-linen)) 75%, var(--harmony-teal)) calc(100% - var(--harmony-bridge) * .22),
     var(--flow-end, var(--harmony-linen)) 100%);
 }
-/* Homepage worship schedule continues the Kingdom atmosphere of the hero. */
+/* Continue the hero canvas through the schedule, then fade into linen. */
+#main > .cinematic-hero {
+  --flow-end: var(--flow-dark);
+  background: var(--flow-dark);
+}
 #main > .home-worship {
   background: #f8f4eb;
   padding-top: 0;
 }
 #main .home-worship > .service-times-section {
-  background: radial-gradient(ellipse at 50% 0%, #b89a551c, transparent 65%),
-    linear-gradient(180deg, #103438, #164c52);
+  background: linear-gradient(180deg,
+    var(--flow-dark) 0,
+    var(--flow-dark) calc(100% - var(--harmony-bridge)),
+    color-mix(in srgb, var(--flow-dark) 75%, #f8f4eb) calc(100% - var(--harmony-bridge) * .70),
+    color-mix(in srgb, var(--flow-dark) 25%, #f8f4eb) calc(100% - var(--harmony-bridge) * .22),
+    #f8f4eb 100%);
   color: #fffaf1;
-  padding-block: var(--flow-space);
-  border-bottom: 1px solid #b89a55;
+  padding-block: clamp(16px, 2.5vw, 32px) calc(var(--harmony-bridge) + 24px);
+  border: 0;
 }
 #main .home-worship .service-times-heading h2,
 #main .home-worship .service-times-heading p {
@@ -4591,7 +4599,7 @@ html { scroll-padding-top: 96px; }
   border-color: #b89a5580;
 }
 #main .home-worship .worship-links {
-  padding-top: clamp(24px, 4vw, 48px);
+  padding-top: 0;
 }
 #main > .kingdom-gallery {
   padding-block: calc(var(--harmony-bridge) + 34px);
