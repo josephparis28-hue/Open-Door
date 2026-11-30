@@ -32,6 +32,18 @@ const link = (page, label, cls = "", current = false) =>
   `<a class="${cls}" href="${page === "home" ? `${SITE_BASE}/` : `${SITE_BASE}/${page}/`}"${current ? ' aria-current="page"' : ""}>${label}</a>`;
 // Intrinsic dimensions reserve image space; CSS retains the approved frame.
 const PHOTO_DIMENSIONS = {
+  "set-1-throne-room-display.webp": [551, 429],
+  "set-1-living-word-display.webp": [549, 429],
+  "set-1-holy-spirit-display.webp": [562, 429],
+  "set-2-throne-room.webp": [512, 341],
+  "set-2-purpose.webp": [512, 341],
+  "set-2-spiritual-warfare.webp": [512, 341],
+  "set-2-kingdom-living.webp": [512, 341],
+  "set-2-holy-spirit.webp": [512, 341],
+  "set-2-living-word.webp": [512, 342],
+  "visit-kingdom-of-heaven.webp": [1672, 941],
+  "set-2-cross.webp": [512, 342],
+  "set-2-worship.webp": [512, 341],
   "pulpit.webp": [
     1350,
     1800
@@ -447,7 +459,7 @@ function kingdomGallery() {
 const FULL_BANNER_ART = {
   "set-1-living-word-scene.webp": "set-1-living-word-display.webp",
   "set-1-holy-spirit-scene.webp": "set-1-holy-spirit-display.webp",
-  "set-2-throne-room-scene.webp": "set-2-throne-room.webp",
+  "set-2-throne-room-scene.webp": "set-1-throne-room-display.webp",
   "set-2-holy-spirit-scene.webp": "set-2-holy-spirit.webp",
   "set-2-cross-scene.webp": "set-2-cross.webp",
 };
@@ -456,7 +468,7 @@ function kingdomBanner(slug, title, subtitle) {
   const file = FULL_BANNER_ART[slug] || slug;
   return `
     <section class="kingdom-banner reveal-on-scroll" aria-label="${title}">
-      <img src="${SITE_BASE}/assets/images/kingdom/${file}" alt="" loading="lazy" decoding="async">
+      <img src="${SITE_BASE}/assets/images/kingdom/${file}" alt="" ${photoDimensions(file)} loading="lazy" decoding="async">
       <div class="container kingdom-banner-content kingdom-glass">
         <p class="eyebrow">The Kingdom of Heaven</p>
         <h2>${title}</h2>
@@ -478,7 +490,7 @@ function kingdomPageArtwork(page) {
     if (!files.length) return "";
     return `<div class="kingdom-page-art" >
         ${files.map(([file, title, verse, alt = title]) => `<figure class="kingdom-page-art-frame">
-            <img src="${SITE_BASE}/assets/images/kingdom/${file}" alt="${alt}" loading="lazy" decoding="async">
+            <img src="${SITE_BASE}/assets/images/kingdom/${file}" alt="${escapeHtml(alt)}" ${photoDimensions(file)} loading="lazy" decoding="async">
             <figcaption><strong>${escapeHtml(title)}</strong><small>${bibleReferenceLinks(verse)}</small></figcaption>
         </figure>`).join("")}
     </div>`;
@@ -721,8 +733,22 @@ function leadershipProfiles() {
       <div class="container center-heading">${eyebrow("Serving one another in love")}<h2 id="leadership-team-title">Our Leadership Team</h2><p>Christ calls His people to serve one another and build up the body in love.</p></div>
       ${leaders.length ? `<div class="container leadership-directory">${Array.from(groups, ([group, people])=>`<section class="leadership-group"><h3>${escapeHtml(group)}</h3><div class="leadership-team-grid">${people.map(leadershipCard).join("")}</div></section>`).join("")}</div>` : `<div class="container narrow center-heading"><p>Contact the church to learn more about our leadership and ministries.</p>${link("ministries", "Explore Ministries", "inline-reading-link")}</div>`}
     </section>
-    <section class="section container narrow leadership-service" aria-labelledby="leadership-service-title">
-      <div class="center-heading">${eyebrow("Christ our example")}<h2 id="leadership-service-title">Called to Serve</h2><blockquote class="study-excerpt"><p>“For even the Son of man came not to be ministered unto, but to minister, and to give his life a ransom for many.”</p><cite>${bibleReferenceLinks("Mark 10:45")} · KJV</cite></blockquote><p>Jesus teaches servant leadership. Peter calls elders to care for God’s flock willingly and lead by example under Christ, the chief Shepherd (${bibleReferenceLinks("1 Peter 5:2–4")}).</p><p>For biblical questions, prayer or guidance, <a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=pastoral&amp;intent=request#contact-form-title">request pastoral guidance</a>.</p></div>
+    <section class="section scripture-foundation-section leadership-service" aria-labelledby="leadership-service-title">
+      <div class="container">
+        <div class="center-heading">
+          ${eyebrow(`Our Foundation Is Jesus Christ · ${bibleReferenceLinks("1 Corinthians 3:11")}`)}
+          <h2 id="leadership-service-title">Called to Serve</h2>
+          <p class="scripture-reference">${bibleReferenceLinks("Mark 10:45")}</p>
+          <p>Jesus teaches servant leadership. Peter calls elders to care for God’s flock willingly and lead by example under Christ, the chief Shepherd (${bibleReferenceLinks("1 Peter 5:2–4")}).</p>
+        </div>
+        <div class="scripture-foundation-grid leadership-reflection">
+          <article class="scripture-foundation-card">
+            <p class="scripture-reference">${bibleReferenceLinks("Mark 10:45")} · KJV</p>
+            <blockquote><p>“For even the Son of man came not to be ministered unto, but to minister, and to give his life a ransom for many.”</p></blockquote>
+          </article>
+        </div>
+        <p class="reflection-next">For biblical questions, prayer or guidance, <a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=pastoral&amp;intent=request#contact-form-title">request pastoral guidance</a>.</p>
+      </div>
     </section>
   `;
 }

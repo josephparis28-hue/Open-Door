@@ -9,7 +9,7 @@ Established November 1926 · 402 W Oklahoma St, Pampa, TX 79065
 
 This website was built to help people get to know Open Door Church and find a place to grow in their relationship with Jesus Christ. It brings together our history, what we believe, the Winner’s Mindset, service information, ministries, events, worship, giving, and ways to connect with the church.
 
-Modern Royal 4.6 — **Clean Architecture & Optimization** keeps the website centered on Jesus Christ and the Word of God. The public pages share a header and footer, with Leadership directly accessible from the main navigation. Wednesday is listed before Sunday without changing any service times.
+Modern Royal 4.7 — **Divine Harmony** keeps the website centered on Jesus Christ and the Word of God. The public pages share a header and footer, with Leadership directly accessible from the main navigation. Wednesday is listed before Sunday without changing any service times.
 
 The What We Believe page retains the Water Baptism and Receiving the Holy Spirit teachings. Baptism emphasizes the transfer from darkness into the Kingdom of Heaven through Jesus Christ, and the Holy Spirit teaching emphasizes being guided into all truth. Scripture references remain clickable and KJV quotations are distinguished from explanatory text. Request links prefill editable messages, topic and subject where applicable. Static contact forms prepare an email for the visitor to send, while direct sending requires the optional configured Cloudflare backend.
 

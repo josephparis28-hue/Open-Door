@@ -1729,8 +1729,8 @@ p {
 }
 
 .kingdom-art-grid {
-  
-  
+
+
   gap: 22px;
 }
 
@@ -2865,7 +2865,7 @@ body {
     height: 220px;
   }
   .kingdom-art-grid {
-    
+
     gap: 14px;
   }
   .kingdom-art-card strong {
@@ -4537,3 +4537,83 @@ html { scroll-padding-top: 96px; }
 #main .spiritual-teaching .teaching-card-verse { min-height: 9em; display: flex; flex-direction: column; justify-content: center; }
 @media (max-width: 1100px) { #main .kingdom-art-row { flex-direction: column; } #main .kingdom-art-pair { flex: none; } }
 @media (max-width: 520px) { #main .kingdom-art-pair { flex-direction: column; } #main .kingdom-art-card { flex: none; width: 100%; } #main .spiritual-teaching .scripture-foundation-card > p:first-of-type, #main .spiritual-teaching .teaching-card-verse { min-height: 0; } }
+
+/* Modern Royal 4.7 — Divine Harmony: shared component geometry and closing flow. */
+:root {
+  --royal-component-radius: 8px;
+  --royal-control-height: 48px;
+  --royal-control-padding: 9px 14px;
+}
+#main .button,
+#main .direction-options :is(.direction-link, .copy-address) {
+  min-height: var(--royal-control-height);
+  border-radius: var(--royal-component-radius);
+  text-align: center;
+}
+#main .direction-options :is(.direction-link, .copy-address) {
+  padding: var(--royal-control-padding);
+}
+#main .button:is(:hover, :focus-visible),
+#main .direction-options :is(.direction-link, .copy-address):is(:hover, :focus-visible) {
+  text-decoration: none;
+}
+#main .button:focus-visible,
+#main .direction-options :is(.direction-link, .copy-address):focus-visible {
+  outline-width: 3px;
+  outline-offset: 4px;
+}
+#main .giving-scripture-card,
+#main .upcoming-events-empty {
+  border: 1px solid var(--harmony-line);
+  border-radius: var(--royal-component-radius);
+  padding: var(--layout-card-pad);
+  box-shadow: none;
+  background: #fffaf1;
+}
+#main .giving-scripture-card {
+  display: flex;
+  flex-direction: column;
+}
+#main .giving-scripture-card .giving-reference {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+#main > .scripture-foundation-section:last-child {
+  --flow-end: var(--flow-dark);
+  padding-block: calc(var(--harmony-bridge) + 26px) var(--flow-space);
+}
+#main .scripture-foundation-section .scripture-foundation-card {
+  border-radius: var(--royal-component-radius);
+}
+#main .leadership-reflection {
+  --columns: 1;
+  max-width: 760px;
+  margin-inline: auto;
+}
+#main .leadership-service .center-heading p:not(.eyebrow, .scripture-reference) {
+  color: #fffaf1;
+}
+#main .leadership-service .center-heading .inline-reading-link {
+  color: #f0d69a;
+}
+#main .leadership-service .center-heading .inline-reading-link:is(:hover, :focus-visible) {
+  color: #fffaf1;
+}
+#main .kingdom-banner > img,
+#main .kingdom-page-art-frame img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+#main .kingdom-page-art-frame {
+  border-radius: var(--royal-component-radius);
+}
+#main .contact-forms-stacked {
+  gap: var(--flow-space);
+}
+#main .contact-forms-stacked > .form-section + .form-section {
+  margin-top: 0;
+}
+@media (max-width: 520px) {
+  #main .contact-forms-stacked { gap: var(--layout-gap); }
+}
