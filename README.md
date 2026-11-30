@@ -9,7 +9,7 @@ Established November 1926 · 402 W Oklahoma St, Pampa, TX 79065
 
 This website was built to help people get to know Open Door Church and find a place to grow in their relationship with Jesus Christ. It brings together our history, what we believe, the Winner’s Mindset, service information, ministries, events, worship, giving, and ways to connect with the church.
 
-Modern Royal 4.5 — **Clean Architecture** keeps the website centered on Jesus Christ and the Word of God. The public pages share a header and footer, with Leadership directly accessible from the main navigation. Wednesday is listed before Sunday without changing any service times.
+Modern Royal 4.7 — **Divine Harmony** keeps the website centered on Jesus Christ and the Word of God. The public pages share a header and footer, with Leadership directly accessible from the main navigation. Wednesday is listed before Sunday without changing any service times.
 
 The What We Believe page retains the Water Baptism and Receiving the Holy Spirit teachings. Baptism emphasizes the transfer from darkness into the Kingdom of Heaven through Jesus Christ, and the Holy Spirit teaching emphasizes being guided into all truth. Scripture references remain clickable and KJV quotations are distinguished from explanatory text. Request links prefill editable messages, topic and subject where applicable. Static contact forms prepare an email for the visitor to send, while direct sending requires the optional configured Cloudflare backend.
 
@@ -44,7 +44,7 @@ node build-seo.js
 python validate.py
 ```
 
-Generated pages carry versioned asset URLs. Rebuild after editing shared CSS, JavaScript or JSON so visitors receive the current files. The formatter is available for local inspection, but generated HTML should be rebuilt before publishing.
+Unused styles from retired layouts have been removed; shared component styles and reserved artwork are retained. Generated pages carry versioned asset URLs. Rebuild after editing shared CSS, JavaScript or JSON so visitors receive the current files. The formatter is available for local inspection, but generated HTML should be rebuilt before publishing.
 
 To see the website locally, use a local web server (for example VS Code Live Server). Don't open the HTML directly from the file explorer, because some browser features work differently from a file URL.
 
