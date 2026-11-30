@@ -2405,7 +2405,6 @@ a[aria-disabled="true"] {
 .kingdom-art-card img { height: auto; aspect-ratio: auto; object-fit: contain; transform: none !important; }
 /* END PORTABLE KINGDOM ARTWORK */
 
-/* Modern Royal 2.0: compact navigation and visitor-first homepage. */
 .primary-nav > a { font-size: .9rem; }
 .cinematic-hero { min-height: clamp(470px, 65vh, 690px); }
 .cinematic-hero-content { padding-block: 75px 95px; }
@@ -2445,7 +2444,6 @@ a[aria-disabled="true"] {
 }
 
 
-/* Modern Royal 2.1 — spacing, shared directions, and compact content groups. */
 :root {
   --section-space: clamp(36px, 5.5vw, 76px);
 }
@@ -2635,7 +2633,6 @@ h1, h2, h3 {
 }
 
 
-/* Modern Royal 3.0 — Kingdom Presence: shared design and Bold Royal frames. */
 :root {
   --container: 1240px;
   --surface: #fffaf1;
@@ -3344,7 +3341,6 @@ main img, .royal-art-dialog img {
 }
 
 
-/* Modern Royal 3.1 — Divine Presence — layered effects never cover images or words. */
 :root {
   --divine-gold: #f2cf73;
   --divine-ease: cubic-bezier(.22,.61,.36,1);
@@ -3434,21 +3430,15 @@ html.divine-paused .divine-float {
 html.divine-paused { scroll-behavior: auto !important; }
 @media (max-width: 760px) {
   .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: #103438; }
-  .divine-particle-layer span:nth-child(n+5) { display: none; }
   .divine-veil-layer { opacity: .65; }
-  .divine-in > .divine-particle-layer span { animation: none; }
   .cinematic-hero-light { animation: divine-entrance 900ms var(--divine-ease) both; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .divine-particle-layer { display: none; }
   .divine-veil-layer, .divine-float { animation: none !important; transform: none !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .01ms !important; }
 }
 
-/* Modern Royal 3.2 — Seamless Kingdom Flow.
-   A single palette, matched edge colors and masked, non-interactive lighting.
-   No picture dimensions, borders, or content geometry are changed. */
 :root {
   --flow-dark: #103438;
   --flow-linen: #fffaf1;
@@ -3614,8 +3604,6 @@ html.divine-paused .divine-veil-layer { animation: none !important; }
   .heritage-flow { --heritage-edge: 24px; }
 }
 
-/* Modern Royal 3.3 — Refined Simplicity.
-   Compact rhythm and shared light canvas; frame geometry stays unchanged. */
 :root {
   --refined-section-space: clamp(30px, 4.4vw, 60px);
   --refined-group-space: clamp(22px, 3vw, 40px);
@@ -3720,9 +3708,6 @@ html.divine-paused .divine-veil-layer { animation: none !important; }
   display: none;
 }
 
-/* Modern Royal 3.4 — Kingdom Harmony.
-   A shared atmosphere, intentional spacing, and readable editorial layouts.
-   Photo geometry and the approved full-containment frame rules stay intact. */
 :root {
   --harmony-bridge: clamp(64px, 7vw, 104px);
   --harmony-line: #b89a5566;
@@ -3804,9 +3789,6 @@ html.divine-paused .divine-veil-layer { animation: none !important; }
 }
 #main :is(.cinematic-hero, .kingdom-gallery, .home-foundation) > .divine-particle-layer span {
   box-shadow: 0 0 8px #f2cf7399;
-}
-#main .divine-in > .divine-particle-layer span {
-  animation: harmony-mote var(--mote-duration, 20s) ease-in-out var(--mote-delay, 0s) 1 both;
 }
 @keyframes harmony-mote {
   0%, 100% { opacity: .30; transform: translate(0, 0); }
@@ -3911,11 +3893,9 @@ html.divine-paused .divine-veil-layer { animation: none !important; }
   #main .home-foundation .scripture-foundation-section { padding-bottom: 36px; }
   #main :is(.home-mission, .harmony-mission) .mission-card { padding: 12px 16px; }
   #main .contact-forms-stacked { width: calc(100% - 32px); }
-  #main .divine-in > .divine-particle-layer span { animation: none; }
 }
 html.divine-paused #main .divine-particle-layer span { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  #main .divine-particle-layer { display: none; }
   #main .divine-in > .divine-particle-layer span { animation: none; }
 }
 
@@ -3983,7 +3963,6 @@ html.divine-paused #main .divine-particle-layer span { animation: none !importan
   }
 }
 
-/* Modern Royal 3.5 — Kingdom Excellence: shared interaction and form safety. */
 .church-form-fields {
   min-width: 0;
   margin: 0;
@@ -4014,7 +3993,6 @@ html.divine-paused #main .divine-particle-layer span { animation: none !importan
   }
 }
 
-/* Modern Royal 3.6 — Kingdom Stewardship: leadership profiles. */
 .leadership-role { color: var(--moran-brown, #82583f); font-weight: 700; }
 .leadership-feature .leadership-portrait { margin: 0; width: 100%; max-width: 440px; justify-self: center; }
 .leadership-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
@@ -4029,11 +4007,8 @@ html.divine-paused #main .divine-particle-layer span { animation: none !importan
 .leadership-journey-grid article { border-top: 1px solid #b89a55; padding-top: 18px; }
 @media (max-width: 760px) { .leadership-feature .leadership-portrait img { height: 320px; } }
 
-/* Modern Royal 3.8 — Kingdom Intelligence: seven biblical themes */
-@media (max-width: 600px) {
-}
 
-/* Modern Royal 3.8.2 — Baptism and Holy Spirit teaching */
+
 #main .spiritual-teaching .teaching-verse {
   max-width: 76ch;
   margin: 28px auto;
@@ -4048,9 +4023,8 @@ html.divine-paused #main .divine-particle-layer span { animation: none !importan
 #main .spiritual-teaching .scripture-foundation-card { scroll-margin-top: 130px; overflow-wrap: anywhere; }
 #main .spiritual-teaching .teaching-references { font-size: .9rem; line-height: 1.6; }
 #main :is(#spiritual-journey-title,#contact-form-title,#prayer-form-title,#baptism-holy-spirit) { scroll-margin-top: 130px; }
-@media (max-width: 600px) {  }
 
-/* Modern Royal 3.8.3: eight artworks in balanced, responsive rows. */
+
 @media (min-width: 1080px) {
   .kingdom-art-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -4062,7 +4036,6 @@ html.divine-paused #main .divine-particle-layer span { animation: none !importan
   }
 }
 
-/* Modern Royal 3.9: shared motion and Scripture studies. */
 :root {
   --od-interaction: 200ms;
   --od-menu: 220ms;
@@ -4075,7 +4048,7 @@ html.divine-paused #main .divine-particle-layer span { animation: none !importan
 .kingdom-art-card figcaption p { font-size: .9rem; margin: .5rem 0; }
 .kingdom-art-card figcaption .text-link { color: inherit; text-decoration: underline; }
 [hidden] { display: none !important; }
-@media (max-width: 700px) {  }
+
 html.divine-paused *, html.divine-paused *::before, html.divine-paused *::after {
   animation: none !important;
   transition: none !important;
@@ -4089,8 +4062,6 @@ html.divine-paused .reveal-on-scroll { opacity: 1 !important; transform: none !i
   .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
 }
 
-/* Modern Royal 4.0 — The Revelation of Christ.
-   Shared layout rhythm and accessible action hierarchy. */
 :root {
   --royal-space: clamp(2.5rem, 5.5vw, 5.25rem);
   --royal-gap: clamp(1rem, 2.5vw, 2rem);
@@ -4164,7 +4135,6 @@ html.divine-paused .reveal-on-scroll { opacity: 1 !important; transform: none !i
 html.divine-paused #main .button, html.divine-paused .primary-nav a { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { #main .button, .primary-nav a { transition: none !important; } }
 
-/* Modern Royal 4.1: Scripture excerpts and flexible leadership directory. */
 .study-excerpt, .foundation-verse { border-left: 3px solid #b89a55; background: rgba(184,154,85,.09); margin: 1.2rem 0; padding: 1rem 1.3rem; font-family: Georgia,serif; line-height: 1.65; }
 .study-excerpt p { margin: 0 0 .6rem; }
 .study-excerpt cite,.foundation-verse cite { display: block; font: 700 .82rem/1.5 Lato,Arial,sans-serif; margin-top: .6rem; }
@@ -4186,8 +4156,6 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
 .leadership-service-grid .feature-card .button { margin-top:auto; }
 @media(max-width:540px){.leader-no-photo,.leadership-member .leadership-portrait img{height:220px}.leader-card-copy{padding:1rem}.study-excerpt,.foundation-verse{padding:.8rem 1rem}}
 
-/* Modern Royal 4.1.1 — Proportional layout and alignment.
-   Shared gutters and card widths keep the approved artwork and wording intact. */
 :root {
   --layout-gutter: clamp(16px, 3vw, 32px);
   --layout-gap: clamp(16px, 2.2vw, 28px);
@@ -4263,7 +4231,6 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
 #main .contact-forms-stacked { width: min(calc(100% - 2 * var(--layout-gutter)), 880px); }
 #main .contact-grid { gap: var(--layout-gap); align-items: stretch; }
 #main .contact-grid > * { min-width: 0; overflow-wrap: anywhere; }
-.site-footer .footer-grid > * { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 1050px) {
   #main :is(.home-study-grid,.journey-practice-grid,.scripture-foundation-grid,.feature-grid,.giving-scripture-grid,.photo-grid,.timeline-grid,.leadership-team-grid,.leadership-journey-grid,.upcoming-events-grid) { --columns: 2; }
   #main :is(.mission-grid,.belief-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -4285,17 +4252,11 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
   #main .church-form { padding: 16px; }
 }
 
-/* Modern Royal 4.1.2 — balanced reading and question actions. */
 #main .bible-reading { margin: 1.25rem auto; max-width: 48rem; }
 #main .spiritual-teaching .scripture-foundation-grid > .scripture-foundation-card { display: flex; flex-direction: column; }
 #main .spiritual-teaching .scripture-foundation-grid > .scripture-foundation-card > .question-button { align-self: stretch; margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 48px; }
 
 
-
-@media (max-width: 600px) {
-}
-
-/* Modern Royal 4.2 — quiet, connected reading and proportionate layout. */
 :root {
   --container: 1200px;
   --layout-gap: clamp(16px, 2vw, 24px);
@@ -4336,7 +4297,6 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
   #main .worship-preview .slide-stage figcaption { max-width: 100%; overflow-wrap: anywhere; }
 }
 
-/* Modern Royal 4.3 — One continuous, Scripture-centered reading experience. */
 :root {
   --flow-reading: 760px;
   --flow-space: clamp(40px, 5vw, 72px);
@@ -4403,7 +4363,6 @@ html.divine-paused #main .divine-particle-layer span { animation: none !importan
   #main .divine-particle-layer { display: none; }
 }
 
-/* Modern Royal 4.4 — calm, consistent reading rhythm and simple navigation. */
 :root {
   --flow-space: clamp(48px, 6vw, 88px);
   --quiet-section-space: var(--flow-space);
@@ -4531,17 +4490,13 @@ html.divine-paused #main .divine-particle-layer span { animation: none !importan
 
 }
 
-/* Modern Royal 4.4.4 — small reading and interaction refinements. */
 
 
 
 .site-footer .footer-links a[aria-current="page"] { text-decoration-thickness: 2px; color: #f0d69a; }
-@media (max-width: 520px) {
-
-}
 
 
-/* Modern Royal 4.4.5 — consistent reading flow and contextual navigation. */
+
 /* The sticky header already reserves scroll padding; avoid counting it twice. */
 html { scroll-padding-top: 96px; }
 #main [id], #main :is(#spiritual-journey-title,#contact-form-title,#prayer-form-title,#baptism-holy-spirit,#service-times-title),
@@ -4567,8 +4522,6 @@ html { scroll-padding-top: 96px; }
   .site-footer .footer-grid > nav:last-child :is(h3,.church-email) { grid-column: 1 / -1; }
 }
 
-/* Modern Royal 4.4.6 — quiet illumination and readable transitions.
-   Keep the same artwork, Scripture and shared motion system. */
 :root {
   --divine-frame: 0 0 0 1px #82583f99, 0 0 0 2px #b89a551c,
     0 0 10px #f2cf731c, 0 6px 16px #082b3033;
@@ -4622,7 +4575,6 @@ html { scroll-padding-top: 96px; }
 }
 
 
-/* Modern Royal 4.4.8 — two teaching cards and complete artwork. */
 #main .spiritual-teaching .scripture-foundation-grid {
   --columns: 2;
   max-width: 1000px;
@@ -4680,7 +4632,6 @@ html { scroll-padding-top: 96px; }
   #main .spiritual-teaching .scripture-foundation-grid { --columns: 1; }
 }
 
-/* Modern Royal 4.4.9 — shared alignment and uncropped natural artwork. */
 .site-header .header-inner, .site-footer .footer-grid { width: min(100% - 40px, var(--container, 1200px)); margin-inline: auto; }
 .site-header .primary-nav { justify-content: center; }
 #main .intro-scripture, #main .page-intro, #main .center-heading { text-align: center; }

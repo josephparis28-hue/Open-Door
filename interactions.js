@@ -396,8 +396,6 @@ function route() {
   initArtworkViewer();
   initCopyAddress();
   initializeChurchForms();
-  document.title =
-    document.querySelector("title")?.textContent || "Open Door Church";
   const menu = document.querySelector(".menu-toggle");
   document.documentElement.classList.add("navigation-ready");
   menu.addEventListener("click", () => {

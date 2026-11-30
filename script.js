@@ -126,11 +126,11 @@ function upcomingEventsSection({ showAllLink = true } = {}) {
               .map(
                 (event) => `
               <article class="upcoming-event-card">
-                <p class="upcoming-event-date">${escapeScheduleText(event.date)}</p>
-                <h3>${escapeScheduleText(event.title)}</h3>
-                ${event.time ? `<p><strong>Time:</strong> ${escapeScheduleText(event.time)}</p>` : ""}
-                ${event.location ? `<p><strong>Location:</strong> ${escapeScheduleText(event.location)}</p>` : ""}
-                ${event.description ? `<p>${escapeScheduleText(event.description)}</p>` : ""}
+                <p class="upcoming-event-date">${escapeHtml(event.date)}</p>
+                <h3>${escapeHtml(event.title)}</h3>
+                ${event.time ? `<p><strong>Time:</strong> ${escapeHtml(event.time)}</p>` : ""}
+                ${event.location ? `<p><strong>Location:</strong> ${escapeHtml(event.location)}</p>` : ""}
+                ${event.description ? `<p>${escapeHtml(event.description)}</p>` : ""}
               </article>
             `,
               )
@@ -151,20 +151,6 @@ function upcomingEventsSection({ showAllLink = true } = {}) {
       </div>
     </section>
   `;
-}
-
-function escapeScheduleText(value) {
-  return String(value).replace(
-    /[&<>"']/g,
-    (character) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      })[character],
-  );
 }
 
 function groupedServices() {
@@ -188,12 +174,12 @@ function serviceTimesSection() {
         <div class="service-times-grid">
           ${groupedServices().map(([day, services]) => `
             <article class="service-time-card">
-              <h3 class="service-time-day">${escapeScheduleText(day)}</h3>
+              <h3 class="service-time-day">${escapeHtml(day)}</h3>
               <dl class="service-time-list">
                 ${services.map(service => `
                   <div class="service-time-entry">
-                    <dt>${escapeScheduleText(service.name)}</dt>
-                    <dd class="service-time-value">${service.time ? escapeScheduleText(service.time) : "Time to be announced"}</dd>
+                    <dt>${escapeHtml(service.name)}</dt>
+                    <dd class="service-time-value">${service.time ? escapeHtml(service.time) : "Time to be announced"}</dd>
                   </div>
                 `).join("")}
               </dl>
@@ -504,77 +490,66 @@ const PAGE_FOCUS = {
     "Christ in You, the Hope of Glory",
     "Colossians 1:24–29",
     "Paul describes the mystery now revealed among the Gentiles: Christ in you, the hope of glory. His aim is to present every person mature in Christ.",
-    "mystery",
     "deep-things"
   ],
   "about": [
     "Declaring the Works of the Lord",
     "Psalm 78:4–7",
     "The psalm calls God’s people to pass His works to the next generation so they may set their hope in Him.",
-    "abiding",
     "history"
   ],
   "leadership": [
     "Shepherding the Flock of God",
     "1 Peter 5:2–4",
     "Peter calls elders to shepherd willingly and lead by example under Christ, the chief Shepherd.",
-    "fruit",
     "pastoral"
   ],
   "beliefs": [
     "Established in the Truth",
     "Colossians 2:2–3",
     "Paul points to Christ as the One in whom the treasures of wisdom and knowledge are hidden.",
-    "jesus-christ",
     "biblical-understanding"
   ],
   "vision": [
     "Filled With the Knowledge of His Will",
     "Colossians 1:9–10",
     "Paul prays for spiritual wisdom that leads to a worthy walk and fruitful service.",
-    "renewing",
     "gods-will"
   ],
   "ministries": [
     "For the Edifying of the Body of Christ",
     "Ephesians 4:11–16",
     "Christ gives ministries to equip the saints and build up the body toward maturity in love.",
-    "gifts",
     "ministry"
   ],
   "events": [
     "Continuing in Fellowship, the Word and Prayer",
     "Acts 2:42",
     "The early believers devoted themselves to the apostles’ teaching, fellowship, breaking bread and prayer.",
-    "abiding",
     "events"
   ],
   "sermons": [
     "Hearing the Word and Bringing Forth Fruit",
     "Matthew 13:11–23",
     "In the parable of the sower, Jesus describes different responses to the word of the kingdom. The good ground represents hearing, understanding and bearing fruit.",
-    "mystery",
     "biblical-understanding"
   ],
   "visit": [
     "Receiving One Another in Christ",
     "Romans 15:7",
     "Paul calls believers to receive one another as Christ received them, to the glory of God.",
-    "abiding",
     "first-visit"
   ],
   "giving": [
     "Honour the Lord With Thy Substance",
     "Proverbs 3:9–10, 2 Corinthians 9:7–8",
     "Proverbs calls God’s people to honour Him with their substance, and Paul encourages willing generosity, not giving under pressure or for guaranteed gain.",
-    "fruit",
     "giving"
   ],
   "contact": [
     "Bearing One Another’s Burdens",
     "Galatians 6:1–2, James 1:5",
     "Paul urges believers to restore others gently and bear one another’s burdens, and James encourages those facing trials to ask God for wisdom.",
-    "discernment",
     "general"
   ]
 };
@@ -645,7 +620,7 @@ function scriptureSection(page) {
             )
             .join("")}
         </div>
-        <p class="reflection-next">${NEXT_READING[page] ? `${NEXT_READING[page][2]} ${link(NEXT_READING[page][0], NEXT_READING[page][1], "inline-reading-link")}.` : ""} ${page !== "contact" ? `For guidance, <a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=${focus[4]}#contact-form-title">ask the church a question</a>.` : ""}</p>
+        <p class="reflection-next">${NEXT_READING[page] ? `${NEXT_READING[page][2]} ${link(NEXT_READING[page][0], NEXT_READING[page][1], "inline-reading-link")}.` : ""} ${page !== "contact" ? `For guidance, <a class="inline-reading-link" href="${SITE_BASE}/contact/?topic=${focus[3]}#contact-form-title">ask the church a question</a>.` : ""}</p>
       </div>
     </section>
   `;
@@ -761,18 +736,13 @@ function editableIntro(page) {
   const copy = SITE_CONTENT.PAGE_COPY[page];
   const focus = PAGE_FOCUS[page];
   const sections = {
-    about: [["Our history", "history-story"], ["Scripture & reflection", "scripture-about-title"]],
-    leadership: [["Our leadership", "pastor-story-title"], ["Biblical leadership", "leadership-service-title"]],
     beliefs: [["What we believe", "belief-statements"], ["Water Baptism", "water-baptism"], ["Receiving the Holy Spirit", "receiving-the-holy-spirit"]],
     vision: [["Our mission", "mission-scripture-title"], ["Scripture & reflection", "scripture-vision-title"]],
-    ministries: [["Ways to connect", "ministries-overview"], ["Spiritual gifts & service", "scripture-ministries-title"]],
-    events: [["Upcoming events", "upcoming-events-title"], ["Fellowship", "scripture-events-title"]],
-    sermons: [["Watch services", "sermons-media"], ["Scripture & reflection", "scripture-sermons-title"]],
     visit: [["Service times", "service-times-title"], ["What to expect", "visit-steps-title"], ["First visit questions", "faq-title"], ["Plan a visit", "visit-form-title"]],
     giving: [["Biblical giving", "giving-heading"], ["Online giving", "tithely-heading"]],
     contact: [["Ask a question", "contact-form-title"], ["Request prayer", "prayer-form-title"]],
   }[page] || [];
-  return `<div class="page-intro container royal-intro">${eyebrow(escapeHtml(copy.eyebrow))}<h1>${escapeHtml(copy.heading)}</h1><p class="lead">${escapeHtml(copy.description)}</p>${focus ? `<p class="intro-scripture">${bibleReferenceLinks(focus[1])}</p>` : `<p class="intro-scripture">${bibleReferenceLinks("1 Corinthians 2:10–16")}</p>`}${sections.length && ["contact","visit","beliefs","vision","giving"].includes(page) ? `<nav class="page-jump-links" aria-label="On this page">${sections.map(([label,id])=>`<a class="inline-reading-link" href="#${id}">${label}</a>`).join("")}</nav>` : ""}</div>`;
+  return `<div class="page-intro container royal-intro">${eyebrow(escapeHtml(copy.eyebrow))}<h1>${escapeHtml(copy.heading)}</h1><p class="lead">${escapeHtml(copy.description)}</p>${focus ? `<p class="intro-scripture">${bibleReferenceLinks(focus[1])}</p>` : `<p class="intro-scripture">${bibleReferenceLinks("1 Corinthians 2:10–16")}</p>`}${sections.length ? `<nav class="page-jump-links" aria-label="On this page">${sections.map(([label,id])=>`<a class="inline-reading-link" href="#${id}">${label}</a>`).join("")}</nav>` : ""}</div>`;
 }
 
 function spiritualTeaching() {
