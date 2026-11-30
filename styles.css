@@ -5,8 +5,6 @@
   --moran-brown: #82583f;
   --warm-linen: #eee6d9;
   --antique-brass: #b89a55;
-  --page: #eee6d9;
-  --surface: #fffcf7;
   --muted: #e3e9e5;
   --ink: #173d41;
   --subtle: #405b5d;
@@ -17,8 +15,6 @@
   --light: #fffcf7;
   --font-heading: "Cinzel", Georgia, serif;
   --font-body: "Lato", Arial, sans-serif;
-  --container: 1200px;
-  --radius: 4px;
 }
 *,
 *::before,
@@ -34,7 +30,6 @@ body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 17px;
   line-height: 1.7;
 }
 img {
@@ -112,7 +107,6 @@ p {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   position: sticky;
-  top: 0;
   z-index: 30;
 }
 .header-inner {
@@ -240,7 +234,6 @@ p {
 }
 .section-photo img {
   height: 460px;
-  object-fit: contain;
 }
 .section-copy p {
   max-width: 550px;
@@ -347,7 +340,6 @@ p {
 }
 .photo-grid img {
   height: 280px;
-  object-fit: contain;
 }
 .photo-grid figcaption {
   padding: 13px 15px;
@@ -631,9 +623,6 @@ p {
 }
 
 /* 2026 elevated design: editorial rhythm, visitor pathways and centennial storytelling */
-:root {
-  --shadow-soft: 0 22px 60px rgba(15, 55, 60, 0.1);
-}
 .site-header {
   top: 0;
 }
@@ -824,9 +813,6 @@ p {
   z-index: 1;
 }
 .church-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
   object-position: center 25%;
   display: block;
 }
@@ -917,14 +903,12 @@ p {
   color: #fff;
   display: flex;
   align-items: center;
-  isolation: isolate;
   overflow: hidden;
 }
 .cinematic-hero-photo {
   position: absolute;
   inset: 0;
   background-image: url("assets/images/worship-hero.webp");
-  background-size: cover;
   background-position: center 37%;
   z-index: -2;
   transform: scale(1.015);
@@ -941,7 +925,6 @@ p {
       rgba(11, 45, 47, 0.3) 100%
     ),
     linear-gradient(0deg, rgba(8, 38, 41, 0.65), transparent 35%);
-  z-index: -1;
 }
 .cinematic-hero-content {
   padding-block: 115px 125px;
@@ -1137,9 +1120,6 @@ p {
 
 .cinematic-hero-light {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
   background: radial-gradient(
     ellipse at 70% 35%,
     rgba(239, 194, 107, 0.18),
@@ -1198,9 +1178,7 @@ p {
 }
 
 .kingdom-art-card img {
-  width: 100%;
   aspect-ratio: 1.2;
-  object-fit: contain;
   transition: transform 700ms ease;
 }
 
@@ -1641,9 +1619,6 @@ a[aria-disabled="true"] {
 }
 
 /* Upcoming events: homepage and events page */
-.upcoming-events-section {
-  background: #eee6d9;
-}
 .upcoming-events-header {
   display: flex;
   align-items: end;
@@ -1773,14 +1748,14 @@ a[aria-disabled="true"] {
 }
 .kingdom-page-art-frame strong { display: block; font-family: Cinzel, serif; font-size: clamp(1.2rem, 3vw, 1.8rem); }
 .kingdom-page-art-frame small { display: block; color: #e6ca85; font-size: 1rem; }
-.kingdom-art-card img { height: auto; aspect-ratio: auto; object-fit: contain; transform: none !important; }
+.kingdom-art-card img { aspect-ratio: auto; transform: none !important; }
 /* END PORTABLE KINGDOM ARTWORK */
 
 .primary-nav > a { font-size: .9rem; }
 .cinematic-hero { min-height: clamp(470px, 65vh, 690px); }
 .cinematic-hero-content { padding-block: 75px 95px; }
 .cinematic-hero h1 { font-size: clamp(2.8rem, 5vw, 5.4rem); max-width: 720px; }
-.cinematic-hero-photo { background-size: cover; background-position: center; }
+.cinematic-hero-photo { background-size: cover; }
 .cinematic-hero-shade { background: linear-gradient(90deg, #082b30f5 0%, #082b30e0 38%, #082b3050 75%, #082b3020 100%); }
 .kingdom-heading { margin-inline: auto; text-align: center; }
 .art-expand { display: block; cursor: zoom-in; }
@@ -1799,13 +1774,8 @@ a[aria-disabled="true"] {
   .cinematic-hero-content { padding-block: 65px 85px; }
   .cinematic-hero-shade { background: #082b30c9; }
 }
-
-:root {
-  --section-space: clamp(36px, 5.5vw, 76px);
-}
 body {
   font-size: clamp(16px, 1.15vw, 17px);
-  line-height: 1.65;
 }
 h1, h2, h3 {
   letter-spacing: -0.015em;
@@ -1929,10 +1899,8 @@ h1, h2, h3 {
 }
 
 :root {
-  --container: 1240px;
   --surface: #fffaf1;
-  --page: #eee6d9;
-  --section-space: clamp(40px,5vw,76px);
+  --page: var(--warm-linen);
   --radius: 5px;
 }
 body {
@@ -1974,11 +1942,7 @@ body {
   inset: auto;
   grid-column: 2;
   grid-row: 1;
-  align-self: center;
-  aspect-ratio: 512/328;
-  background-size: contain;
   background-repeat: no-repeat;
-  background-position: center;
   transform: none;
   animation: none;
   z-index: 0;
@@ -2109,10 +2073,6 @@ body {
     gap: 8px;
     letter-spacing: .12em;
   }
-  .kingdom-art-grid {
-
-    gap: 14px;
-  }
   .kingdom-art-card strong {
     font-size: .9rem;
   }
@@ -2139,8 +2099,6 @@ body {
 }
 .cinematic-hero-photo {
   aspect-ratio: 512/328;
-  background-size: contain;
-  background-position: center;
   align-self: center;
 }
 .kingdom-art-card img,.section-photo img,.photo-grid img{
@@ -2192,7 +2150,6 @@ body {
   background: conic-gradient(from 154deg at 75% -15%,transparent 0deg,#f2cf7315 12deg,transparent 21deg,#fff8d922 32deg,transparent 44deg,#f2cf731b 55deg,transparent 72deg,transparent 360deg);
   opacity: 1;
   inset: 0;
-  z-index: -1;
 }
 .kingdom-gallery{
   position: relative;
@@ -2214,10 +2171,6 @@ body {
 }
 
 /* Divine transitions: only decorative lighting moves; text stays readable. */
-:root {
-  --presence-duration: 800ms;
-  --presence-ease: cubic-bezier(.2, .65, .3, 1);
-}
 .cinematic-hero-photo {
   outline: 0;
   aspect-ratio: 512 / 328;
@@ -2245,7 +2198,6 @@ body {
   background: #103438;
 }
 .church-slide img {
-  object-fit: contain;
   background: #103438;
 }
 .kingdom-art-card img, .kingdom-page-art-frame img, .kingdom-banner > img {
@@ -2358,10 +2310,6 @@ main img, .royal-art-dialog img {
   --divine-ease: cubic-bezier(.22,.61,.36,1);
   /* Layered edge: thin antique-brass keyline, warm halo, natural depth.
      Shadows are external and never alter the image or frame geometry. */
-  --divine-frame: 0 0 0 1px #82583f99, 0 0 0 3px #b89a5524,
-    0 0 14px #f2cf7333, 0 7px 18px #082b3033;
-  --divine-frame-active: 0 0 0 1px #82583fcc, 0 0 0 3px #b89a5540,
-    0 0 19px #f2cf7355, 0 9px 22px #082b3040;
 }
 .site-header {
   background: #0c343af0;
@@ -2441,7 +2389,7 @@ html.divine-paused { scroll-behavior: auto !important; }
   .cinematic-hero-light { animation: divine-entrance 900ms var(--divine-ease) both; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .divine-veil-layer, .divine-float { animation: none !important; transform: none !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .01ms !important; }
 }
@@ -2449,7 +2397,6 @@ html.divine-paused { scroll-behavior: auto !important; }
 :root {
   --flow-dark: #103438;
   --flow-linen: #fffaf1;
-  --flow-edge: 24px;
   --flow-light: #f2cf73;
 }
 #main { background: var(--flow-linen); }
@@ -2540,7 +2487,6 @@ html.divine-paused { scroll-behavior: auto !important; }
 html.divine-paused .divine-particle-layer span,
 html.divine-paused .divine-veil-layer { animation: none !important; }
 @media (max-width: 760px) {
-  :root { --flow-edge: 18px; }
   .divine-particle-layer span:nth-child(n+5) { display: none; }
   .divine-in > .divine-particle-layer span { animation: none; }
 }
@@ -3013,8 +2959,6 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
 
 :root {
   --layout-gutter: clamp(16px, 3vw, 32px);
-  --layout-gap: clamp(16px, 2.2vw, 28px);
-  --layout-card-pad: clamp(16px, 2vw, 26px);
 }
 .container{
   width: min(calc(100% - 2 * var(--layout-gutter)), var(--container));
@@ -3031,7 +2975,7 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
 #main .actions > .button { flex: 0 1 auto; min-width: min(10rem, 100%); }
 #main .home-connect .actions { justify-content: flex-end; }
 #main .kingdom-art-grid { gap: var(--layout-gap); align-items: stretch; }
-#main .kingdom-art-card { display: flex; flex-direction: column; min-width: 0; }
+#main .kingdom-art-card { display: flex; flex-direction: column; }
 #main .kingdom-art-card figcaption { display: flex; flex: 1; flex-direction: column; padding: var(--layout-card-pad); gap: 6px; }
 #main .kingdom-art-card figcaption .text-link { margin-top: auto; padding-top: 8px; align-self: flex-start; }
 /* A centered final row preserves card width, rather than stretching a lone card. */
@@ -3092,9 +3036,6 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
 
 :root {
   --container: 1200px;
-  --layout-gap: clamp(16px, 2vw, 24px);
-  --layout-card-pad: clamp(16px, 2vw, 24px);
-  --quiet-section-space: clamp(40px, 5vw, 72px);
 }
 #main > .section, #main > .home-flow-group { padding-block: var(--quiet-section-space); }
 #main .inline-reading-link { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
@@ -3107,7 +3048,7 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
 #main .home-life .split-section { padding-block: 0; }
 #main .home-life .upcoming-events-section { padding-block: 40px 0; }
 #main .kingdom-art-card { background: transparent; border: 0; box-shadow: none; overflow: visible; }
-#main .kingdom-art-card figcaption { align-items: center; text-align: center; background: transparent; padding: 16px 8px 8px; }
+#main .kingdom-art-card figcaption { background: transparent; padding: 16px 8px 8px; }
 #main .kingdom-art-card figcaption strong, #main .kingdom-art-card figcaption small, #main .kingdom-art-card figcaption p { width: 100%; text-align: center; margin-inline: auto; }
 #main .kingdom-art-card figcaption .text-link { align-self: center; text-align: center; }
 #main .kingdom-art-card figcaption small { font-size: .85rem; }
@@ -3128,10 +3069,6 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
   #main .worship-preview .slide-stage { aspect-ratio: 4 / 3; min-height: 0; }
   #main .worship-preview .slide-toolbar { flex-wrap: wrap; }
   #main .worship-preview .slide-stage figcaption { max-width: 100%; overflow-wrap: anywhere; }
-}
-
-:root {
-  --flow-space: clamp(40px, 5vw, 72px);
 }
 /* The same gentle decorative field is available across all public pages.
    It never conceals text, changes layout, or captures input. */
@@ -3166,7 +3103,6 @@ html.divine-paused #main .button, html.divine-paused .primary-nav a { transition
 #main .study-question { margin-block: 16px; }
 
 #main .page-jump-links a { background: transparent; border: 0; box-shadow: none; padding: 4px 8px; min-height: 0; }
-#main .kingdom-art-card figcaption { align-items: center; text-align: center; }
 .site-header .primary-nav { gap: 6px 16px; }
 .site-header .primary-nav > a { padding-inline: 4px; }
 .site-header .primary-nav > a[aria-current="page"] { border-bottom-color: #b89a55; }
@@ -3321,7 +3257,7 @@ html { scroll-padding-top: 96px; }
 #main .page-jump-links a { min-height: 40px; padding: 8px 6px; text-decoration: underline; text-align: center; }
 #main .page-jump-links a:is(:hover,:focus-visible) { background: transparent; color: #164c52; text-decoration-thickness: 2px; }
 
-#main .kingdom-art-card figcaption { width: 100%; align-items: center; justify-content: flex-start; }
+#main .kingdom-art-card figcaption { align-items: center; justify-content: flex-start; }
 #main .kingdom-page-art-frame figcaption { text-align: center; }
 .site-footer .footer-links a { display: inline-flex; align-items: center; min-height: 28px; }
 @media (max-width: 600px) {
@@ -3460,13 +3396,11 @@ html { scroll-padding-top: 96px; }
 }
 #main .kingdom-art-card .art-expand img {
   display: block;
-  width: 100%;
   height: 100%;
   min-width: 0;
   min-height: 0;
   max-width: 100%;
   max-height: 100%;
-  object-fit: contain;
   object-position: center;
 }
 #main .cinematic-hero-photo {
@@ -3493,8 +3427,8 @@ html { scroll-padding-top: 96px; }
 #main .intro-scripture, #main .page-intro, #main .center-heading { text-align: center; }
 #main .kingdom-art-grid { align-items: start; }
 #main .kingdom-art-card { align-items: center; }
-#main .kingdom-art-card .art-expand { display: block; width: 100%; background: transparent; }
-#main .kingdom-art-card .art-expand img { width: 100%; height: auto; max-height: none; aspect-ratio: auto; object-fit: contain; }
+#main .kingdom-art-card .art-expand { display: block; background: transparent; }
+#main .kingdom-art-card .art-expand img { max-height: none; aspect-ratio: auto; object-fit: contain; }
 #main .kingdom-art-card figcaption { width: 100%; text-align: center; }
 #main .spiritual-teaching .scripture-foundation-card { display: flex; flex-direction: column; text-align: left; }
 #main .spiritual-teaching .scripture-foundation-card h3, #main .spiritual-teaching .scripture-foundation-card > p:first-of-type, #main .spiritual-teaching .teaching-references, #main .teaching-card-verse, #main .spiritual-teaching .study-question { text-align: center; }
