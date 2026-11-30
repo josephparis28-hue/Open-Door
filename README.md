@@ -44,7 +44,7 @@ node build-seo.js
 python validate.py
 ```
 
-Generated pages carry versioned asset URLs. Rebuild after editing shared CSS, JavaScript or JSON so visitors receive the current files. The formatter is available for local inspection, but generated HTML should be rebuilt before publishing.
+Unused styles from retired layouts have been removed; shared component styles and reserved artwork are retained. Generated pages carry versioned asset URLs. Rebuild after editing shared CSS, JavaScript or JSON so visitors receive the current files. The formatter is available for local inspection, but generated HTML should be rebuilt before publishing.
 
 To see the website locally, use a local web server (for example VS Code Live Server). Don't open the HTML directly from the file explorer, because some browser features work differently from a file URL.
 
