@@ -297,7 +297,7 @@ function churchForm(type) {
   };
   const configuration = configurations[type];
   const isPrayer = type === "prayer";
-  const nameField = isPrayer ? "Your name (optional)" : "Your name (required)";
+  const nameField = isPrayer ? "Your name" : "Your name (required)";
   const required = isPrayer ? "" : "required";
 
   return `
@@ -323,8 +323,8 @@ function churchForm(type) {
             </div>
           </div>
           <div class="form-field">
-            <label for="${type}-method">Preferred contact method (optional)</label><select id="${type}-method" name="method"><option value="email">Email</option><option value="phone">Phone</option><option value="either">Either</option></select>
-            <label for="${type}-phone">Phone number (optional)</label>
+            <label for="${type}-method">Preferred contact method</label><select id="${type}-method" name="method"><option value="email">Email</option><option value="phone">Phone</option><option value="either">Either</option></select>
+            <label for="${type}-phone">Phone number</label>
             <input id="${type}-phone" name="phone" type="tel" maxlength="30" autocomplete="tel">
           </div>
           ${
@@ -358,18 +358,18 @@ function churchForm(type) {
               ? `
             <div class="form-row visit-extra" ${type === "contact" ? "hidden" : ""}>
               <div class="form-field">
-                <label for="${type}-date">Planned visit date (optional)</label>
+                <label for="${type}-date">Planned visit date</label>
                 <input id="${type}-date" name="visitDate" type="date">
               </div>
               <div class="form-field">
-                <label for="${type}-guests">Number of guests (optional)</label>
+                <label for="${type}-guests">Number of guests</label>
                 <input id="${type}-guests" name="guests" type="number" min="1" max="30">
               </div>
             </div>`
               : ""
           }
           <div class="form-field">
-            <label for="${type}-message">${isPrayer ? "Prayer request (required)" : type === "contact" ? "Your question or message (required)" : "Additional questions (optional)"}</label>
+            <label for="${type}-message">${isPrayer ? "Prayer request (required)" : type === "contact" ? "Your question or message (required)" : "Additional questions"}</label>
             <textarea id="${type}-message" name="message" ${type === "contact" ? 'placeholder="What would you like to ask or understand?"' : ""} rows="6" minlength="5" maxlength="4000" ${type === "visit" ? "" : "required"}></textarea>
           </div>
           <div class="form-field form-anti-spam" aria-hidden="true">

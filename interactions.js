@@ -124,7 +124,7 @@ function initializeChurchForms() {
     function syncPhone() {
       phone.setCustomValidity("");
       phone.required = method.value === "phone";
-      form.querySelector(`label[for="${phone.id}"]`).textContent = phone.required ? "Phone number (required for a call)" : "Phone number (optional)";
+      form.querySelector(`label[for="${phone.id}"]`).textContent = phone.required ? "Phone number (required for a call)" : "Phone number";
     }
     method.addEventListener("change",syncPhone); syncPhone();
     if (category && select && subject) {
@@ -134,11 +134,11 @@ function initializeChurchForms() {
         const prayer = select.value === "prayer";
         message.setCustomValidity("");
         message.required = !firstVisit;
-        form.querySelector(`label[for="${message.id}"]`).textContent = firstVisit ? "Additional questions (optional)" : "Your question, message or prayer request (required)";
+        form.querySelector(`label[for="${message.id}"]`).textContent = firstVisit ? "Additional questions" : "Your question, message or prayer request (required)";
         const name = form.querySelector('[name="name"]');
         name.setCustomValidity("");
         name.required = !prayer;
-        form.querySelector(`label[for="${name.id}"]`).textContent = prayer ? "Your name (optional)" : "Your name (required)";
+        form.querySelector(`label[for="${name.id}"]`).textContent = prayer ? "Your name" : "Your name (required)";
         extra.hidden = !firstVisit;
         extra.querySelectorAll("input").forEach(x=>x.disabled = !firstVisit);
         const suggestion = select.value === "baptism" && params.get("intent") === "request" ? "Request Water Baptism" : (topicLabels[select.value] || "");
