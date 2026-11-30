@@ -4556,10 +4556,42 @@ html { scroll-padding-top: 96px; }
     color-mix(in srgb, var(--flow-end, var(--harmony-linen)) 75%, var(--harmony-teal)) calc(100% - var(--harmony-bridge) * .22),
     var(--flow-end, var(--harmony-linen)) 100%);
 }
+/* Homepage worship schedule continues the Kingdom atmosphere of the hero. */
 #main > .home-worship {
-  background: linear-gradient(180deg, #103438 0, #426361 22px,
-    #a5afa0 52px, #e4dfd2 86px, #f8f4eb 130px);
-  padding-top: calc(var(--flow-space) + 74px);
+  background: #f8f4eb;
+  padding-top: 0;
+}
+#main .home-worship > .service-times-section {
+  background: radial-gradient(ellipse at 50% 0%, #b89a551c, transparent 65%),
+    linear-gradient(180deg, #103438, #164c52);
+  color: #fffaf1;
+  padding-block: var(--flow-space);
+  border-bottom: 1px solid #b89a55;
+}
+#main .home-worship .service-times-heading h2,
+#main .home-worship .service-times-heading p {
+  color: #fffaf1;
+}
+#main .home-worship .service-times-heading .eyebrow {
+  color: #f0d69a;
+}
+#main .home-worship .service-times-grid {
+  border-color: #b89a5580;
+  margin-bottom: 0;
+}
+#main .home-worship .service-time-card,
+#main .home-worship .service-time-entry dt {
+  color: #fffaf1;
+}
+#main .home-worship .service-time-card :is(.service-time-day, .service-time-value) {
+  color: #f0d69a !important;
+}
+#main .home-worship .service-time-card + .service-time-card,
+#main .home-worship .service-time-entry + .service-time-entry {
+  border-color: #b89a5580;
+}
+#main .home-worship .worship-links {
+  padding-top: clamp(24px, 4vw, 48px);
 }
 #main > .kingdom-gallery {
   padding-block: calc(var(--harmony-bridge) + 34px);
